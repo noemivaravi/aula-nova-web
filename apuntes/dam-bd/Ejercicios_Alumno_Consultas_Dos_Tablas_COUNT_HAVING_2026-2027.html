@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Ejercicios SQL · Consultas de dos tablas</title><style>body{font-family:Segoe UI,Arial,sans-serif;background:#f2f7fc;color:#17324f;margin:0}header{background:linear-gradient(115deg,#124875,#2986ba);color:white;padding:36px max(5%,20px)}main{max-width:950px;margin:24px auto;padding:0 20px 50px}.section{background:white;border:1px solid #d5e5f1;border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 3px 12px #1743660a}h1{margin:0 0 9px}h2{color:#145487;margin-top:0}h3{margin:18px 0 10px;color:#245a82}.note{background:#e8f4fd;border-left:4px solid #238aca;padding:13px;border-radius:5px}.exercise{padding:12px 0;border-bottom:1px solid #e6eef5}.exercise:last-child{border:0}details{margin-top:9px}summary{cursor:pointer;color:#1668a4;font-weight:600}pre{background:#102c45;color:#e8f5ff;overflow:auto;padding:16px;border-radius:9px;white-space:pre-wrap}button{background:#176ba4;color:#fff;padding:11px 16px;border:0;border-radius:8px;cursor:pointer}@media print{body{background:white}header{color:#17324f;background:white}details{display:block} details > *{display:block}.section{box-shadow:none}button{display:none}}</style></head><body><header><h1>Ejercicios SQL · Consultas de dos tablas</h1><p>Bases de Datos (DAM) / Gestión de Bases de Datos (ASIR) · IES Venancio Blanco · Curso 2026/2027</p></header><main><p class="note">Utiliza las bases de datos de las prácticas anteriores. Relaciona las tablas indicando sus claves en WHERE, sin escribir JOIN. Escribe una consulta por apartado. Se incluyen ejemplos resueltos al inicio de cada apartado y dos ejemplos de introducción a COUNT y HAVING.</p><button onclick="window.print()">Imprimir / guardar PDF</button><h2>Bloque A. Consultas sencillas de dos tablas</h2>
+<section class="section"><h2>Tienda de informática</h2><p><strong>Base de datos:</strong> <code>tienda_informatica</code></p>
+<div class="exercise"><strong>1.</strong> Muestra el nombre de cada artículo y el nombre de su fabricante.<details open=""><summary>Ejemplo resuelto</summary><pre>SELECT a.nombre AS articulo, f.nombre AS fabricante
+FROM articulo a, fabricante f
+WHERE a.id_fabricante = f.id_fabricante;</pre></details></div>
+<div class="exercise"><strong>2.</strong> Muestra el nombre, precio y fabricante de los artículos que cuestan más de 50 €. Ordena por precio de mayor a menor.</div>
+<div class="exercise"><strong>3.</strong> Muestra el artículo y el país de su fabricante cuando el fabricante sea de Estados Unidos.</div>
+</section>
+<section class="section"><h2>Empresa y departamentos</h2><p><strong>Base de datos:</strong> <code>empresa</code></p>
+<div class="exercise"><strong>4.</strong> Muestra el nombre y apellidos de cada empleado junto con el nombre de su departamento.<details open=""><summary>Ejemplo resuelto</summary><pre>SELECT e.nombre, e.apellidos, d.nombre AS departamento
+FROM empleado e, departamento d
+WHERE e.id_departamento = d.id_departamento;</pre></details></div>
+<div class="exercise"><strong>5.</strong> Muestra los empleados del departamento Informática, con su salario.</div>
+<div class="exercise"><strong>6.</strong> Muestra los empleados de departamentos ubicados en Madrid, ordenados por salario descendente.</div>
+</section>
+<section class="section"><h2>Centro de formación</h2><p><strong>Base de datos:</strong> <code>centro_formacion</code></p>
+<div class="exercise"><strong>7.</strong> Muestra el título de cada curso y el nombre y apellidos del profesor que lo imparte.<details open=""><summary>Ejemplo resuelto</summary><pre>SELECT c.titulo, p.nombre, p.apellidos
+FROM curso c, profesor p
+WHERE c.id_profesor = p.id_profesor;</pre></details></div>
+<div class="exercise"><strong>8.</strong> Muestra los cursos presenciales y el nombre del profesor que los imparte.</div>
+<div class="exercise"><strong>9.</strong> Muestra el nombre y apellidos de cada alumno matriculado y la nota obtenida. Ordena por nota de mayor a menor.</div>
+</section>
+<section class="section"><h2>Biblioteca</h2><p><strong>Base de datos:</strong> <code>biblioteca</code></p>
+<div class="exercise"><strong>10.</strong> Muestra el título de cada libro junto con el nombre de su editorial.<details open=""><summary>Ejemplo resuelto</summary><pre>SELECT l.titulo, e.nombre AS editorial
+FROM libro l, editorial e
+WHERE l.id_editorial = e.id_editorial;</pre></details></div>
+<div class="exercise"><strong>11.</strong> Muestra los libros publicados por editoriales de Madrid, indicando su precio.</div>
+<div class="exercise"><strong>12.</strong> Muestra el nombre de cada socio y la fecha de sus préstamos. Ordena desde el más reciente.</div>
+</section>
+<section class="section"><h2>Clínica veterinaria</h2><p><strong>Base de datos:</strong> <code>clinica_veterinaria</code></p>
+<div class="exercise"><strong>13.</strong> Muestra el nombre de cada mascota y el nombre de su propietario.<details open=""><summary>Ejemplo resuelto</summary><pre>SELECT m.nombre AS mascota, p.nombre AS propietario
+FROM mascota m, propietario p
+WHERE m.id_propietario = p.id_propietario;</pre></details></div>
+<div class="exercise"><strong>14.</strong> Muestra los perros y el teléfono de sus propietarios.</div>
+<div class="exercise"><strong>15.</strong> Muestra la fecha y el motivo de cada cita, junto al nombre del veterinario responsable.</div>
+</section>
+<h2>Bloque B. Introducción a COUNT, GROUP BY y HAVING</h2><p class="note"><code>COUNT(*)</code> cuenta filas; <code>GROUP BY</code> forma grupos; <code>HAVING</code> filtra grupos después de agrupar.</p>
+<section class="section"><h3>16. Tienda de informática</h3><p><strong>Base de datos:</strong> <code>tienda_informatica</code></p><p>Cuenta cuántos artículos tiene cada fabricante, mostrando su nombre.</p><details open=""><summary>Ejemplo resuelto</summary><pre>SELECT f.nombre AS fabricante, COUNT(*) AS num_articulos
+FROM fabricante f, articulo a
+WHERE f.id_fabricante = a.id_fabricante
+GROUP BY f.id_fabricante, f.nombre;</pre></details></section>
+<section class="section"><h3>17. Tienda de informática</h3><p><strong>Base de datos:</strong> <code>tienda_informatica</code></p><p>Muestra los fabricantes con más de dos artículos, indicando cuántos tienen.</p><details open=""><summary>Ejemplo resuelto</summary><pre>SELECT f.nombre AS fabricante, COUNT(*) AS num_articulos
+FROM fabricante f, articulo a
+WHERE f.id_fabricante = a.id_fabricante
+GROUP BY f.id_fabricante, f.nombre
+HAVING COUNT(*) &gt; 2;</pre></details></section>
+<section class="section"><h3>18. Empresa</h3><p><strong>Base de datos:</strong> <code>empresa</code></p><p>Cuenta los empleados de cada departamento que tenga al menos uno.</p></section>
+<section class="section"><h3>19. Centro de formación</h3><p><strong>Base de datos:</strong> <code>centro_formacion</code></p><p>Muestra el código de cada curso y el número de matrículas, solo para cursos con al menos dos matrículas.</p></section>
+<section class="section"><h3>20. Biblioteca</h3><p><strong>Base de datos:</strong> <code>biblioteca</code></p><p>Cuenta los préstamos realizados por cada socio que tenga alguno.</p></section>
+<section class="section"><h3>21. Clínica veterinaria</h3><p><strong>Base de datos:</strong> <code>clinica_veterinaria</code></p><p>Muestra los propietarios que tengan más de una mascota, indicando cuántas tienen.</p></section>
+</main></body></html>

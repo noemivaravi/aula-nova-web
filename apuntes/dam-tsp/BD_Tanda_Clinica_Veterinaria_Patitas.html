@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Tanda final de consultas SQL · Clínica Veterinaria · Bases de Datos DAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #eef4fb;
+        --card: #ffffff;
+        --ink: #173350;
+        --muted: #55708f;
+        --blue: #14549e;
+        --blue-dark: #0d3c72;
+        --blue-soft: #dcebf9;
+        --teal: #0e7a6d;
+        --teal-soft: #dcf2ee;
+        --amber: #9a6a00;
+        --amber-soft: #fdf0d3;
+        --line: #cfdfef;
+        --code-bg: #f2f7fd;
+        --radius: 14px;
+        --shadow: 0 2px 10px rgba(20, 84, 158, 0.08);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px 64px; }
+
+      /* ---------- Cabecera ---------- */
+      header.hero {
+        background: linear-gradient(135deg, #ffffff 0%, #dcebf9 55%, #cfe6f7 100%);
+        border-bottom: 3px solid var(--blue);
+      }
+      .hero-inner {
+        max-width: 1020px; margin: 0 auto; padding: 26px 18px 30px;
+        display: flex; gap: 22px; align-items: center; flex-wrap: wrap;
+      }
+      .hero-logo {
+        background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 10px 14px; box-shadow: var(--shadow); flex: 0 0 auto;
+      }
+      .hero-logo img { display: block; width: 118px; height: auto; }
+      .hero-text { flex: 1 1 320px; min-width: 260px; }
+      .hero-text .centro { color: var(--blue-dark); font-weight: 700; font-size: 0.95rem; margin: 0 0 2px; }
+      .hero-text h1 { margin: 0 0 6px; font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.15; color: var(--blue-dark); }
+      .hero-text p.sub { margin: 0; color: var(--muted); font-size: 1.08rem; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .badge {
+        background: var(--blue); color: #fff; border-radius: 999px;
+        padding: 4px 13px; font-size: 0.88rem; font-weight: 700;
+      }
+      .badge.teal { background: var(--teal); }
+      .badge.soft { background: #fff; color: var(--blue-dark); border: 1.5px solid var(--blue); }
+
+      /* ---------- Navegación ---------- */
+      nav.toc {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(4px);
+      }
+      nav.toc .wrap { padding-top: 8px; padding-bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+      nav.toc a {
+        color: var(--blue-dark); text-decoration: none; font-weight: 700; font-size: 0.94rem;
+        padding: 6px 4px; display: inline-flex; align-items: center; min-height: 2rem;
+      }
+      nav.toc a:hover { color: var(--teal); text-decoration: underline; }
+
+      /* ---------- Secciones ---------- */
+      section { margin-top: 38px; }
+      h2 {
+        font-size: 1.55rem; color: var(--blue-dark); margin: 0 0 6px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      h2 .num {
+        background: var(--blue); color: #fff; border-radius: 10px;
+        width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+        font-size: 1.1rem; flex: 0 0 auto;
+      }
+      h2 .num.teal { background: var(--teal); }
+      .lead { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px 22px;
+      }
+      .card + .card { margin-top: 16px; }
+
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 6px; }
+      .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+      .step b.t { display: block; color: var(--blue-dark); margin-bottom: 4px; }
+      .step .n {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--teal); color: #fff; width: 26px; height: 26px; border-radius: 50%;
+        font-weight: 700; font-size: 0.9rem; margin-bottom: 8px;
+      }
+      .step p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+      .note {
+        border-radius: var(--radius); padding: 14px 18px; margin-top: 16px; font-size: 0.98rem;
+        background: var(--amber-soft); border: 1px solid #ecd28a; color: #5d4300;
+      }
+      .note.blue { background: var(--blue-soft); border-color: #aecdf2; color: var(--blue-dark); }
+      .note p { margin: 0; }
+      .note p + p { margin-top: 6px; }
+
+      /* ---------- Diagrama ER ---------- */
+      .diagram { overflow-x: auto; padding: 8px 4px; }
+      .diagram svg { min-width: 700px; width: 100%; height: auto; display: block; }
+      .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; color: var(--muted); font-size: 0.93rem; }
+      .legend b { color: var(--ink); }
+
+      /* ---------- Fichas de tablas ---------- */
+      .tables-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+      .ttable { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+      .ttable h3 {
+        margin: 0; padding: 10px 16px; background: var(--blue); color: #fff;
+        font-family: "JetBrains Mono", monospace; font-size: 1.02rem; display: flex; justify-content: space-between; align-items: center;
+      }
+      .ttable h3 .rel { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 0.8rem; background: rgba(255,255,255,0.22); padding: 2px 9px; border-radius: 999px; }
+      .ttable table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+      .ttable td { padding: 6px 16px; border-top: 1px solid #e6eef7; vertical-align: top; }
+      .ttable td.c { font-family: "JetBrains Mono", monospace; font-size: 0.86rem; white-space: nowrap; }
+      .ttable td.t { color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+      .key {
+        display: inline-block; font-size: 0.7rem; font-weight: 700; border-radius: 5px;
+        padding: 1px 6px; margin-left: 6px; vertical-align: middle; font-family: "Atkinson Hyperlegible", sans-serif;
+      }
+      .key.pk { background: var(--amber-soft); color: var(--amber); border: 1px solid #ecd28a; }
+      .key.fk { background: var(--teal-soft); color: var(--teal); border: 1px solid #a8dcd2; }
+      .key.nn { background: #fde8e8; color: #a33; border: 1px solid #f2bcbc; }
+
+      /* ---------- Código SQL ---------- */
+      .codeblock { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--code-bg); box-shadow: var(--shadow); }
+      .codeblock .bar {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+        background: #e2edf9; border-bottom: 1px solid var(--line); padding: 8px 12px;
+      }
+      .codeblock .fname { font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 0.9rem; color: var(--blue-dark); }
+      .codeblock .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .btn {
+        border: 1.5px solid var(--blue); background: #fff; color: var(--blue-dark);
+        border-radius: 9px; padding: 5px 14px; font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      }
+      .btn:hover { background: var(--blue); color: #fff; }
+      .btn.solid { background: var(--blue); color: #fff; }
+      .btn.solid:hover { background: var(--blue-dark); }
+      .codeblock pre {
+        margin: 0; padding: 16px 18px; overflow-x: auto;
+        font-family: "JetBrains Mono", monospace; font-size: 0.86rem; line-height: 1.5; color: #14304f;
+      }
+      .codeblock .cm { color: #6b8299; font-style: italic; }
+      .codeblock .kw { color: #14549e; font-weight: 600; }
+
+      /* ---------- Ejercicios ---------- */
+      .block-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+      .block-head h2 { margin: 0; }
+      .block-tag {
+        background: var(--teal-soft); color: var(--teal); border: 1px solid #a8dcd2;
+        font-weight: 700; font-size: 0.85rem; border-radius: 999px; padding: 3px 12px;
+      }
+      ol.exercises { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+      ol.exercises li {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 15px 18px; display: flex; gap: 14px; align-items: flex-start;
+      }
+      .ex-num {
+        flex: 0 0 auto; background: var(--blue-soft); color: var(--blue-dark);
+        border: 1.5px solid #aecdf2; font-weight: 700; border-radius: 10px;
+        min-width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+      }
+      li.reto .ex-num { background: var(--amber-soft); border-color: #ecd28a; color: var(--amber); }
+      .ex-body { flex: 1 1 auto; }
+      .ex-body p { margin: 0; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .chip {
+        font-family: "JetBrains Mono", monospace; font-size: 0.76rem; background: #eef4fb;
+        border: 1px solid var(--line); color: var(--blue-dark); border-radius: 6px; padding: 2px 8px;
+      }
+      .chip.tech { background: var(--teal-soft); border-color: #a8dcd2; color: #0a5c51; font-family: "Atkinson Hyperlegible", sans-serif; font-weight: 700; }
+
+      footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 0.92rem; }
+      footer .card { padding: 16px 20px; }
+
+      @media (max-width: 560px) {
+        .hero-inner { padding: 20px 14px 24px; }
+        .card { padding: 16px; }
+        ol.exercises li { padding: 13px 14px; gap: 10px; }
+        .ex-num { min-width: 36px; height: 36px; }
+      }
+      @media print {
+        nav.toc, .codeblock .actions, .btn { display: none !important; }
+        body { background: #fff; }
+        section { break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-logo">
+          <img src="data:image/jpeg;base64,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" alt="Logotipo del IES Venancio Blanco" />
+        </div>
+        <div class="hero-text">
+          <p class="centro">IES Venancio Blanco · Bases de Datos · 1.º DAM</p>
+          <h1>Tanda final de consultas SQL</h1>
+          <p class="sub">Base de datos nueva: la <strong>Clínica Veterinaria «Patitas»</strong>. Primero la creas tú, tabla a tabla, y después resuelves todas las consultas: de una tabla, de dos, de tres, y con agrupaciones.</p>
+          <div class="badges">
+            <span class="badge">Crear la base de datos</span>
+            <span class="badge teal">5 tablas con claves ajenas</span>
+            <span class="badge soft">32 consultas progresivas</span>
+            <span class="badge soft">Datos de ejemplo incluidos</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Índice de la tanda">
+      <div class="wrap">
+        <a href="#modelo">El modelo</a>
+        <a href="#crear">1 · Crear la BD</a>
+        <a href="#datos">2 · Insertar los datos</a>
+        <a href="#bloque-a">Bloque A · 1 tabla</a>
+        <a href="#bloque-b">Bloque B · 2 tablas</a>
+        <a href="#bloque-c">Bloque C · 3 tablas</a>
+        <a href="#bloque-d">Bloque D · GROUP BY</a>
+        <a href="#reto">Reto final</a>
+        <a href="#entrega">Entrega</a>
+      </div>
+    </nav>
+
+    <div class="wrap">
+
+      <section aria-labelledby="h-como">
+        <h2 id="h-como">Cómo se trabaja esta tanda</h2>
+        <p class="lead">Es una tanda completa, para hacerla del tirón y en orden. No saltes pasos: las consultas de los bloques finales solo funcionan si la base de datos está bien creada y con los datos insertados.</p>
+        <div class="steps">
+          <div class="step">
+            <span class="n">1</span>
+            <b class="t">Estudia el modelo</b>
+            <p>Mira el diagrama entidad-relación: qué tablas hay, qué guarda cada una y cómo se relacionan.</p>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <b class="t">Crea la base de datos</b>
+            <p>Escribe y ejecuta el DDL: la base de datos y las 5 tablas, con sus claves primarias y ajenas.</p>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <b class="t">Inserta los datos</b>
+            <p>Ejecuta los <code>INSERT</code> tal como están dados. No inventes otros datos: las consultas se corrigen sobre estos.</p>
+          </div>
+          <div class="step">
+            <span class="n">4</span>
+            <b class="t">Resuelve las consultas</b>
+            <p>De la 1 a la 32, en orden. Cada bloque usa lo del anterior y añade algo nuevo.</p>
+          </div>
+        </div>
+        <div class="note blue">
+          <p><strong>Recuerda cómo se unen tablas en esta tanda:</strong> se ponen todas en el <code>FROM</code>, separadas por comas, y en el <code>WHERE</code> se iguala la clave ajena de una tabla con la clave primaria de la otra. Ejemplo de la idea: <code>FROM mascotas, duenos WHERE mascotas.id_dueno = duenos.id_dueno</code>.</p>
+        </div>
+      </section>
+
+      <section id="modelo" aria-labelledby="h-modelo">
+        <h2 id="h-modelo"><span class="num">◆</span> El modelo: Clínica Veterinaria «Patitas»</h2>
+        <p class="lead">La clínica guarda sus <strong>dueños</strong> y sus <strong>mascotas</strong>, los <strong>veterinarios</strong> que trabajan en ella, las <strong>citas</strong> de cada mascota y los <strong>tratamientos</strong> que sigue. Fíjate en las claves ajenas: son las que te permitirán unir las tablas en las consultas.</p>
+
+        <div class="card">
+          <div class="diagram" role="img" aria-label="Diagrama entidad-relación: duenos tiene muchas mascotas; cada mascota tiene muchas citas y muchos tratamientos; cada veterinario atiende muchas citas.">
+            <svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" font-family="'Atkinson Hyperlegible', sans-serif">
+              <!-- Relaciones -->
+              <g stroke="#14549e" stroke-width="2" fill="none">
+                <path d="M290,121 H355" />
+                <path d="M480,250 V320" />
+                <path d="M795,202 V415 H605" />
+                <path d="M420,250 V285 H165 V320" />
+              </g>
+              <g font-size="15" font-weight="700" fill="#0d3c72">
+                <text x="299" y="112">1</text>
+                <text x="336" y="112">N</text>
+                <text x="489" y="270">1</text>
+                <text x="489" y="310">N</text>
+                <text x="804" y="235">1</text>
+                <text x="616" y="406">N</text>
+                <text x="429" y="272">1</text>
+                <text x="141" y="307">N</text>
+              </g>
+
+              <!-- DUENOS -->
+              <g>
+                <rect x="40" y="40" width="250" height="162" rx="10" fill="#ffffff" stroke="#cfdfef" />
+                <path d="M40,50 a10,10 0 0 1 10,-10 h230 a10,10 0 0 1 10,10 v24 h-250 z" fill="#14549e" />
+                <text x="56" y="63" font-size="16" font-weight="700" fill="#ffffff" font-family="'JetBrains Mono', monospace">duenos</text>
+                <g font-family="'JetBrains Mono', monospace" font-size="12.5" fill="#173350">
+                  <text x="54" y="91">id_dueno</text><text x="238" y="91" text-anchor="end" fill="#55708f">INT</text><text x="246" y="91" font-size="11" font-weight="700" fill="#9a6a00">PK</text>
+                  <text x="54" y="115">nombre</text><text x="238" y="115" text-anchor="end" fill="#55708f">VARCHAR(60)</text>
+                  <text x="54" y="139">telefono</text><text x="238" y="139" text-anchor="end" fill="#55708f">VARCHAR(15)</text>
+                  <text x="54" y="163">email</text><text x="238" y="163" text-anchor="end" fill="#55708f">VARCHAR(80)</text>
+                  <text x="54" y="187">ciudad</text><text x="238" y="187" text-anchor="end" fill="#55708f">VARCHAR(40)</text>
+                </g>
+              </g>
+
+              <!-- MASCOTAS -->
+              <g>
+                <rect x="355" y="40" width="250" height="210" rx="10" fill="#ffffff" stroke="#cfdfef" />
+                <path d="M355,50 a10,10 0 0 1 10,-10 h230 a10,10 0 0 1 10,10 v24 h-250 z" fill="#14549e" />
+                <text x="371" y="63" font-size="16" font-weight="700" fill="#ffffff" font-family="'JetBrains Mono', monospace">mascotas</text>
+                <g font-family="'JetBrains Mono', monospace" font-size="12.5" fill="#173350">
+                  <text x="369" y="91">id_mascota</text><text x="553" y="91" text-anchor="end" fill="#55708f">INT</text><text x="561" y="91" font-size="11" font-weight="700" fill="#9a6a00">PK</text>
+                  <text x="369" y="115">nombre</text><text x="553" y="115" text-anchor="end" fill="#55708f">VARCHAR(40)</text>
+                  <text x="369" y="139">especie</text><text x="553" y="139" text-anchor="end" fill="#55708f">VARCHAR(20)</text>
+                  <text x="369" y="163">raza</text><text x="553" y="163" text-anchor="end" fill="#55708f">VARCHAR(40)</text>
+                  <text x="369" y="187">fecha_nacimiento</text><text x="553" y="187" text-anchor="end" fill="#55708f">DATE</text>
+                  <text x="369" y="211">sexo</text><text x="553" y="211" text-anchor="end" fill="#55708f">CHAR(1)</text>
+                  <text x="369" y="235">id_dueno</text><text x="553" y="235" text-anchor="end" fill="#55708f">INT</text><text x="561" y="235" font-size="11" font-weight="700" fill="#0e7a6d">FK</text>
+                </g>
+              </g>
+
+              <!-- VETERINARIOS -->
+              <g>
+                <rect x="670" y="40" width="250" height="162" rx="10" fill="#ffffff" stroke="#cfdfef" />
+                <path d="M670,50 a10,10 0 0 1 10,-10 h230 a10,10 0 0 1 10,10 v24 h-250 z" fill="#14549e" />
+                <text x="686" y="63" font-size="16" font-weight="700" fill="#ffffff" font-family="'JetBrains Mono', monospace">veterinarios</text>
+                <g font-family="'JetBrains Mono', monospace" font-size="12.5" fill="#173350">
+                  <text x="684" y="91">id_veterinario</text><text x="868" y="91" text-anchor="end" fill="#55708f">INT</text><text x="876" y="91" font-size="11" font-weight="700" fill="#9a6a00">PK</text>
+                  <text x="684" y="115">nombre</text><text x="868" y="115" text-anchor="end" fill="#55708f">VARCHAR(60)</text>
+                  <text x="684" y="139">especialidad</text><text x="868" y="139" text-anchor="end" fill="#55708f">VARCHAR(40)</text>
+                  <text x="684" y="163">telefono</text><text x="868" y="163" text-anchor="end" fill="#55708f">VARCHAR(15)</text>
+                  <text x="684" y="187">email</text><text x="868" y="187" text-anchor="end" fill="#55708f">VARCHAR(80)</text>
+                </g>
+              </g>
+
+              <!-- CITAS -->
+              <g>
+                <rect x="355" y="320" width="250" height="210" rx="10" fill="#ffffff" stroke="#cfdfef" />
+                <path d="M355,330 a10,10 0 0 1 10,-10 h230 a10,10 0 0 1 10,10 v24 h-250 z" fill="#0e7a6d" />
+                <text x="371" y="343" font-size="16" font-weight="700" fill="#ffffff" font-family="'JetBrains Mono', monospace">citas</text>
+                <g font-family="'JetBrains Mono', monospace" font-size="12.5" fill="#173350">
+                  <text x="369" y="371">id_cita</text><text x="553" y="371" text-anchor="end" fill="#55708f">INT</text><text x="561" y="371" font-size="11" font-weight="700" fill="#9a6a00">PK</text>
+                  <text x="369" y="395">id_mascota</text><text x="553" y="395" text-anchor="end" fill="#55708f">INT</text><text x="561" y="395" font-size="11" font-weight="700" fill="#0e7a6d">FK</text>
+                  <text x="369" y="419">id_veterinario</text><text x="553" y="419" text-anchor="end" fill="#55708f">INT</text><text x="561" y="419" font-size="11" font-weight="700" fill="#0e7a6d">FK</text>
+                  <text x="369" y="443">fecha</text><text x="553" y="443" text-anchor="end" fill="#55708f">DATE</text>
+                  <text x="369" y="467">hora</text><text x="553" y="467" text-anchor="end" fill="#55708f">TIME</text>
+                  <text x="369" y="491">motivo</text><text x="553" y="491" text-anchor="end" fill="#55708f">VARCHAR(80)</text>
+                  <text x="369" y="515">precio</text><text x="553" y="515" text-anchor="end" fill="#55708f">DECIMAL(6,2)</text>
+                </g>
+              </g>
+
+              <!-- TRATAMIENTOS -->
+              <g>
+                <rect x="40" y="320" width="250" height="186" rx="10" fill="#ffffff" stroke="#cfdfef" />
+                <path d="M40,330 a10,10 0 0 1 10,-10 h230 a10,10 0 0 1 10,10 v24 h-250 z" fill="#0e7a6d" />
+                <text x="56" y="343" font-size="16" font-weight="700" fill="#ffffff" font-family="'JetBrains Mono', monospace">tratamientos</text>
+                <g font-family="'JetBrains Mono', monospace" font-size="12.5" fill="#173350">
+                  <text x="54" y="371">id_tratamiento</text><text x="238" y="371" text-anchor="end" fill="#55708f">INT</text><text x="246" y="371" font-size="11" font-weight="700" fill="#9a6a00">PK</text>
+                  <text x="54" y="395">id_mascota</text><text x="238" y="395" text-anchor="end" fill="#55708f">INT</text><text x="246" y="395" font-size="11" font-weight="700" fill="#0e7a6d">FK</text>
+                  <text x="54" y="419">nombre</text><text x="238" y="419" text-anchor="end" fill="#55708f">VARCHAR(60)</text>
+                  <text x="54" y="443">fecha_inicio</text><text x="238" y="443" text-anchor="end" fill="#55708f">DATE</text>
+                  <text x="54" y="467">fecha_fin</text><text x="238" y="467" text-anchor="end" fill="#55708f">DATE</text>
+                  <text x="54" y="491">coste</text><text x="238" y="491" text-anchor="end" fill="#55708f">DECIMAL(6,2)</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="legend">
+            <span><b>PK</b> = clave primaria</span>
+            <span><b>FK</b> = clave ajena (apunta a otra tabla)</span>
+            <span><b>1 — N</b> = uno a muchos: un dueño tiene muchas mascotas; una mascota tiene muchas citas y muchos tratamientos; un veterinario atiende muchas citas</span>
+            <span><b>fecha_fin</b> puede valer <b>NULL</b>: significa que el tratamiento sigue en curso</span>
+          </div>
+        </div>
+
+        <div class="tables-grid" style="margin-top:16px;">
+          <div class="ttable">
+            <h3>duenos <span class="rel">sin claves ajenas</span></h3>
+            <table>
+              <tr><td class="c">id_dueno<span class="key pk">PK</span></td><td class="t">INT AUTO_INCREMENT</td></tr>
+              <tr><td class="c">nombre<span class="key nn">NOT NULL</span></td><td class="t">VARCHAR(60)</td></tr>
+              <tr><td class="c">telefono</td><td class="t">VARCHAR(15)</td></tr>
+              <tr><td class="c">email</td><td class="t">VARCHAR(80)</td></tr>
+              <tr><td class="c">ciudad</td><td class="t">VARCHAR(40)</td></tr>
+            </table>
+          </div>
+          <div class="ttable">
+            <h3>mascotas <span class="rel">→ duenos</span></h3>
+            <table>
+              <tr><td class="c">id_mascota<span class="key pk">PK</span></td><td class="t">INT AUTO_INCREMENT</td></tr>
+              <tr><td class="c">nombre<span class="key nn">NOT NULL</span></td><td class="t">VARCHAR(40)</td></tr>
+              <tr><td class="c">especie<span class="key nn">NOT NULL</span></td><td class="t">VARCHAR(20)</td></tr>
+              <tr><td class="c">raza</td><td class="t">VARCHAR(40)</td></tr>
+              <tr><td class="c">fecha_nacimiento</td><td class="t">DATE</td></tr>
+              <tr><td class="c">sexo</td><td class="t">CHAR(1)</td></tr>
+              <tr><td class="c">id_dueno<span class="key fk">FK</span></td><td class="t">INT → duenos</td></tr>
+            </table>
+          </div>
+          <div class="ttable">
+            <h3>veterinarios <span class="rel">sin claves ajenas</span></h3>
+            <table>
+              <tr><td class="c">id_veterinario<span class="key pk">PK</span></td><td class="t">INT AUTO_INCREMENT</td></tr>
+              <tr><td class="c">nombre<span class="key nn">NOT NULL</span></td><td class="t">VARCHAR(60)</td></tr>
+              <tr><td class="c">especialidad</td><td class="t">VARCHAR(40)</td></tr>
+              <tr><td class="c">telefono</td><td class="t">VARCHAR(15)</td></tr>
+              <tr><td class="c">email</td><td class="t">VARCHAR(80)</td></tr>
+            </table>
+          </div>
+          <div class="ttable">
+            <h3>citas <span class="rel">→ mascotas · veterinarios</span></h3>
+            <table>
+              <tr><td class="c">id_cita<span class="key pk">PK</span></td><td class="t">INT AUTO_INCREMENT</td></tr>
+              <tr><td class="c">id_mascota<span class="key fk">FK</span></td><td class="t">INT → mascotas</td></tr>
+              <tr><td class="c">id_veterinario<span class="key fk">FK</span></td><td class="t">INT → veterinarios</td></tr>
+              <tr><td class="c">fecha<span class="key nn">NOT NULL</span></td><td class="t">DATE</td></tr>
+              <tr><td class="c">hora</td><td class="t">TIME</td></tr>
+              <tr><td class="c">motivo</td><td class="t">VARCHAR(80)</td></tr>
+              <tr><td class="c">precio</td><td class="t">DECIMAL(6,2)</td></tr>
+            </table>
+          </div>
+          <div class="ttable">
+            <h3>tratamientos <span class="rel">→ mascotas</span></h3>
+            <table>
+              <tr><td class="c">id_tratamiento<span class="key pk">PK</span></td><td class="t">INT AUTO_INCREMENT</td></tr>
+              <tr><td class="c">id_mascota<span class="key fk">FK</span></td><td class="t">INT → mascotas</td></tr>
+              <tr><td class="c">nombre<span class="key nn">NOT NULL</span></td><td class="t">VARCHAR(60)</td></tr>
+              <tr><td class="c">fecha_inicio</td><td class="t">DATE</td></tr>
+              <tr><td class="c">fecha_fin</td><td class="t">DATE · admite NULL</td></tr>
+              <tr><td class="c">coste</td><td class="t">DECIMAL(6,2)</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="crear" aria-labelledby="h-crear">
+        <h2 id="h-crear"><span class="num">1</span> Crea la base de datos y las tablas (DDL)</h2>
+        <p class="lead">Escribe este script en tu gestor (MySQL / MariaDB) y ejecútalo. Fíjate en el orden: primero se crean las tablas <strong>sin</strong> claves ajenas (<code>duenos</code> y <code>veterinarios</code>) y después las que dependen de ellas. Si te equivocas, puedes volver a ejecutarlo entero: los <code>DROP TABLE IF EXISTS</code> dejan todo limpio.</p>
+
+        <div class="codeblock">
+          <div class="bar">
+            <span class="fname">01_crear_bd.sql</span>
+            <span class="actions">
+              <button class="btn" type="button" data-copy="sql-ddl">Copiar</button>
+              <button class="btn solid" type="button" data-download="sql-ddl" data-filename="01_crear_bd.sql">Descargar .sql</button>
+            </span>
+          </div>
+          <pre><code id="sql-ddl">-- ============================================================
+-- Clínica Veterinaria «Patitas»
+-- Paso 1: creación de la base de datos y de las tablas (DDL)
+-- ============================================================
+
+CREATE DATABASE IF NOT EXISTS clinica_veterinaria;
+USE clinica_veterinaria;
+
+-- Por si ya existían de un intento anterior
+-- (se borran primero las tablas que tienen claves ajenas)
+DROP TABLE IF EXISTS tratamientos;
+DROP TABLE IF EXISTS citas;
+DROP TABLE IF EXISTS mascotas;
+DROP TABLE IF EXISTS veterinarios;
+DROP TABLE IF EXISTS duenos;
+
+-- ------------------------------------------------------------
+-- Tabla DUENOS: los clientes de la clínica
+-- ------------------------------------------------------------
+CREATE TABLE duenos (
+    id_dueno  INT AUTO_INCREMENT,
+    nombre    VARCHAR(60) NOT NULL,
+    telefono  VARCHAR(15),
+    email     VARCHAR(80),
+    ciudad    VARCHAR(40),
+    CONSTRAINT pk_duenos PRIMARY KEY (id_dueno)
+);
+
+-- ------------------------------------------------------------
+-- Tabla VETERINARIOS: el personal de la clínica
+-- ------------------------------------------------------------
+CREATE TABLE veterinarios (
+    id_veterinario INT AUTO_INCREMENT,
+    nombre         VARCHAR(60) NOT NULL,
+    especialidad   VARCHAR(40),
+    telefono       VARCHAR(15),
+    email          VARCHAR(80),
+    CONSTRAINT pk_veterinarios PRIMARY KEY (id_veterinario)
+);
+
+-- ------------------------------------------------------------
+-- Tabla MASCOTAS: cada mascota pertenece a un dueño
+-- ------------------------------------------------------------
+CREATE TABLE mascotas (
+    id_mascota       INT AUTO_INCREMENT,
+    nombre           VARCHAR(40) NOT NULL,
+    especie          VARCHAR(20) NOT NULL,
+    raza             VARCHAR(40),
+    fecha_nacimiento DATE,
+    sexo             CHAR(1),
+    id_dueno         INT,
+    CONSTRAINT pk_mascotas PRIMARY KEY (id_mascota),
+    CONSTRAINT fk_mascotas_duenos FOREIGN KEY (id_dueno)
+        REFERENCES duenos (id_dueno)
+);
+
+-- ------------------------------------------------------------
+-- Tabla CITAS: cada cita es de una mascota
+-- y la atiende un veterinario
+-- ------------------------------------------------------------
+CREATE TABLE citas (
+    id_cita        INT AUTO_INCREMENT,
+    id_mascota     INT,
+    id_veterinario INT,
+    fecha          DATE NOT NULL,
+    hora           TIME,
+    motivo         VARCHAR(80),
+    precio         DECIMAL(6,2),
+    CONSTRAINT pk_citas PRIMARY KEY (id_cita),
+    CONSTRAINT fk_citas_mascotas FOREIGN KEY (id_mascota)
+        REFERENCES mascotas (id_mascota),
+    CONSTRAINT fk_citas_veterinarios FOREIGN KEY (id_veterinario)
+        REFERENCES veterinarios (id_veterinario)
+);
+
+-- ------------------------------------------------------------
+-- Tabla TRATAMIENTOS: cada tratamiento es de una mascota.
+-- fecha_fin puede ser NULL: el tratamiento sigue en curso.
+-- ------------------------------------------------------------
+CREATE TABLE tratamientos (
+    id_tratamiento INT AUTO_INCREMENT,
+    id_mascota     INT,
+    nombre         VARCHAR(60) NOT NULL,
+    fecha_inicio   DATE,
+    fecha_fin      DATE,
+    coste          DECIMAL(6,2),
+    CONSTRAINT pk_tratamientos PRIMARY KEY (id_tratamiento),
+    CONSTRAINT fk_tratamientos_mascotas FOREIGN KEY (id_mascota)
+        REFERENCES mascotas (id_mascota)
+);</code></pre>
+        </div>
+
+        <div class="note">
+          <p><strong>Antes de seguir, comprueba:</strong> con <code>SHOW TABLES;</code> deben aparecer las 5 tablas, y con <code>DESCRIBE mascotas;</code> debes ver su estructura con la clave ajena. ¿Qué pasaría si intentaras crear <code>citas</code> antes que <code>mascotas</code>? Piénsalo: es el motivo del orden del script.</p>
+        </div>
+      </section>
+
+      <section id="datos" aria-labelledby="h-datos">
+        <h2 id="h-datos"><span class="num">2</span> Inserta los datos de ejemplo</h2>
+        <p class="lead">Con las tablas ya creadas, ejecuta este segundo script. Son pocas filas por tabla, pero suficientes para que todas las consultas devuelvan resultados con sentido. <strong>Copia los datos tal cual</strong>: si cambias nombres, fechas o precios, tus resultados no coincidirán con los de tus compañeros.</p>
+
+        <div class="codeblock">
+          <div class="bar">
+            <span class="fname">02_insertar_datos.sql</span>
+            <span class="actions">
+              <button class="btn" type="button" data-copy="sql-datos">Copiar</button>
+              <button class="btn solid" type="button" data-download="sql-datos" data-filename="02_insertar_datos.sql">Descargar .sql</button>
+            </span>
+          </div>
+          <pre><code id="sql-datos">-- ============================================================
+-- Clínica Veterinaria «Patitas»
+-- Paso 2: datos de ejemplo (INSERT)
+-- Ejecuta este script DESPUÉS del de creación de tablas
+-- ============================================================
+
+USE clinica_veterinaria;
+
+-- Dueños (7)
+INSERT INTO duenos (id_dueno, nombre, telefono, email, ciudad) VALUES
+(1, 'Lucía Fernández García', '612345678', 'lucia.fg@correo.es',    'Salamanca'),
+(2, 'Marco Antonio Ruiz',     '655443322', 'marco.ruiz@correo.es',  'Salamanca'),
+(3, 'Elena Torres Vega',      '699112233', 'elena.torres@correo.es','Alba de Tormes'),
+(4, 'Jorge Medina Sanz',      '677889900', 'jorge.medina@correo.es','Salamanca'),
+(5, 'Carmen López Ortiz',     '644556677', 'carmen.lopez@correo.es','Villares de la Reina'),
+(6, 'Pablo Herrero Gil',      '688990011', 'pablo.herrero@correo.es','Salamanca'),
+(7, 'Ana Beltrán Ríos',       '633221144', 'ana.beltran@correo.es', 'Salamanca');
+
+-- Veterinarios (5)
+INSERT INTO veterinarios (id_veterinario, nombre, especialidad, telefono, email) VALUES
+(1, 'Marta Iglesias', 'Medicina general', '910223344', 'marta.iglesias@patitas.es'),
+(2, 'Sergio Navarro', 'Cirugía',          '910334455', 'sergio.navarro@patitas.es'),
+(3, 'Paula Quintana', 'Dermatología',     '910445566', 'paula.quintana@patitas.es'),
+(4, 'Iván Cabrera',   'Medicina general', '910556677', 'ivan.cabrera@patitas.es'),
+(5, 'Rosa Delgado',   'Odontología',      '910667788', 'rosa.delgado@patitas.es');
+
+-- Mascotas (9)
+INSERT INTO mascotas (id_mascota, nombre, especie, raza, fecha_nacimiento, sexo, id_dueno) VALUES
+(1, 'Toby',  'Perro',  'Labrador',        '2020-05-14', 'M', 1),
+(2, 'Luna',  'Gato',   'Siamés',          '2021-03-02', 'H', 1),
+(3, 'Rocky', 'Perro',  'Bulldog francés', '2019-11-20', 'M', 2),
+(4, 'Mía',   'Gato',   'Común europeo',   '2022-07-15', 'H', 3),
+(5, 'Coco',  'Conejo', 'Enano',           '2023-01-30', 'H', 4),
+(6, 'Simba', 'Gato',   'Persa',           '2020-09-08', 'M', 5),
+(7, 'Nala',  'Perro',  'Golden retriever','2021-12-25', 'H', 5),
+(8, 'Kiwi',  'Loro',   'Agapornis',       '2024-04-11', 'M', 7),
+(9, 'Thor',  'Perro',  'Pastor alemán',   '2018-06-19', 'M', 3);
+
+-- Citas (14)
+INSERT INTO citas (id_cita, id_mascota, id_veterinario, fecha, hora, motivo, precio) VALUES
+(1,  1, 1, '2026-11-03', '10:00', 'Revisión anual',            35.00),
+(2,  1, 2, '2026-11-10', '11:30', 'Cirugía de esterilización', 180.00),
+(3,  2, 3, '2026-11-12', '09:30', 'Dermatitis',                45.00),
+(4,  3, 1, '2026-11-15', '12:00', 'Vacuna antirrábica',       30.00),
+(5,  4, 1, '2026-11-18', '10:30', 'Revisión anual',            35.00),
+(6,  5, 1, '2026-11-20', '13:00', 'Problema digestivo',        40.00),
+(7,  6, 3, '2026-11-22', '09:00', 'Alergia en la piel',        45.00),
+(8,  7, 2, '2026-11-25', '11:00', 'Radiografía de cadera',     75.00),
+(9,  9, 5, '2026-11-27', '10:00', 'Limpieza dental',           60.00),
+(10, 2, 1, '2026-12-01', '12:30', 'Vacuna triple felina',      32.00),
+(11, 3, 2, '2026-12-03', '09:30', 'Cirugía de rodilla',        250.00),
+(12, 4, 3, '2026-12-05', '11:15', 'Revisión de piel',          40.00),
+(13, 1, 1, '2026-12-08', '10:00', 'Control postoperatorio',    25.00),
+(14, 7, 1, '2026-12-09', '13:00', 'Vacuna antirrábica',       30.00);
+
+-- Tratamientos (8). fecha_fin NULL = sigue en curso
+INSERT INTO tratamientos (id_tratamiento, id_mascota, nombre, fecha_inicio, fecha_fin, coste) VALUES
+(1, 1, 'Antibiótico postoperatorio', '2026-11-10', '2026-11-20', 28.50),
+(2, 2, 'Champú dermatológico',       '2026-11-12', NULL,         18.00),
+(3, 3, 'Rehabilitación de rodilla',  '2026-12-03', NULL,         120.00),
+(4, 6, 'Antihistamínico',            '2026-11-22', '2026-12-06', 22.75),
+(5, 9, 'Pasta dental especial',      '2026-11-27', NULL,         12.00),
+(6, 4, 'Crema para la piel',         '2026-12-05', NULL,         15.50),
+(7, 7, 'Suplemento articular',       '2026-11-25', '2027-02-25', 34.00),
+(8, 1, 'Vendaje de pata',            '2026-11-15', '2026-11-22', 20.00);</code></pre>
+        </div>
+
+        <div class="note blue">
+          <p><strong>Comprobación rápida:</strong> haz un <code>SELECT *</code> de cada tabla y cuenta las filas: 7 dueños, 5 veterinarios, 9 mascotas, 14 citas y 8 tratamientos. Si alguna tabla tiene otro número de filas, revisa los <code>INSERT</code> antes de empezar las consultas.</p>
+        </div>
+      </section>
+
+      <section id="bloque-a" aria-labelledby="h-a">
+        <div class="block-head">
+          <h2 id="h-a"><span class="num teal">A</span> Consultas de una tabla</h2>
+          <span class="block-tag">SELECT · WHERE · ORDER BY · LIMIT</span>
+        </div>
+        <p class="lead">Empezamos por lo básico: cada consulta usa <strong>una sola tabla</strong>. Sirven para calentar y para comprobar que los datos están bien insertados.</p>
+        <ol class="exercises">
+          <li><span class="ex-num">1</span><div class="ex-body"><p>Muestra el <strong>nombre, la especie y la raza</strong> de todas las mascotas, ordenadas alfabéticamente por su nombre.</p><div class="chips"><span class="chip">mascotas</span><span class="chip tech">ORDER BY</span></div></div></li>
+          <li><span class="ex-num">2</span><div class="ex-body"><p>Muestra <strong>todas las columnas</strong> de los dueños que viven en <strong>Salamanca</strong>.</p><div class="chips"><span class="chip">duenos</span><span class="chip tech">WHERE</span></div></div></li>
+          <li><span class="ex-num">3</span><div class="ex-body"><p>Muestra la <strong>fecha, la hora, el motivo y el precio</strong> de las citas del mes de <strong>noviembre de 2026</strong>, ordenadas por fecha.</p><div class="chips"><span class="chip">citas</span><span class="chip tech">WHERE con fechas</span><span class="chip tech">ORDER BY</span></div></div></li>
+          <li><span class="ex-num">4</span><div class="ex-body"><p>Muestra el nombre y la fecha de nacimiento de las mascotas que son <strong>perros</strong>, ordenadas de la más mayor a la más joven.</p><div class="chips"><span class="chip">mascotas</span><span class="chip tech">WHERE</span><span class="chip tech">ORDER BY</span></div></div></li>
+          <li><span class="ex-num">5</span><div class="ex-body"><p>Muestra las <strong>3 citas más caras</strong>: su fecha, su motivo y su precio.</p><div class="chips"><span class="chip">citas</span><span class="chip tech">ORDER BY DESC</span><span class="chip tech">LIMIT</span></div></div></li>
+          <li><span class="ex-num">6</span><div class="ex-body"><p>Muestra el nombre y la fecha de inicio de los tratamientos que <strong>todavía están en curso</strong> (los que no tienen fecha de fin).</p><div class="chips"><span class="chip">tratamientos</span><span class="chip tech">IS NULL</span></div></div></li>
+          <li><span class="ex-num">7</span><div class="ex-body"><p>Muestra el nombre y el correo electrónico de los veterinarios cuya especialidad es <strong>«Medicina general»</strong>.</p><div class="chips"><span class="chip">veterinarios</span><span class="chip tech">WHERE</span></div></div></li>
+          <li><span class="ex-num">8</span><div class="ex-body"><p>Muestra el nombre, la especie y la fecha de nacimiento de las mascotas <strong>nacidas a partir del año 2022</strong>, ordenadas por fecha de nacimiento.</p><div class="chips"><span class="chip">mascotas</span><span class="chip tech">WHERE con fechas</span><span class="chip tech">ORDER BY</span></div></div></li>
+        </ol>
+      </section>
+
+      <section id="bloque-b" aria-labelledby="h-b">
+        <div class="block-head">
+          <h2 id="h-b"><span class="num teal">B</span> Consultas de dos tablas</h2>
+          <span class="block-tag">Unión de tablas en el WHERE</span>
+        </div>
+        <p class="lead">Ahora unimos <strong>dos tablas</strong>: ponlas en el <code>FROM</code> separadas por una coma e iguala en el <code>WHERE</code> la clave ajena con la clave primaria correspondiente. Si olvidas esa condición, el resultado se multiplica y sale mal: compruébalo.</p>
+        <ol class="exercises">
+          <li><span class="ex-num">9</span><div class="ex-body"><p>Muestra el <strong>nombre de cada mascota</strong> junto con el <strong>nombre de su dueño</strong>.</p><div class="chips"><span class="chip">mascotas</span><span class="chip">duenos</span></div></div></li>
+          <li><span class="ex-num">10</span><div class="ex-body"><p>Muestra el nombre y la especie de las mascotas cuyos dueños viven en <strong>Salamanca</strong>, junto con el nombre del dueño.</p><div class="chips"><span class="chip">mascotas</span><span class="chip">duenos</span><span class="chip tech">WHERE</span></div></div></li>
+          <li><span class="ex-num">11</span><div class="ex-body"><p>Para cada cita, muestra su <strong>fecha</strong>, el <strong>nombre de la mascota</strong> y el <strong>motivo</strong>, ordenado por fecha.</p><div class="chips"><span class="chip">citas</span><span class="chip">mascotas</span><span class="chip tech">ORDER BY</span></div></div></li>
+          <li><span class="ex-num">12</span><div class="ex-body"><p>Para cada cita, muestra su <strong>fecha</strong>, el <strong>nombre del veterinario</strong> que la atendió y su <strong>especialidad</strong>.</p><div class="chips"><span class="chip">citas</span><span class="chip">veterinarios</span></div></div></li>
+          <li><span class="ex-num">13</span><div class="ex-body"><p>Muestra el <strong>nombre de cada tratamiento</strong>, el <strong>nombre de la mascota</strong> que lo sigue y su <strong>coste</strong>, ordenado por coste de mayor a menor.</p><div class="chips"><span class="chip">tratamientos</span><span class="chip">mascotas</span><span class="chip tech">ORDER BY DESC</span></div></div></li>
+          <li><span class="ex-num">14</span><div class="ex-body"><p>Muestra el nombre y la especie de las mascotas de la dueña <strong>Carmen López Ortiz</strong>.</p><div class="chips"><span class="chip">mascotas</span><span class="chip">duenos</span><span class="chip tech">WHERE</span></div></div></li>
+          <li><span class="ex-num">15</span><div class="ex-body"><p>Muestra la fecha, la hora y el motivo de las citas atendidas por el veterinario <strong>Sergio Navarro</strong>.</p><div class="chips"><span class="chip">citas</span><span class="chip">veterinarios</span><span class="chip tech">WHERE</span></div></div></li>
+          <li><span class="ex-num">16</span><div class="ex-body"><p>Muestra la fecha y el motivo de todas las citas de la mascota llamada <strong>Luna</strong>, ordenadas por fecha.</p><div class="chips"><span class="chip">citas</span><span class="chip">mascotas</span><span class="chip tech">WHERE</span><span class="chip tech">ORDER BY</span></div></div></li>
+        </ol>
+      </section>
+
+      <section id="bloque-c" aria-labelledby="h-c">
+        <div class="block-head">
+          <h2 id="h-c"><span class="num teal">C</span> Consultas de tres tablas</h2>
+          <span class="block-tag">Dos uniones en el mismo WHERE</span>
+        </div>
+        <p class="lead">El salto es pequeño: con <strong>tres tablas</strong> necesitas <strong>dos condiciones de unión</strong> en el <code>WHERE</code>, una por cada relación que uses. Piensa el camino: ¿qué tabla hace de puente entre las otras dos?</p>
+        <ol class="exercises">
+          <li><span class="ex-num">17</span><div class="ex-body"><p>Para cada cita, muestra su <strong>fecha</strong>, el <strong>nombre de la mascota</strong>, el <strong>nombre de su dueño</strong> y el <strong>motivo</strong>.</p><div class="chips"><span class="chip">citas</span><span class="chip">mascotas</span><span class="chip">duenos</span></div></div></li>
+          <li><span class="ex-num">18</span><div class="ex-body"><p>Para cada cita, muestra su <strong>fecha</strong>, el <strong>nombre de la mascota</strong>, el <strong>nombre del veterinario</strong> y el <strong>precio</strong>, ordenado por fecha.</p><div class="chips"><span class="chip">citas</span><span class="chip">mascotas</span><span class="chip">veterinarios</span><span class="chip tech">ORDER BY</span></div></div></li>
+          <li><span class="ex-num">19</span><div class="ex-body"><p>Muestra el <strong>nombre de la mascota</strong>, el <strong>nombre de su dueño</strong> y el <strong>nombre del tratamiento</strong>, solo de los tratamientos que <strong>siguen en curso</strong>.</p><div class="chips"><span class="chip">tratamientos</span><span class="chip">mascotas</span><span class="chip">duenos</span><span class="chip tech">IS NULL</span></div></div></li>
+          <li><span class="ex-num">20</span><div class="ex-body"><p>Muestra la <strong>fecha</strong>, el <strong>nombre de la mascota</strong> y el <strong>nombre del veterinario</strong> de las citas cuyo motivo tenga que ver con una <strong>vacuna</strong>.</p><div class="chips"><span class="chip">citas</span><span class="chip">mascotas</span><span class="chip">veterinarios</span><span class="chip tech">LIKE</span></div></div></li>
+          <li><span class="ex-num">21</span><div class="ex-body"><p>Muestra el <strong>nombre del dueño</strong>, el <strong>nombre de su mascota</strong> y la <strong>fecha</strong> de las citas del mes de <strong>diciembre de 2026</strong>, ordenado por fecha.</p><div class="chips"><span class="chip">citas</span><span class="chip">mascotas</span><span class="chip">duenos</span><span class="chip tech">WHERE con fechas</span><span class="chip tech">ORDER BY</span></div></div></li>
+        </ol>
+      </section>
+
+      <section id="bloque-d" aria-labelledby="h-d">
+        <div class="block-head">
+          <h2 id="h-d"><span class="num teal">D</span> Agrupar y contar: GROUP BY y HAVING</h2>
+          <span class="block-tag">COUNT · GROUP BY · HAVING</span>
+        </div>
+        <p class="lead">Último bloque de técnica: <strong>contar filas por grupos</strong>. Recuerda la diferencia: el <code>WHERE</code> filtra filas <em>antes</em> de agrupar, y el <code>HAVING</code> filtra <em>los grupos ya formados</em>, por ejemplo los que tienen un conteo mayor que algo.</p>
+        <ol class="exercises">
+          <li><span class="ex-num">22</span><div class="ex-body"><p>Muestra <strong>cuántas mascotas hay de cada especie</strong>: la especie y el número de mascotas.</p><div class="chips"><span class="chip">mascotas</span><span class="chip tech">COUNT</span><span class="chip tech">GROUP BY</span></div></div></li>
+          <li><span class="ex-num">23</span><div class="ex-body"><p>Muestra <strong>cuántas mascotas tiene cada dueño</strong>: el nombre del dueño y el número de sus mascotas.</p><div class="chips"><span class="chip">mascotas</span><span class="chip">duenos</span><span class="chip tech">COUNT</span><span class="chip tech">GROUP BY</span></div></div></li>
+          <li><span class="ex-num">24</span><div class="ex-body"><p>Muestra <strong>cuántas citas ha tenido cada mascota</strong>: el nombre de la mascota y su número de citas, ordenado de mayor a menor número de citas.</p><div class="chips"><span class="chip">citas</span><span class="chip">mascotas</span><span class="chip tech">COUNT</span><span class="chip tech">GROUP BY</span><span class="chip tech">ORDER BY</span></div></div></li>
+          <li><span class="ex-num">25</span><div class="ex-body"><p>Muestra <strong>cuántas citas ha atendido cada veterinario</strong>: su nombre y el número de citas.</p><div class="chips"><span class="chip">citas</span><span class="chip">veterinarios</span><span class="chip tech">COUNT</span><span class="chip tech">GROUP BY</span></div></div></li>
+          <li><span class="ex-num">26</span><div class="ex-body"><p>Muestra <strong>cuántos tratamientos ha tenido cada mascota</strong>: el nombre de la mascota y el número de tratamientos.</p><div class="chips"><span class="chip">tratamientos</span><span class="chip">mascotas</span><span class="chip tech">COUNT</span><span class="chip tech">GROUP BY</span></div></div></li>
+          <li><span class="ex-num">27</span><div class="ex-body"><p>Muestra las <strong>especies de las que hay más de 2 mascotas</strong>, con su número de mascotas.</p><div class="chips"><span class="chip">mascotas</span><span class="chip tech">GROUP BY</span><span class="chip tech">HAVING</span></div></div></li>
+          <li><span class="ex-num">28</span><div class="ex-body"><p>Muestra las <strong>mascotas que han tenido más de una cita</strong>, con su número de citas.</p><div class="chips"><span class="chip">citas</span><span class="chip">mascotas</span><span class="chip tech">GROUP BY</span><span class="chip tech">HAVING</span></div></div></li>
+          <li><span class="ex-num">29</span><div class="ex-body"><p>Muestra los <strong>dueños que tienen más de una mascota</strong>, con el número de mascotas de cada uno.</p><div class="chips"><span class="chip">mascotas</span><span class="chip">duenos</span><span class="chip tech">GROUP BY</span><span class="chip tech">HAVING</span></div></div></li>
+        </ol>
+      </section>
+
+      <section id="reto" aria-labelledby="h-reto">
+        <div class="block-head">
+          <h2 id="h-reto"><span class="num" style="background:var(--amber);">★</span> Reto final</h2>
+          <span class="block-tag">Todo junto</span>
+        </div>
+        <p class="lead">Tres consultas que mezclan todo lo de la tanda. Si te salen estas, dominas el tema.</p>
+        <ol class="exercises">
+          <li class="reto"><span class="ex-num">30</span><div class="ex-body"><p>Muestra las <strong>3 mascotas con más citas</strong> de la clínica: su nombre, su especie y su número de citas.</p><div class="chips"><span class="chip">citas</span><span class="chip">mascotas</span><span class="chip tech">GROUP BY</span><span class="chip tech">ORDER BY DESC</span><span class="chip tech">LIMIT</span></div></div></li>
+          <li class="reto"><span class="ex-num">31</span><div class="ex-body"><p>Listado de las citas de <strong>diciembre de 2026</strong>: fecha, hora, nombre de la mascota, nombre de su dueño y motivo, ordenado por fecha y hora.</p><div class="chips"><span class="chip">citas</span><span class="chip">mascotas</span><span class="chip">duenos</span><span class="chip tech">WHERE con fechas</span><span class="chip tech">ORDER BY</span></div></div></li>
+          <li class="reto"><span class="ex-num">32</span><div class="ex-body"><p>Muestra los <strong>veterinarios que han atendido más de 2 citas</strong>: su nombre y su número de citas, ordenado de mayor a menor.</p><div class="chips"><span class="chip">citas</span><span class="chip">veterinarios</span><span class="chip tech">GROUP BY</span><span class="chip tech">HAVING</span><span class="chip tech">ORDER BY</span></div></div></li>
+        </ol>
+      </section>
+
+      <section id="entrega" aria-labelledby="h-entrega">
+        <h2 id="h-entrega"><span class="num">✓</span> Qué tienes que entregar</h2>
+        <div class="card">
+          <p style="margin-top:0;">Entrega <strong>un único archivo</strong> llamado <code>consultas_clinica_veterinaria.sql</code> que contenga, en este orden:</p>
+          <ul style="margin:0; padding-left:22px; display:grid; gap:7px;">
+            <li>El script de creación de la base de datos y las tablas (el DDL del paso 1).</li>
+            <li>El script de inserción de datos (el paso 2), sin cambiar ningún dato.</li>
+            <li>Las 32 consultas, en orden, cada una precedida de un comentario con su número: <code>-- Consulta 1</code>, <code>-- Consulta 2</code>, …</li>
+          </ul>
+          <p>Antes de entregarlo, ejecútalo entero de principio a fin en una base de datos vacía: tiene que funcionar del tirón, sin errores. Si alguna consulta devuelve un resultado que no tiene sentido (por ejemplo, cientos de filas), revisa si te falta alguna condición de unión en el <code>WHERE</code>.</p>
+          <p style="margin-bottom:0;">
+            <button class="btn solid" type="button" data-download="sql-ddl" data-filename="01_crear_bd.sql">Descargar el DDL</button>
+            <button class="btn solid" type="button" data-download="sql-datos" data-filename="02_insertar_datos.sql">Descargar los datos</button>
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <div class="card">
+          IES Venancio Blanco · Bases de Datos · 1.º DAM — Tanda final de consultas SQL · Clínica Veterinaria «Patitas»<br />
+          Base de datos nueva, distinta de las de las tandas anteriores: esta la creas tú desde cero.
+        </div>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        function textOf(id) {
+          var el = document.getElementById(id);
+          return el ? el.textContent.replace(/^\n+/, "") : "";
+        }
+        function download(id, filename) {
+          var blob = new Blob([textOf(id)], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+        }
+        function copyText(id, btn) {
+          var txt = textOf(id);
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "¡Copiado!";
+            setTimeout(function () { btn.textContent = old; }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = txt;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        }
+        var dl = document.querySelectorAll("[data-download]");
+        for (var i = 0; i < dl.length; i++) {
+          dl[i].addEventListener("click", function () {
+            download(this.getAttribute("data-download"), this.getAttribute("data-filename"));
+          });
+        }
+        var cp = document.querySelectorAll("[data-copy]");
+        for (var j = 0; j < cp.length; j++) {
+          cp[j].addEventListener("click", function () {
+            copyText(this.getAttribute("data-copy"), this);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

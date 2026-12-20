@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión de Proyecto UT1 · Economía Circular · 2.º SMR</title>
+<style>
+:root{
+  --navy:#12345B;
+  --blue:#0B5ED7;
+  --blue2:#3F6FB5;
+  --blue3:#EAF3FF;
+  --blue4:#D7E9FF;
+  --cyan:#DFF4FF;
+  --green:#198754;
+  --greenbg:#EAF7EF;
+  --yellow:#F4B400;
+  --yellowbg:#FFF8DD;
+  --red:#C0392B;
+  --bg:#F5F9FF;
+  --text:#243447;
+  --muted:#66788A;
+  --border:#D7E3F0;
+  --white:#fff;
+  --shadow:0 10px 30px rgba(20,60,100,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:linear-gradient(180deg,#f8fbff 0%,#eef6ff 100%);
+  line-height:1.55;
+}
+header{
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  color:white;
+  padding:32px 20px 28px;
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:"";
+  position:absolute;
+  width:260px;height:260px;border-radius:50%;
+  right:-70px;top:-90px;
+  background:rgba(255,255,255,.08);
+}
+.wrap{max-width:1180px;margin:auto}
+.hero{
+  display:grid;
+  grid-template-columns:1.5fr .7fr;
+  gap:24px;
+  align-items:center;
+}
+.kicker{
+  display:inline-block;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.22);
+  padding:6px 11px;border-radius:999px;
+  font-weight:800;font-size:.9rem;
+}
+h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;margin:.45rem 0}
+.hero-card{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:18px;padding:18px;
+  backdrop-filter:blur(4px);
+}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid var(--border);
+  box-shadow:0 3px 12px rgba(20,60,100,.06)
+}
+nav .inner{
+  max-width:1180px;margin:auto;padding:9px 12px;
+  display:flex;gap:8px;overflow:auto
+}
+nav a{
+  text-decoration:none;color:var(--navy);
+  font-weight:800;padding:8px 11px;border-radius:10px;white-space:nowrap
+}
+nav a:hover{background:var(--blue3);color:var(--blue)}
+main{max-width:1180px;margin:24px auto;padding:0 16px 50px}
+section{
+  background:white;border:1px solid var(--border);
+  border-radius:20px;padding:24px;margin:20px 0;
+  box-shadow:var(--shadow)
+}
+h2{margin-top:0;color:var(--navy);font-size:1.65rem}
+h3{color:var(--blue);margin-bottom:.4rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{
+  border:1px solid var(--border);border-radius:16px;
+  padding:17px;background:white
+}
+.card.soft{background:var(--blue3)}
+.card.green{background:var(--greenbg);border-color:#c7e7d3}
+.card.yellow{background:var(--yellowbg);border-color:#f0df99}
+.role{
+  min-height:210px;display:flex;flex-direction:column;justify-content:space-between
+}
+.role .num{
+  display:grid;place-items:center;width:42px;height:42px;
+  border-radius:50%;background:var(--blue);color:white;font-weight:900
+}
+.tag{
+  display:inline-block;border-radius:999px;padding:5px 9px;
+  font-size:.82rem;font-weight:800;background:var(--blue3);color:var(--blue);
+  margin:2px 3px 2px 0
+}
+.timeline{display:grid;gap:13px}
+.step{
+  display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:start;
+  border:1px solid var(--border);border-radius:15px;padding:14px;background:#fff
+}
+.step .time{
+  background:var(--blue);color:white;border-radius:12px;
+  padding:8px 5px;text-align:center;font-weight:900;font-size:.92rem
+}
+.callout{
+  background:var(--blue3);border:1px solid var(--blue4);
+  border-radius:14px;padding:15px;margin:12px 0
+}
+.callout.warn{background:var(--yellowbg);border-color:#efd98a}
+.callout.green{background:var(--greenbg);border-color:#c3e3cf}
+.flow{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0
+}
+.flow span{
+  padding:9px 12px;border-radius:10px;border:1px solid var(--border);
+  background:white;font-weight:800
+}
+.flow b{color:var(--blue2);font-size:1.3rem}
+textarea,input{
+  width:100%;padding:10px 11px;border:1px solid #bdd0e3;
+  border-radius:10px;font:inherit;background:white
+}
+textarea{min-height:78px;resize:vertical}
+table{width:100%;border-collapse:collapse;min-width:800px}
+th,td{border-bottom:1px solid var(--border);padding:11px;vertical-align:top}
+th{background:var(--blue3);color:var(--navy);text-align:left}
+.tablewrap{overflow:auto}
+.checklist label{
+  display:block;padding:10px 12px;margin:8px 0;
+  border:1px solid var(--border);border-radius:12px;background:#fbfdff
+}
+.progress{
+  height:12px;background:#e9eef5;border-radius:999px;overflow:hidden;margin:12px 0
+}
+.progress > div{
+  height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:.25s
+}
+button{
+  border:0;background:var(--blue);color:white;
+  padding:10px 13px;border-radius:10px;font-weight:800;cursor:pointer
+}
+button.secondary{background:var(--blue2)}
+button.ghost{background:#edf5ff;color:var(--blue);border:1px solid var(--blue4)}
+button:hover{filter:brightness(.97)}
+.hidden{display:none;margin-top:12px}
+.prompt{
+  white-space:pre-wrap;background:#0f2743;color:#eef6ff;
+  border-radius:14px;padding:16px;font-family:ui-monospace,Consolas,monospace;
+  font-size:.93rem;overflow:auto
+}
+.big-rule{
+  text-align:center;font-weight:900;font-size:1.25rem;color:var(--navy);
+  background:linear-gradient(90deg,#eef5ff,#f8fbff);
+  border:2px dashed #b8d1ee;border-radius:16px;padding:18px
+}
+.small{color:var(--muted);font-size:.92rem}
+footer{text-align:center;color:#5f7183;padding:26px 14px;font-size:.9rem}
+@media(max-width:900px){
+  .hero,.grid2,.grid4{grid-template-columns:1fr}
+}
+@media print{
+  nav,button{display:none!important}
+  body{background:white}
+  section{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="kicker">Digitalización aplicada a los sectores productivos · 2.º SMR</span>
+      <h1>Sesión de proyecto · UT1</h1>
+      <p><strong>Economía Lineal y Circular</strong></p>
+      <p>Hoy avanzamos el Plan de Transformación Digital de vuestra empresa.</p>
+    </div>
+    <div class="hero-card">
+      <strong>🎯 Objetivo de la sesión</strong>
+      <p>Trabajar primero de forma individual, poner las ideas en común y utilizar IA para revisar y mejorar el análisis.</p>
+      <span class="tag" style="background:rgba(255,255,255,.15);color:white">Pensar</span>
+      <span class="tag" style="background:rgba(255,255,255,.15);color:white">Analizar</span>
+      <span class="tag" style="background:rgba(255,255,255,.15);color:white">Justificar</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="inner">
+    <a href="#ruta">Ruta</a>
+    <a href="#roles">Roles</a>
+    <a href="#individual">Trabajo individual</a>
+    <a href="#equipo">Puesta en común</a>
+    <a href="#ia">IA</a>
+    <a href="#entrega">Entrega</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="ruta">
+  <h2>🧭 Ruta de trabajo de hoy</h2>
+  <div class="timeline">
+    <div class="step">
+      <div class="time">5 min</div>
+      <div><strong>1. Repartir responsabilidades</strong><br><span class="small">Cada miembro tendrá una misión diferente.</span></div>
+    </div>
+    <div class="step">
+      <div class="time">15 min</div>
+      <div><strong>2. Trabajo individual</strong><br><span class="small">Cada persona prepara al menos 3 aportaciones propias.</span></div>
+    </div>
+    <div class="step">
+      <div class="time">10 min</div>
+      <div><strong>3. Puesta en común</strong><br><span class="small">Compartimos, comparamos y elegimos los 3 problemas principales.</span></div>
+    </div>
+    <div class="step">
+      <div class="time">10 min</div>
+      <div><strong>4. Revisión con IA</strong><br><span class="small">La IA revisa. El grupo decide.</span></div>
+    </div>
+    <div class="step">
+      <div class="time">10 min</div>
+      <div><strong>5. Preparar la entrega</strong><br><span class="small">Dejamos un documento común con aportaciones individuales visibles.</span></div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <strong>⚠️ Hoy no buscamos un documento bonito.</strong> Buscamos ideas concretas, razonadas y que podáis explicar.
+  </div>
+</section>
+
+<section id="roles">
+  <h2>👥 Fase 1 · Cada persona tiene una misión</h2>
+  <p>Si sois 4, repartid estos roles. Si sois 3, una persona puede asumir dos tareas.</p>
+
+  <div class="grid4">
+    <div class="card role">
+      <div>
+        <div class="num">1</div>
+        <h3>Analista de procesos</h3>
+        <p>Detecta cómo trabaja ahora la empresa y qué procesos son lineales, manuales o poco eficientes.</p>
+      </div>
+      <span class="tag">Procesos</span>
+    </div>
+
+    <div class="card role">
+      <div>
+        <div class="num">2</div>
+        <h3>Detective de recursos</h3>
+        <p>Busca desperdicios de materiales, energía, equipos, papel, información, tiempo o residuos.</p>
+      </div>
+      <span class="tag">Desperdicios</span>
+    </div>
+
+    <div class="card role">
+      <div>
+        <div class="num">3</div>
+        <h3>Diseñador de mejoras</h3>
+        <p>Propone cambios basados en reducir, reutilizar, reparar, recuperar o reciclar.</p>
+      </div>
+      <span class="tag">Mejoras</span>
+    </div>
+
+    <div class="card role">
+      <div>
+        <div class="num">4</div>
+        <h3>Analista de impacto</h3>
+        <p>Explica los beneficios y relaciona las mejoras con los ODS cuando tenga sentido.</p>
+      </div>
+      <span class="tag">Beneficios + ODS</span>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <strong>Regla:</strong> cada persona debe dejar por escrito sus propias aportaciones antes de trabajar en grupo.
+  </div>
+</section>
+
+<section id="individual">
+  <h2>✍️ Fase 2 · Trabajo individual</h2>
+  <p>Cada persona debe preparar <strong>al menos 3 aportaciones concretas</strong> de su apartado.</p>
+
+  <div class="grid2">
+    <div class="card yellow">
+      <h3>❌ Demasiado general</h3>
+      <p>“La empresa gasta mucha energía”.</p>
+    </div>
+    <div class="card green">
+      <h3>✅ Mucho mejor</h3>
+      <p>“Los ordenadores de administración permanecen encendidos durante la noche aunque nadie los utiliza”.</p>
+    </div>
+  </div>
+
+  <div class="flow">
+    <span>¿Qué ocurre ahora?</span><b>→</b>
+    <span>¿Qué problema provoca?</span><b>→</b>
+    <span>¿Qué podríamos cambiar?</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Aportación 1</h3>
+      <textarea placeholder="Escribe una situación concreta..."></textarea>
+    </div>
+    <div class="card">
+      <h3>Aportación 2</h3>
+      <textarea placeholder="Escribe una segunda situación..."></textarea>
+    </div>
+    <div class="card">
+      <h3>Aportación 3</h3>
+      <textarea placeholder="Escribe una tercera situación..."></textarea>
+    </div>
+    <div class="card soft">
+      <h3>💡 Pistas</h3>
+      <p>Piensa en: materiales, energía, equipos, papel, información, stock, residuos, transporte, tiempo, compras duplicadas o sustitución prematura de equipos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="equipo">
+  <h2>🗣️ Fase 3 · Puesta en común</h2>
+  <p>Cada integrante dispone de <strong>máximo 2 minutos</strong> para explicar sus conclusiones.</p>
+
+  <div class="callout">
+    <strong>El grupo debe terminar esta fase con:</strong>
+    <ul>
+      <li>3 problemas importantes seleccionados.</li>
+      <li>3 propuestas de mejora.</li>
+      <li>Una justificación para cada propuesta.</li>
+    </ul>
+  </div>
+
+  <div class="flow">
+    <span>PROBLEMA</span><b>→</b>
+    <span>CAMBIO</span><b>→</b>
+    <span>BENEFICIO</span><b>→</b>
+    <span>JUSTIFICACIÓN / ODS</span>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Problema actual</th>
+          <th>Cambio propuesto</th>
+          <th>Beneficio esperado</th>
+          <th>ODS / justificación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+        <tr><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+        <tr><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="ia">
+  <h2>🤖 Fase 4 · Utilizamos IA para revisar, no para copiar</h2>
+
+  <div class="grid2">
+    <div class="card yellow">
+      <h3>❌ No hagáis esto</h3>
+      <p>“Hazme el proyecto de economía circular de una empresa”.</p>
+    </div>
+    <div class="card green">
+      <h3>✅ Sí hagáis esto</h3>
+      <p>Dad a la IA vuestro análisis y pedidle que lo revise, detecte fallos y proponga mejoras.</p>
+    </div>
+  </div>
+
+  <button onclick="toggle('prompt')">Ver prompt recomendado</button>
+  <button class="secondary" onclick="copyPrompt()">Copiar prompt</button>
+
+  <div id="prompt" class="hidden">
+    <div id="promptText" class="prompt">Somos un grupo de 2.º SMR y estamos realizando un Plan de Transformación Digital de [EMPRESA].
+
+Hemos analizado la empresa y hemos llegado a estas conclusiones:
+
+[PEGAR APORTACIONES DEL GRUPO]
+
+Revisa nuestro trabajo.
+
+1. Detecta ideas demasiado generales o poco justificadas.
+2. Dinos qué información falta.
+3. Propón mejoras concretas que no hayamos considerado.
+4. Comprueba si nuestras propuestas corresponden realmente a economía circular.
+5. Sugiere qué ODS podrían relacionarse con cada propuesta y explica por qué.
+
+No redactes el trabajo final por nosotros. Queremos utilizar tus sugerencias para mejorarlo.</div>
+    <p id="copied" class="small"></p>
+  </div>
+
+  <div class="callout warn">
+    <strong>La IA propone. El grupo decide.</strong><br>
+    No aceptéis una respuesta solo porque “suena bien”. Tenéis que entenderla, revisarla y poder defenderla.
+  </div>
+</section>
+
+<section id="entrega">
+  <h2>📘 Fase 5 · ¿Qué tenéis que entregar hoy?</h2>
+
+  <div class="checklist">
+    <label><input type="checkbox" onchange="updateProgress()"> 1. Nombre de la empresa, actividad, productos/servicios y clientes.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> 2. Aportaciones individuales: nombre de cada integrante + sus 3 aportaciones.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> 3. Los 3 problemas principales seleccionados por el grupo.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> 4. Tres propuestas con problema → cambio → beneficio → justificación.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> 5. Relación con ODS cuando corresponda.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> 6. Qué sugirió la IA.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> 7. Qué sugerencias aceptasteis y cuáles rechazasteis, explicando por qué.</label>
+  </div>
+
+  <div class="progress"><div id="bar"></div></div>
+  <div id="progressText" class="small">0 % completado</div>
+
+  <h3>🧠 Apartado final sobre la IA</h3>
+  <div class="grid2">
+    <div class="card">
+      <strong>¿Qué nos sugirió la IA?</strong>
+      <textarea></textarea>
+    </div>
+    <div class="card">
+      <strong>¿Qué hemos aceptado y por qué?</strong>
+      <textarea></textarea>
+    </div>
+    <div class="card">
+      <strong>¿Qué hemos rechazado y por qué?</strong>
+      <textarea></textarea>
+    </div>
+    <div class="card soft">
+      <strong>Pregunta de control</strong>
+      <p>¿Podría cualquier miembro del grupo explicar y defender lo que aparece en el documento?</p>
+    </div>
+  </div>
+
+  <div class="big-rule" style="margin-top:18px">
+    Si no sabes explicar una frase que aparece en vuestro trabajo, esa frase no puede formar parte del proyecto.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Digitalización aplicada a los sectores productivos · 2.º SMR</strong><br>
+  UT1 · Economía Lineal y Circular · Sesión de proyecto<br>
+  Profesora: Noemí de la Varga Ávila
+</footer>
+
+<script>
+function toggle(id){
+  const el=document.getElementById(id);
+  el.style.display=(el.style.display==="block")?"none":"block";
+}
+function updateProgress(){
+  const boxes=[...document.querySelectorAll('.checklist input[type="checkbox"]')];
+  const done=boxes.filter(b=>b.checked).length;
+  const pct=Math.round(done/boxes.length*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('progressText').textContent=pct+' % completado';
+}
+function copyPrompt(){
+  const text=document.getElementById('promptText').innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    document.getElementById('copied').textContent='✓ Prompt copiado.';
+    setTimeout(()=>document.getElementById('copied').textContent='',2200);
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscripción a la Jornada de Tecnología</title>
+<style>
+body {font-family:Arial,sans-serif;background:#eee}
+h1{text-align:center}
+form{width:550px;max-width:95%;margin:30px auto;padding:20px;background:white;border:1px solid #777;box-sizing:border-box}
+fieldset{margin-bottom:20px;padding:15px;border:1px solid #999}
+legend{font-weight:bold}
+label.etiqueta{display:block;margin:10px 0 5px}
+.campo{width:100%;padding:8px;box-sizing:border-box;border:1px solid #888;border-radius:4px}
+.campo:focus{outline:2px solid #2866a8}
+button{padding:10px 18px;margin:10px 5px 0 0;background:#2c6399;color:white;border:none}
+</style>
+</head>
+<body>
+<h1>Inscripción a la Jornada de Tecnología</h1>
+<form action="" method="get">
+<fieldset>
+<legend>Datos personales</legend>
+<label class="etiqueta" for="nombre">Nombre y apellidos:</label>
+<input class="campo" type="text" id="nombre" name="nombre" placeholder="Ejemplo: Ana García Pérez" required>
+<label class="etiqueta" for="correo">Correo electrónico:</label>
+<input class="campo" type="email" id="correo" name="correo" required>
+<label class="etiqueta" for="edad">Edad:</label>
+<input class="campo" type="number" id="edad" name="edad" min="16" max="99">
+</fieldset>
+<fieldset>
+<legend>Datos académicos</legend>
+<label class="etiqueta" for="ciclo">Ciclo:</label>
+<select class="campo" id="ciclo" name="ciclo">
+<option value="SMR">SMR</option><option value="ASIR">ASIR</option><option value="DAM">DAM</option><option value="DAW">DAW</option><option value="otro">Otro</option>
+</select>
+</fieldset>
+<fieldset>
+<legend>Taller</legend>
+<p>¿Qué taller prefieres?</p>
+<input type="radio" id="web" name="taller" value="desarrollo_web"><label for="web">Desarrollo web</label><br>
+<input type="radio" id="ia" name="taller" value="inteligencia_artificial"><label for="ia">Inteligencia artificial</label><br>
+<input type="radio" id="bd" name="taller" value="bases_datos"><label for="bd">Bases de datos</label><br>
+<input type="radio" id="ciber" name="taller" value="ciberseguridad"><label for="ciber">Ciberseguridad</label>
+</fieldset>
+<fieldset>
+<legend>Intereses</legend>
+<p>¿Qué temas te interesan?</p>
+<input type="checkbox" id="html" name="interes" value="HTML"><label for="html">HTML</label><br>
+<input type="checkbox" id="css" name="interes" value="CSS"><label for="css">CSS</label><br>
+<input type="checkbox" id="python" name="interes" value="Python"><label for="python">Python</label><br>
+<input type="checkbox" id="sql" name="interes" value="SQL"><label for="sql">SQL</label><br>
+<input type="checkbox" id="interesIA" name="interes" value="IA"><label for="interesIA">Inteligencia artificial</label>
+</fieldset>
+<fieldset>
+<legend>Comentarios</legend>
+<label class="etiqueta" for="comentarios">¿Qué te gustaría aprender durante la jornada?</label>
+<textarea class="campo" id="comentarios" name="comentarios" rows="5" placeholder="Escribe aquí tus comentarios"></textarea>
+</fieldset>
+<button type="submit">Enviar inscripción</button>
+<button type="reset">Borrar formulario</button>
+</form>
+</body>
+</html>

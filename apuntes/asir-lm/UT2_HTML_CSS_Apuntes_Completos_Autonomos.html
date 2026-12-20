@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UT2 · HTML y CSS paso a paso</title>
+<style>
+
+:root{
+  --bg:#f7f4fb;
+  --paper:#ffffff;
+  --ink:#2e2836;
+  --muted:#6d6478;
+  --accent:#7b3f8c;
+  --accent2:#c35b7c;
+  --soft:#f4eafa;
+  --soft2:#fff0f5;
+  --line:#e6d9eb;
+  --code:#251f2b;
+  --ok:#eaf7ef;
+  --warn:#fff7df;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+}
+header.hero{
+  background:linear-gradient(130deg,#51255f,#9c496c);
+  color:#fff;
+  padding:42px 20px;
+}
+.wrap{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:.2rem 0 1rem}
+.hero p{max-width:800px;margin:0;color:#f9eefb}
+.badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+.badge{border:1px solid #ffffff55;border-radius:999px;padding:.35rem .7rem;background:#ffffff18}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:24px;max-width:1180px;margin:auto;padding:28px 20px 70px}
+aside.menu{
+  position:sticky;top:15px;align-self:start;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:16px
+}
+.menu strong{color:var(--accent);text-transform:uppercase;font-size:.78rem;letter-spacing:.08em}
+.menu a{display:block;text-decoration:none;padding:7px 8px;border-radius:8px;color:#523a5f}
+.menu a:hover{background:var(--soft)}
+section.block{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  padding:clamp(20px,3vw,34px);margin-bottom:22px
+}
+h2{color:#5e306c;line-height:1.2}
+h3{color:#7a3c68}
+.kicker{font-weight:800;color:var(--accent2);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.tip,.challenge{
+  border:1px solid var(--line);border-radius:13px;padding:15px;background:#fcfbfd
+}
+.tip{background:var(--ok);border-left:5px solid #4c9b6b}
+.challenge{background:var(--warn);border-left:5px solid #d7a937}
+.code{
+  background:var(--code);color:#f8f3fb;border-radius:12px;padding:16px;
+  overflow:auto;font:13px/1.55 Consolas,monospace;white-space:pre-wrap
+}
+.inline{font-family:Consolas,monospace;background:#f1eaf5;padding:2px 5px;border-radius:5px}
+.example{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}
+.example>div{padding:16px}
+.preview{background:#fff}
+.preview-box{border:1px dashed #cab7d4;border-radius:10px;padding:14px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:10px;text-align:left}
+th{background:var(--soft)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:700;color:#733a72}
+footer{background:#372d3d;color:#eee3f0;padding:25px 20px}
+footer .wrap{max-width:1100px}
+@media(max-width:850px){
+  .layout{display:block}.menu{position:static;margin-bottom:20px}
+  .grid2,.grid3,.example{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p><strong>Lenguajes de Marcas · 1.º ASIR</strong></p>
+    <h1>UT2 · Construimos una web paso a paso</h1>
+    <p>La idea no es memorizar etiquetas: es entender qué hace cada parte, probarla y reutilizarla después en una web completa.</p>
+    <div class="badges">
+      <span class="badge">HTML desde cero</span><span class="badge">Semántica</span>
+      <span class="badge">Tablas</span><span class="badge">CSS inicial</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="menu">
+  <strong>Ruta de clase</strong>
+  <a href="#m1">1 · Documento HTML</a>
+  <a href="#m2">2 · Texto y jerarquía</a>
+  <a href="#m3">3 · Listas</a>
+  <a href="#m4">4 · Enlaces</a>
+  <a href="#m5">5 · Imágenes</a>
+  <a href="#m6">6 · Semántica</a>
+  <a href="#m7">7 · Secciones y artículos</a>
+  <a href="#m8">8 · Tablas</a>
+  <a href="#m9">9 · CSS básico</a>
+  <a href="#m10">10 · Integración</a>
+</aside>
+
+<main>
+<section class="block" id="m1">
+<span class="kicker">Bloque 1</span><h2>El esqueleto de un documento HTML</h2>
+<p>HTML describe la <strong>estructura y significado</strong> del contenido. CSS se encargará más adelante de la apariencia.</p>
+<pre class="code">&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Mi primera web&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;¡Hola, web!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<div class="grid2">
+<div class="card"><h3>&lt;head&gt;</h3><p>Información para el navegador: codificación, título de pestaña, CSS, metadatos…</p></div>
+<div class="card"><h3>&lt;body&gt;</h3><p>Todo lo que el usuario puede ver o con lo que puede interactuar.</p></div>
+</div>
+<div class="tip"><strong>Prueba de clase:</strong> cambia solo <code class="inline">&lt;title&gt;</code>. ¿Qué parte de la pantalla cambia?</div>
+</section>
+
+<section class="block" id="m2">
+<span class="kicker">Bloque 2</span><h2>Texto: títulos, párrafos y énfasis</h2>
+<p>Los títulos crean jerarquía. Normalmente una página tiene un <code class="inline">h1</code> principal y después <code class="inline">h2</code>, <code class="inline">h3</code>… según la estructura.</p>
+<pre class="code">&lt;h1&gt;Guía de supervivencia web&lt;/h1&gt;
+&lt;h2&gt;Material necesario&lt;/h2&gt;
+&lt;p&gt;Solo necesitas un navegador y un editor de texto.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Importante:&lt;/strong&gt; guarda antes de recargar.&lt;/p&gt;
+&lt;p&gt;HTML no es difícil, pero exige &lt;em&gt;orden&lt;/em&gt;.&lt;/p&gt;</pre>
+<div class="challenge"><strong>Microreto:</strong> crea un título principal, dos subtítulos y un párrafo bajo cada subtítulo.</div>
+</section>
+
+<section class="block" id="m3">
+<span class="kicker">Bloque 3</span><h2>Listas: cuando el contenido son elementos relacionados</h2>
+<div class="grid2">
+<div class="card"><h3>Lista sin orden · ul</h3><pre class="code">&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</pre></div>
+<div class="card"><h3>Lista ordenada · ol</h3><pre class="code">&lt;ol&gt;
+  &lt;li&gt;Guardar&lt;/li&gt;
+  &lt;li&gt;Recargar&lt;/li&gt;
+  &lt;li&gt;Comprobar&lt;/li&gt;
+&lt;/ol&gt;</pre></div>
+</div>
+<p>Cada elemento de ambas listas se escribe con <code class="inline">&lt;li&gt;</code>.</p>
+</section>
+
+<section class="block" id="m4">
+<span class="kicker">Bloque 4</span><h2>Enlaces: conectar contenidos</h2>
+<pre class="code">&lt;a href="https://developer.mozilla.org/"&gt;Visitar MDN&lt;/a&gt;
+
+&lt;a href="#contacto"&gt;Ir a contacto&lt;/a&gt;
+
+&lt;section id="contacto"&gt;
+  &lt;h2&gt;Contacto&lt;/h2&gt;
+&lt;/section&gt;</pre>
+<p>El atributo <code class="inline">href</code> indica el destino. Si empieza por <code class="inline">#</code>, apunta a un elemento de la misma página cuyo <code class="inline">id</code> coincida.</p>
+<details><summary>Error típico</summary><p><code class="inline">href="#contacto"</code> no funcionará si el destino tiene <code class="inline">id="contactos"</code>.</p></details>
+</section>
+
+<section class="block" id="m5">
+<span class="kicker">Bloque 5</span><h2>Imágenes: contenido visual con significado</h2>
+<pre class="code">&lt;img src="img/robot.svg"
+     alt="Robot morado saludando"
+     width="320"&gt;</pre>
+<p><code class="inline">src</code> indica dónde está el archivo. <code class="inline">alt</code> describe la imagen cuando no se puede ver o se usa un lector de pantalla.</p>
+<div class="tip"><strong>Regla sencilla:</strong> si la imagen aporta información, escribe un <code class="inline">alt</code> útil. Si solo es decorativa, puede ser <code class="inline">alt=""</code>.</div>
+</section>
+
+<section class="block" id="m6">
+<span class="kicker">Bloque 6</span><h2>HTML semántico: decir qué es cada zona</h2>
+<p>En vez de llenar la página de cajas genéricas, HTML ofrece etiquetas cuyo nombre explica su función.</p>
+<div class="grid3">
+<div class="card"><h3>header</h3><p>Cabecera de la página o de un bloque.</p></div>
+<div class="card"><h3>nav</h3><p>Zona de navegación principal.</p></div>
+<div class="card"><h3>main</h3><p>Contenido principal único de la página.</p></div>
+<div class="card"><h3>section</h3><p>Bloque temático con sentido propio.</p></div>
+<div class="card"><h3>article</h3><p>Contenido autónomo que podría leerse por separado.</p></div>
+<div class="card"><h3>aside</h3><p>Información complementaria.</p></div>
+<div class="card"><h3>footer</h3><p>Pie de página o de un bloque.</p></div>
+</div>
+<pre class="code">&lt;header&gt;...&lt;/header&gt;
+&lt;nav&gt;...&lt;/nav&gt;
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Noticias&lt;/h2&gt;
+    &lt;article&gt;...&lt;/article&gt;
+    &lt;article&gt;...&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;aside&gt;...&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</pre>
+</section>
+
+<section class="block" id="m7">
+<span class="kicker">Bloque 7</span><h2>¿Section o article?</h2>
+<div class="grid2">
+<div class="card"><h3>&lt;section&gt;</h3><p>Agrupa una parte temática: “Servicios”, “Contacto”, “Horario”, “Torneos”… Normalmente tiene un encabezado.</p></div>
+<div class="card"><h3>&lt;article&gt;</h3><p>Representa una pieza independiente: una noticia, una ficha de juego, una entrada, una reseña o una tarjeta de evento.</p></div>
+</div>
+<div class="challenge"><strong>Pregunta rápida:</strong> una sección “Noticias” contiene tres noticias. ¿Qué usarías? <strong>section</strong> para agrupar y un <strong>article</strong> para cada noticia.</div>
+</section>
+
+<section class="block" id="m8">
+<span class="kicker">Bloque 8</span><h2>Tablas sencillas</h2>
+<p>Las tablas son para <strong>datos tabulares</strong>, no para colocar la página.</p>
+<pre class="code">&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Juego&lt;/th&gt;
+      &lt;th&gt;Hora&lt;/th&gt;
+      &lt;th&gt;Aula&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Rocket League&lt;/td&gt;
+      &lt;td&gt;10:00&lt;/td&gt;
+      &lt;td&gt;Aula 3&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+<div class="grid3">
+<div class="card"><strong>tr</strong><p>Fila.</p></div>
+<div class="card"><strong>th</strong><p>Celda de encabezado.</p></div>
+<div class="card"><strong>td</strong><p>Celda de datos.</p></div>
+</div>
+</section>
+
+<section class="block" id="m9">
+<span class="kicker">Bloque 9</span><h2>CSS básico: cambiar la apariencia sin cambiar el contenido</h2>
+<p>En el <code class="inline">&lt;head&gt;</code> enlazamos una hoja externa:</p>
+<pre class="code">&lt;link rel="stylesheet" href="estilos.css"&gt;</pre>
+<p>Y en <code class="inline">estilos.css</code> escribimos reglas:</p>
+<pre class="code">body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f4fb;
+  color: #2e2836;
+}
+
+h1 {
+  color: #7b3f8c;
+}
+
+section {
+  background-color: white;
+  padding: 16px;
+}</pre>
+<p><strong>Selector</strong> → qué elemento elegimos. <strong>Propiedad</strong> → qué queremos cambiar. <strong>Valor</strong> → cómo lo queremos.</p>
+<div class="grid2">
+<div class="card"><h3>Propiedades iniciales</h3><p><code class="inline">color</code>, <code class="inline">background-color</code>, <code class="inline">font-family</code>, <code class="inline">font-size</code>.</p></div>
+<div class="card"><h3>Espacio y borde</h3><p><code class="inline">margin</code>, <code class="inline">padding</code>, <code class="inline">border</code>, <code class="inline">border-radius</code>.</p></div>
+</div>
+</section>
+
+<section class="block" id="m10">
+<span class="kicker">Bloque 10</span><h2>Integración: lo que ya deben ser capaces de construir</h2>
+<p>Al terminar este bloque, el alumnado debería poder crear una página sencilla con:</p>
+<ul>
+<li>estructura HTML correcta;</li>
+<li>cabecera, navegación, contenido principal y pie;</li>
+<li>varias secciones con títulos;</li>
+<li>al menos un <code class="inline">article</code>;</li>
+<li>listas ordenadas y no ordenadas;</li>
+<li>enlaces externos e internos;</li>
+<li>una o más imágenes con <code class="inline">alt</code>;</li>
+<li>una tabla sencilla;</li>
+<li>un archivo CSS externo con colores, tipografía, fondo, espacios y bordes básicos.</li>
+</ul>
+<div class="tip"><strong>Siguiente paso:</strong> antes de enseñar Flexbox, Grid o maquetación más seria, interesa que sepan leer esta estructura y localizar rápidamente dónde tocar cada cosa.</div>
+</section>
+</main>
+</div>
+
+<footer><div class="wrap">UT2 · HTML y CSS paso a paso · Material de aula</div></footer>
+</body>
+</html>

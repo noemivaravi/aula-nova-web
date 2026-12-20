@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com data:; frame-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Aula NOVA</title>
+<link rel="icon" href="assets/logo-aula-nova.svg">
+<link rel="stylesheet" href="css/aula.css">
+</head><body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="in">
+<a class="logo" href="index.html" aria-label="Aula NOVA, inicio"><img src="assets/logo-aulanova-alumnado.svg" alt="AulaNova"></a>
+<nav aria-label="Aulas"><a href="aula.html?curso=dam" data-curso="dam">1.º DAM</a><a href="aula.html?curso=asir" data-curso="asir">1.º ASIR</a><a href="aula.html?curso=daw" data-curso="daw">1.º DAW</a><a href="aula.html?curso=smr" data-curso="smr">2.º SMR</a><a href="comunidad.html" data-curso="comunidad">Comunidad</a></nav>
+<button type="button" class="tema" id="btnTema">☀ Claro</button>
+</div></header>
+<section class="hero"><div class="in"><div>
+<span class="pill">Curso 2026–27 · Formación Profesional</span>
+<h1>Tu aula <span class="nova">NOVA</span></h1>
+<p>Practica lo visto en clase, explora ideas de informática e IA y encuentra los materiales de tus módulos.</p>
+</div><img class="grande" src="assets/hero-aula-nova.jpg" alt=""></div></section>
+<main id="contenido">
+<p class="antetitulo">Elige tu aula</p>
+<h2>¿En qué curso estás?</h2>
+<div class="grid" id="aulas"></div>
+<h2 style="margin-top:32px">Comunidad NOVA</h2>
+<div class="grid"><a class="card" href="comunidad.html" style="--c:#67e8f9"><h3>Noticias, vídeos y experiencias</h3><p>Lo que compartís entre cursos, revisado por tu profesora antes de publicarse. Puedes comentar y contar qué te ha funcionado.</p><span class="btn">Entrar →</span></a></div>
+</main>
+<footer>Aula NOVA · Materiales por curso y asignatura</footer>
+<script src="config.js"></script>
+<script src="data/cursos.js"></script>
+<script src="data/comunidad.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/inicio.js"></script>
+</body></html>

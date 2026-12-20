@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coloca la página con Flexbox · La Taberna del Dragón Dormido</title><style>
+:root{color-scheme:light;--azul:#0b4f8a;--azul2:#1677c8;--claro:#eaf4fc;--borde:#b9d7ef;--texto:#17324a;--ok:#137a4a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f4f9fd;color:var(--texto);line-height:1.55}
+header.top{background:linear-gradient(120deg,#083a66,#1677c8);color:#fff;padding:22px 5vw;display:flex;align-items:center;gap:20px}
+header.top img{width:82px;height:82px;object-fit:contain;background:#fff;border-radius:14px;padding:6px}
+h1{margin:0;font-size:clamp(1.5rem,4vw,2.3rem)}header.top p{margin:4px 0 0;opacity:.92}
+main{max-width:1050px;margin:auto;padding:24px 18px 50px}.card{background:#fff;border:2px solid var(--borde);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 8px 24px #0b4f8a18}
+h2{color:var(--azul)}code{background:var(--claro);padding:2px 6px;border-radius:6px}
+pre{background:#102f4a;color:#eaf6ff;padding:16px;border-radius:12px;overflow:auto;max-height:520px}pre code{background:none;color:inherit;padding:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px}.meta span{background:var(--claro);border:1px solid var(--borde);padding:6px 12px;border-radius:999px;font-weight:600}
+button.copiar{background:var(--azul2);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
+details{background:#fff8e8;border:1px solid #ecd28a;border-radius:12px;padding:12px 16px;margin-top:12px}summary{cursor:pointer;font-weight:700}
+.aviso{border-left:6px solid var(--ok);background:#edf9f2;padding:12px 16px;border-radius:10px}
+.esquema{border:2px dashed var(--azul2);border-radius:14px;padding:12px;background:#f7fbff}
+.esquema .fila{display:flex;gap:10px;margin:10px 0}.esquema .caja{background:#55357f;color:#fff;border-radius:10px;padding:12px;text-align:center;font-weight:700}
+.grow2{flex:2}.grow1{flex:1}.extremos{justify-content:space-between}.centro{justify-content:center}.wrap{flex-wrap:wrap}.wrap .caja{flex:1 1 150px}
+footer{text-align:center;color:#5a7185;padding:20px}@media(max-width:640px){header.top{flex-direction:column;text-align:center}}
+</style></head><body>
+<header class="top"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBhUIBxIWFhUVFyIbGBUYGRkgIRsiHiEfHRwYGh8fIiklHyMxIh8aLTEnKiktOjoxICUzOD8tNygtLisBCgoKBQUFDgUFDisZExkrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrK//AABEIAMgAyAMBIgACEQEDEQH/xAAbAAEBAAMBAQEAAAAAAAAAAAAABgQFBwIDAf/EAD4QAAEDAwMBBgQDBQYHAQAAAAEAAgMEBREGEiExBxMiQVFhFDJxgUJikRUWI1LBM0OSobGyJWNygqLw8ST/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8A7iiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAi1V81DabDGH3aZrN3yt5LnezWty532C/dP32g1DQmstjiWhxYdzXNIc3qCHchBtEUodYTTXOaitlBUTCB/dvkaYWt3YBIG94PmF9H37URdiG0yfV1RAP8ARzkFOikprzq9rS4W6BoHm+rHH1xGtBX68vVJxJJamu/l+Kkef0YzKDpiLnmkNU6vvF+bBWUsXw2CXTsZOwDjw7e9Dd3Po37roaAiIgIiICIiAiIgIiICIiAiIgIiICIiDS37TVvvkjKioDmTRHMU8Z2vZ9D5j2IIXOtCX686ftT7hcoTUUktTK59RHkyxu3lpfIwDlp25y3outyyMhjMkpAAGSScAD1JUl2Shv7iQvbzufK7P1leg+fZjLJW0tZdSCI6mskkiJBG5mGta7B9dq9V+rr3a6mVldaah7GE7JIHMkDm+TiOC0+ysgABgKY13Lf4rZv05UU0BGTJJP5DHG3ILR5/MEERdtexatpH2OqpYqdsnhLq6UswfItYG5JHBHIVPbq3SegrdFaaqePvo2AOLWZkd+ZzY2lw+6jZKSW76QpbpcpqieqqpWxwsnIEcbySHTNjaA1zQ0Oc0nPkuoaesNq09AKOgaN5GXPcQZJD+J7z1dyf80EnqrtQtdNYJJ7DL/HbghssUzQRuG4Dc0DO3PmreyXaivdsZcra8PjkGQR/mCPIj0WXJGyVhZKAQeoIyFyi23mDQvaNU2Yt20M74yCPlglkbkD8rXYd9MDyQdbREQEREBERAREQEREBERAREQEREBERBEdrUoGnYqWT5J6uGKQerHOy4ffC8dmg/Z1XX6fhOYqWp/hflbIN/d/Y5/Veu0G2xaju1Fp2pc9schkleWHDv4TQGEHy8UgP2W60lpuDTNC+ISOlkkkMks0nzPcfM/QIN8uf6gsVko9TfGstc9XPL4y4cxNPTnvHhgPHoqXUmqbTplkct6eWNldta7a5wz15LQcL1Qaq0/cXBtDWQPJ6ASMz+mcoI+5RX++60o6aoayk7mKWZuwiVw+WLnLQwO8Rx82OVjX2k0TQ3PuqmsqjXNzl8Mkr5zkfIQwEAflwAs+/yakj7QnTadbTykUY/hylzfCZDkNcDyS5vnhaKyvkufaLDVamhjt9UwuLGMa7NVkYwZM7HAenVBdaAlvMtg/46JNwkcI3SgNkdHnwOkA6Ox1+i1FvslLq6iubq4ZZVVBjY70EAEbHt+jw8qn1Tdm2PTs9yd1jjJaPV3Rrfu4gLzpK2Gz6agoH/MyMbz6uPief8RKDR9mN6qq61vs93P8A+qif3Uv5gPkk+4HX2VoucUsJd23yz2s5YKQCqx0D8+BrvzYDT+q6OgIiICIiAiIgIiICIiAiIgIiICIiDnmububRrGGWnG6c0crIGfzSPfGBn2ABJJ8gV8GX+Vum6vTmupGMqGU7z3oOGzxuaQ2SM8Zdngj1wvXaNJS0t9dNXYDXWypa0n1yzhp9SDj7qavGl7nDoKmi1XPCaePuyZjG/v6cOLQWMLSQ4cgZP9Ag9iCWzQUFqulc0R7Y6pjKtpBD2DxQMmPhAJOMO5aCFUaboNH9oFo/aM9DCJA4sla3GWuHXD2Y3DnIPutDJQSWTWtDT6oqhU0WyT4aaYNPjeGju5HdDwAWuPqqfswqY4oKmxS9331LMd742tDZGyZdHJ4ePl4x5bUGmGibFR9oLbbTiWON9GXgMnmB3NkAPO7OMO6Kwt2itP26tbWwwbpGnLZJHySFp9Wl7jg/RedU6XfeayG5W+d1PU0+7u5Q0OBDvma9p+YcLAdQ9oIGxtZRf9Rgkz+m7CD1rZwuV8odPeUkvfyj8kHiAPsXln6L53rVNXdat1j0ViSbpLU9YqceZz0e/wBGj7rn1BYrprrXlTDc69xbTxiMyRx7BINxBYAHfLva7z5wuk6BdJRxT6fqGRtdRvDd0TdrXte0OZJt8nEdfcINppfT1Jpu2/CUpLnOO6SV3LpHnq9x9VuURAREQEREBERAREQEREBERAREQERfmOcoNLqfS1n1TTthvUW8MJLTkggkYPI/94ChrraNZDTL9GNgbURuAjjrTI0bY8j+1YedwAxwuqIgg6PsyoKaoijknkkpYnb20cga5geWlucnnbyTt9VW2qzWyzsLLVBHEHHLhGxrc/XHVZ6IC1mpbl+x9Pz3Hzjjc4e5x4R9zhbNSWuZBW1VJp6Pk1E4e8f8qEiR+fqQwfdBruzq3i33yrpR/cw00RPq4Mc95+7nk/dbTTREmsrnK3yfCz7tiBP+5fmgg2Z1dX9TLWyD7R4jaP8Ax/zTQsbjPX1T+sldIB9GBrB/tKCrREQEREBERAREQEREBY9dVwUFE+sq3BrI2lznHyDRklZCnO0MD9yqouGQI9zuM+FpDncfQFBgUc2sNQRtq4nRUMLuWNcwyykfhLwSGNyPLkhbGOl1TSPDviKecebXxOiJ+jmucB/hVACCMhfqD40z5ZIA+dux2OW5BwfYjqF9kRAREQEREBERBhXcXA254s5jE2PAZd23OfxbeemVpNL6crqOvfedQTNmqpGhm5rcMjYDnu4x6Z5J81UIghY9NaptFwqBpypp2wVEplxKx7nROf8ANsA4cM+qpNM2f9hWZlCZDI4FznyEYL3PcXOcR5ZJK2yICIiAiIgIiICIiAiIgLDu9G242mWhk6SxuYf+4Ef1WYpG33Sb90K2ruBO6KSqyCeWhr3lrf8ADtx7YQbrS8rp9NU0z+S6CMk/VgW0Wk79mmdHCat6U1MN3v3bBwPqQubM1NdbxR/Ex3CoFTJ44qKlpctj/lZI57PEOgcS4BB2RFG3rW8dmudHZZmtdU1Bb3rQ4YibjxvcfbxY9cFbG3az09c74bNb6hkkwaThuSOOoDvlJ9gUFCigb12g1UM0zLDQunjgcWyVD5WRRBw6tDn/ADYPBWx7P9bU2s7XJWRxGIxP2vaTkdMgh2ADx+n6IK1FL0Wv9L1ncsjqow+fAZGT4sk4AcBnbn3X21XqiPT/AHdPDDJPUTkiKCPGXbRlziT8rRkZKDfyBxjIYcHHB9PdTXZ/U6gnsLW6ma3vGlzC7kOOxxb4mkY5xnc04OV8m6/s9Nb4Jr07uJp8D4c+J7SXbeQPw5/EccfotwNQ2d12FpZUxGc5xEHgu468fZBtVr73QzXK1vpKeZ8DnDiWP5mkHOR+nPtlajUOorpbr/DbLXRmo7xhe8iRrSxoc1pdh3X5lToOSV9ujoLbJHdNQztqIQ4uayqYM4HA2EBzSePDkrDt96r6awQ1k+o4mSvia90MzIn7TjcWHad3njplWut9H2GvtFVXvpYTP3L3CQt53bThx9egU3pvsy0hftKUtxiifHI+FjjLHI4HfgZdgktzuB8kFH2cauqtT2SSruLA3uXlvesDgyUAZ3sDhuH0/wDixOxzUVfqXT01dcnbnCpe1p9G4a8N+g3EBS+tdTXnQlvfZ6qqjq2TRPZG87WzxEggF4HD2/m6/wBVNeZOzbRFFaaM07amoJfKZnYEe4btz2s8XTDc+yDsyLnnZtryp1HWT2+5d050LQ/4iDeI3DoQd4BBH6Hn0Wzo+0Ky1LauqLsU1IWg1PVj3OHLWY5JBwOOuUFginblrG0UOmmX5jjJHLgQtYPFI53ysaP5uvHlgrMq7/QWy1MuF7e2nDmglsjhkEjJZx1I9kG2Ra+53m2WmNsl0njia84aXuDQeM8Er8t99tFzOLdUwy+zJGu/0KDYoiICm6rS75ru+eKctgmc189PtBD3s24cHfhBDWhwxzt9yqREGHd7dTXe2SW6tGWSsLXD2PopaLTmrmQ/AC6gQgbQ/uG99jpjdnbnH4sZVqiCTb2e6bkoBS3CEznf3jpZXuL5H4xue4EZ48unssuu0ZY6mjjp4IhCYXbonwYY6MnqWkevnnOVQogiqXsv0zFMZalj5cu3bJJHFgJOS4MBDeTyeMewWdZNIx2iqmEUzvh5ZXSimDWhoLwAWkjkt44bwOecqnRBLM7PdKRW19BBSRta/q4Z3gg5BDz4gQeRyvnf9DwXupgq5auqjlhYY+9ieGuc09d2G4yfMgBVqIJan7P9Mw0MlLLT9532O8klc50j8HIJeTuHQdCFj1nZxp91s+FtMQppGuD454/7Rjx0duPLh7EqxRBN6WsFwttTJX32q+Jnka1m/Y1rWtYXENaB0yXEn7eiowcjK/UQarU1kp9R2SS1Vb3sbIBlzDhwwQf6KJpeyCkpKA0lLca5gPUNlAbj02huF0tEHFNS9jNmtWmam4QTTSSxxmRpeW48I3HIDecgFUEvZ5QX2t/eWz1bozUBsm7ZFIM4/CXdB049l0h7GvYWPGQeCD5rzBDFTQiGnaGtaMBrRgAegAQQkHZlHOwR36vqqlg/utwjjPs5rOv6r723s1tlFenVLnbqYP7yKj2gRsfta0vI/GfDxkcK5RBFT9nNufZm2unmnjbHUGeFzHNBiJz4W8fKMnGeeeqwtQdmFurbJMyl3S1T2gMnqpHvIIIPnnbnHkF0JEEINHXO+3uKv1q6mljgY5sdPExxZl2AXv39Tx0x6LOf2baNfIJPgYwQc8Fw/UA8qtRB5a0MbtbwB5IvSICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiIP//Z" alt="Logo del IES Venancio Blanco"><div><h1>Coloca la página con Flexbox · La Taberna del Dragón Dormido</h1><p>Lenguajes de Marcas · ASIR · UT3 — Estilos avanzados con CSS</p></div></header>
+<main>
+<section class="card"><div class="meta"><span>⏱ Estimación: 30–40 min</span><span>El contenido ya está escrito</span><span>Tu trabajo: colocarlo con Flexbox</span></div>
+<h2>🐉 La misión</h2>
+<p>La <strong>Taberna del Dragón Dormido</strong> ya tiene su página escrita: héroes, misiones, avisos… pero todo está amontonado uno debajo de otro, como aventureros en una mazmorra estrecha.</p>
+<p><strong>No tienes que inventar contenido ni colores.</strong> Copia el código de partida en un archivo tuyo, ábrelo en el navegador y añade <strong>solo el CSS de Flexbox</strong> que falta, donde dice <code>TU FLEXBOX VA AQUÍ</code>, hasta que la página se parezca al esquema.</p>
+<h3>Esquema objetivo</h3>
+<div class="esquema">
+<div class="fila extremos"><div class="caja">🐉 Logo de la taberna</div><div class="caja">⚔️ Botón</div></div>
+<div class="fila centro"><div class="caja">Misiones</div><div class="caja">Héroes</div><div class="caja">Tienda</div><div class="caja">Normas</div></div>
+<div class="fila"><div class="caja grow2">Bienvenida (doble de ancho)</div><div class="caja grow1">Tablón de avisos</div></div>
+<div class="fila wrap"><div class="caja">Héroe 1</div><div class="caja">Héroe 2</div><div class="caja">Héroe 3</div><div class="caja">Héroe 4</div><div class="caja">Héroe 5</div><div class="caja">Héroe 6</div></div>
+<div class="fila"><div class="caja grow1">Misiones en columna, una por fila</div></div>
+<div class="fila extremos"><div class="caja">© Taberna</div><div class="caja">📍 Dirección</div><div class="caja">🦉 Lechuza</div></div>
+</div></section>
+
+<section class="card"><h2>⚔️ Paso a paso</h2><ol>
+<li><strong>Cabecera</strong> (<code>.cabecera</code>): logo a la izquierda, botón a la derecha, centrados en vertical.</li>
+<li><strong>Menú</strong> (<code>.menu</code>): opciones en fila, centradas, separadas con <code>gap</code> y que salten de línea si no caben.</li>
+<li><strong>Zona principal</strong> (<code>.principal</code>): bienvenida y avisos lado a lado; la bienvenida ocupa el doble que los avisos.</li>
+<li><strong>Héroes</strong> (<code>.heroes</code>): tarjetas en filas que se adaptan: al estrechar la ventana bajan a la siguiente línea y siguen llenando el ancho.</li>
+<li><strong>Misiones</strong> (<code>.misiones</code>): una debajo de otra, con separación uniforme.</li>
+<li><strong>Pie</strong> (<code>.pie</code>): tres bloques repartidos a lo ancho.</li></ol>
+<details><summary>💡 Pistas por paso</summary><p>1 y 6: <code>space-between</code>. 2: <code>center</code> + <code>gap</code> + <code>wrap</code>. 3: <code>flex:2</code> y <code>flex:1</code> en los hijos. 4: <code>flex-wrap:wrap</code> en el contenedor y <code>flex:1 1 220px</code> en cada tarjeta. 5: cambia la dirección a columna.</p></details>
+<p><strong>Extra para valientes:</strong> haz que la tarjeta de Lúa la Maga aparezca la primera sin mover el HTML, o que una misión se alinee a la derecha ella sola.</p></section>
+
+<section class="card"><h2>📜 Código de partida</h2>
+<p><button class="copiar" id="btn">📋 Copiar el código</button> <span id="ok"></span></p>
+<pre><code id="codigo">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;La Taberna del Dragón Dormido&lt;/title&gt;
+&lt;style&gt;
+  body{font-family:Georgia,serif;background:#1d1430;color:#f3e9d2;margin:0}
+  .cabecera{background:#2c1b4d;padding:16px 22px}
+  .logo{font-size:1.5rem;font-weight:bold;color:#ffd166}
+  .boton{background:#e07a1f;color:#fff;padding:10px 18px;border-radius:999px;font-weight:bold}
+  .menu{background:#3a2566;padding:12px 22px}
+  .menu span{background:#55357f;padding:8px 16px;border-radius:999px}
+  .principal{padding:22px}
+  .bienvenida{background:#2c1b4d;border-radius:16px;padding:22px}
+  .avisos{background:#4d2c1b;border-radius:16px;padding:22px}
+  .tarjeta{background:#fff;color:#2c1b4d;border-radius:16px;padding:18px}
+  .tarjeta .clase{color:#7b4bc4;font-weight:bold}
+  .mision{background:#efe6ff;color:#2c1b4d;border-radius:12px;padding:14px 18px}
+  .recompensa{color:#b8860b;font-weight:bold}
+  .pie{background:#2c1b4d;padding:16px 22px}
+  section{margin:22px}
+  /* ===== TU FLEXBOX VA AQUÍ =====
+     1. .cabecera  2. .menu  3. .principal
+     4. .heroes    5. .misiones  6. .pie   */
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+
+&lt;header class=&quot;cabecera&quot;&gt;
+  &lt;div class=&quot;logo&quot;&gt;🐉 La Taberna del Dragón Dormido&lt;/div&gt;
+  &lt;div class=&quot;boton&quot;&gt;⚔️ Unirse al gremio&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;nav class=&quot;menu&quot;&gt;
+  &lt;span&gt;🗺️ Misiones&lt;/span&gt;&lt;span&gt;🧙 Héroes&lt;/span&gt;
+  &lt;span&gt;🧪 Tienda&lt;/span&gt;&lt;span&gt;📜 Normas&lt;/span&gt;
+&lt;/nav&gt;
+
+&lt;div class=&quot;principal&quot;&gt;
+  &lt;div class=&quot;bienvenida&quot;&gt;
+    &lt;h1&gt;¡Bienvenidos, aventureros!&lt;/h1&gt;
+    &lt;p&gt;Desde hace 300 años servimos estofado, pociones y misiones
+    imposibles. El dragón duerme en el sótano: por favor, no
+    hagáis ruido con las armaduras.&lt;/p&gt;
+    &lt;p&gt;Hoy el tablero está lleno y el gremio busca valientes
+    (o gente que corra muy rápido, también nos vale).&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;aside class=&quot;avisos&quot;&gt;
+    &lt;h2&gt;📌 Tablón de avisos&lt;/h2&gt;
+    &lt;p&gt;🚫 Prohibido despertar al dragón antes de las 12:00.&lt;/p&gt;
+    &lt;p&gt;🍺 Viernes: torneo de dados. El perdedor friega.&lt;/p&gt;
+    &lt;p&gt;🧦 Se ha perdido un calcetín mágico. Recompensa: 5 monedas.&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/div&gt;
+
+&lt;section&gt;
+  &lt;h2&gt;🧙 Nuestros héroes&lt;/h2&gt;
+  &lt;div class=&quot;heroes&quot;&gt;
+    &lt;article class=&quot;tarjeta&quot;&gt;&lt;h3&gt;🗡️ Nerea, la Pícara&lt;/h3&gt;
+      &lt;p class=&quot;clase&quot;&gt;Nivel 12 · Sigilo&lt;/p&gt;
+      &lt;p&gt;Abre cualquier cerradura. También las que no debería.&lt;/p&gt;&lt;/article&gt;
+    &lt;article class=&quot;tarjeta&quot;&gt;&lt;h3&gt;🪓 Bruno, el Bárbaro&lt;/h3&gt;
+      &lt;p class=&quot;clase&quot;&gt;Nivel 11 · Fuerza&lt;/p&gt;
+      &lt;p&gt;Su plan B es el mismo que el plan A, pero gritando.&lt;/p&gt;&lt;/article&gt;
+    &lt;article class=&quot;tarjeta&quot;&gt;&lt;h3&gt;🔮 Lúa, la Maga&lt;/h3&gt;
+      &lt;p class=&quot;clase&quot;&gt;Nivel 13 · Magia&lt;/p&gt;
+      &lt;p&gt;Conoce 40 hechizos. Usa siempre la bola de fuego.&lt;/p&gt;&lt;/article&gt;
+    &lt;article class=&quot;tarjeta&quot;&gt;&lt;h3&gt;🎵 Teo, el Bardo&lt;/h3&gt;
+      &lt;p class=&quot;clase&quot;&gt;Nivel 9 · Carisma&lt;/p&gt;
+      &lt;p&gt;Ha salido de tres mazmorras solo tocando el laúd.&lt;/p&gt;&lt;/article&gt;
+    &lt;article class=&quot;tarjeta&quot;&gt;&lt;h3&gt;🛡️ Vera, la Paladina&lt;/h3&gt;
+      &lt;p class=&quot;clase&quot;&gt;Nivel 12 · Defensa&lt;/p&gt;
+      &lt;p&gt;Su escudo tiene nombre propio: se llama Paciencia.&lt;/p&gt;&lt;/article&gt;
+    &lt;article class=&quot;tarjeta&quot;&gt;&lt;h3&gt;🏹 Iker, el Explorador&lt;/h3&gt;
+      &lt;p class=&quot;clase&quot;&gt;Nivel 10 · Puntería&lt;/p&gt;
+      &lt;p&gt;Nunca falla. Salvo los lunes, que no acierta ni al mapa.&lt;/p&gt;&lt;/article&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section&gt;
+  &lt;h2&gt;🗺️ Misiones de hoy&lt;/h2&gt;
+  &lt;div class=&quot;misiones&quot;&gt;
+    &lt;div class=&quot;mision&quot;&gt;🐀 Ratas en la despensa &lt;span class=&quot;recompensa&quot;&gt;· 20 monedas&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;mision&quot;&gt;💎 El rubí de la cueva &lt;span class=&quot;recompensa&quot;&gt;· 200 monedas&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;mision&quot;&gt;🧌 Negociar con el trol del puente &lt;span class=&quot;recompensa&quot;&gt;· 80 monedas&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;mision&quot;&gt;🐉 Despertar al dragón (con cuidado) &lt;span class=&quot;recompensa&quot;&gt;· ¡Gloria eterna!&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;footer class=&quot;pie&quot;&gt;
+  &lt;span&gt;© Taberna del Dragón Dormido&lt;/span&gt;
+  &lt;span&gt;📍 Camino del Reino, km 42&lt;/span&gt;
+  &lt;span&gt;🦉 Mensajería por lechuza&lt;/span&gt;
+&lt;/footer&gt;
+
+&lt;/body&gt;&lt;/html&gt;</code></pre>
+<h3>Antes de entregar</h3><ul>
+<li>☐ Solo he añadido CSS de Flexbox; el contenido sigue siendo el de la taberna.</li>
+<li>☐ Al estrechar la ventana, menú y tarjetas saltan de línea sin salirse.</li>
+<li>☐ La bienvenida es el doble de ancha que el tablón de avisos.</li>
+<li>☐ Archivo: <code>apellido_nombre_taberna.html</code>, se abre sin Internet.</li></ul></section>
+</main><footer>IES Venancio Blanco · Lenguajes de Marcas · ASIR · UT3 — Estilos avanzados con CSS · 11/12/2026</footer><script>
+document.getElementById('btn').addEventListener('click',async()=>{
+  const t=document.getElementById('codigo').innerText;
+  try{await navigator.clipboard.writeText(t);ok.textContent='¡Copiado! Pégalo en tu archivo .html';}
+  catch(e){ok.textContent='Selecciona el código y cópialo con Ctrl+C';}
+});
+</script></body></html>

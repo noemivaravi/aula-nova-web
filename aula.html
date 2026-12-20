@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com data:; frame-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Aula NOVA</title>
+<link rel="icon" href="assets/logo-aula-nova.svg">
+<link rel="stylesheet" href="css/aula.css">
+</head><body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="in">
+<a class="logo" href="index.html" aria-label="Aula NOVA, inicio"><img src="assets/logo-aulanova-alumnado.svg" alt="AulaNova"></a>
+<nav aria-label="Aulas"><a href="aula.html?curso=dam" data-curso="dam">1.º DAM</a><a href="aula.html?curso=asir" data-curso="asir">1.º ASIR</a><a href="aula.html?curso=daw" data-curso="daw">1.º DAW</a><a href="aula.html?curso=smr" data-curso="smr">2.º SMR</a><a href="comunidad.html" data-curso="comunidad">Comunidad</a></nav>
+<button type="button" class="tema" id="btnTema">☀ Claro</button>
+</div></header>
+<section class="hero"><div class="in"><div>
+<span class="pill" id="heroPill"></span>
+<h1 id="heroTitulo">Tu aula</h1>
+<p>Practica lo visto en clase, explora ideas de informática e IA y encuentra los materiales de tus módulos.</p>
+<div class="botones" id="heroBotones"></div>
+</div><img class="grande" src="assets/hero-aula-nova.jpg" alt=""></div></section>
+<main id="contenido"><div class="dos">
+<div>
+<div class="buscar"><label for="buscar" class="antetitulo">Buscar material</label><input type="search" id="buscar" placeholder="Ej.: normalización, flexbox, tarea 3…"><span class="nota" id="buscarRes" aria-live="polite"></span></div>
+<div id="materiales"></div>
+</div>
+<aside aria-label="Extras">
+<section class="card" style="--c:#14b8a6" id="cardPractica"><p class="antetitulo">Practica</p><h3>Retos y juegos</h3><p>Un reto por módulo que junta todo lo visto, y juegos para coger soltura.</p><div class="practica-lista" id="practicaLista"></div><a class="btn prim" id="linkPractica" href="practica.html">Ver retos y juegos →</a></section>
+<section class="card" style="--c:#f2a65a"><p class="antetitulo">Comparte</p><h3>¿Qué te ha funcionado?</h3><p>Cuenta un truco, una herramienta o una forma de estudiar que te haya servido. Tu profesora lo revisa antes de publicarlo.</p><a class="btn prim" id="linkComparte" href="comunidad.html#comparte">Compartir mi experiencia</a></section>
+<section class="card" style="--c:#67e8f9"><p class="antetitulo">Esta semana</p><h3>Noticias de IA e informática</h3><div id="noticias"></div><p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" id="linkComunidad" href="comunidad.html#noticias">Ver el blog y comentar →</a><a class="btn" id="linkVideos" href="comunidad.html#videos">Canales de YouTube →</a></p></section>
+</aside>
+</div></main>
+<footer id="pie">Aula NOVA</footer>
+<dialog id="dlgVisor" aria-labelledby="visorTitulo"><div class="cab"><h2 id="visorTitulo"></h2><div><a class="btn" id="visorDrive" target="_blank" rel="noopener">Abrir en Drive ↗</a> <button type="button" class="btn" id="visorCerrar">Cerrar ✕</button></div></div>
+<div class="cuerpo"><iframe id="visorMarco" title="Vista previa del material" src="about:blank" referrerpolicy="no-referrer"></iframe><p class="nota">Si no se ve, ábrelo en Drive con tu cuenta del centro.</p></div></dialog>
+<script src="config.js"></script>
+<script src="data/cursos.js"></script>
+<script src="data/noticias.js"></script>
+<script src="data/comunidad.js"></script>
+<script src="data/retos.js"></script>
+<script src="data/juegos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/aula.js"></script>
+</body></html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica - Mini sitio web de dos páginas</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f8fc;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #1f5f99;
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    main {
+      width: 85%;
+      max-width: 900px;
+      margin: 25px auto;
+    }
+
+    section {
+      background-color: white;
+      padding: 22px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      color: #1f5f99;
+    }
+
+    .destacado {
+      background-color: #eaf4ff;
+      border-left: 5px solid #4f8fc9;
+    }
+
+    .checkpoint {
+      background-color: #fff7db;
+      border-left: 5px solid #d7a928;
+    }
+
+    code {
+      background-color: #eef2f7;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    img {
+      background: white;
+    }
+
+    footer {
+      background-color: #1f5f99;
+      color: white;
+      text-align: center;
+      padding: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Práctica: mini sitio web de dos páginas</h1>
+    <p>HTML5 + CSS sencillo + enlaces internos y externos</p>
+  </header>
+
+  <main>
+
+    <section class="destacado">
+      <h2>Objetivo</h2>
+      <p>
+        Vas a crear un pequeño sitio web formado por <strong>dos páginas HTML</strong>.
+        La página principal tendrá varios contenidos y desde ella se podrá acceder a una
+        segunda página más pequeña.
+      </p>
+    </section>
+
+    <section>
+      <h2>Archivos que debes crear</h2>
+      <ul>
+        <li><code>index.html</code> → página principal.</li>
+        <li><code>info.html</code> → página secundaria.</li>
+      </ul>
+      <p>
+        Ambos archivos deben estar guardados en la misma carpeta.
+      </p>
+    </section>
+
+
+    <section>
+      <h2>Vista orientativa de cómo deben quedar</h2>
+      <p>
+        No hace falta que tu página quede exactamente igual, pero sí debe tener
+        una estructura parecida y todos los elementos pedidos.
+      </p>
+
+      <h3>Página principal: <code>index.html</code></h3>
+      <img src="vista_index_TechFest.png" alt="Vista orientativa de la página principal index.html" style="width:100%; max-width:780px; display:block; margin:15px auto; border:1px solid #cbd5e1; border-radius:10px;">
+
+      <h3>Página secundaria: <code>info.html</code></h3>
+      <img src="vista_info_TechFest.png" alt="Vista orientativa de la página secundaria info.html" style="width:100%; max-width:780px; display:block; margin:15px auto; border:1px solid #cbd5e1; border-radius:10px;">
+    </section>
+
+    <section>
+      <h2>1. Página principal: index.html</h2>
+      <p>Debe incluir:</p>
+      <ul>
+        <li>La estructura completa de un documento HTML5.</li>
+        <li>Un <code>&lt;header&gt;</code> con título y pequeño texto.</li>
+        <li>Un <code>&lt;nav&gt;</code> con enlaces.</li>
+        <li>Un <code>&lt;main&gt;</code> con al menos tres <code>&lt;section&gt;</code>.</li>
+        <li>Una imagen con <code>src</code> y <code>alt</code>.</li>
+        <li>Una lista con al menos tres elementos.</li>
+        <li>Una tabla sencilla de 3 columnas.</li>
+        <li>Un <code>&lt;footer&gt;</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Enlace a otra página de tu propio sitio</h2>
+      <p>
+        En el menú de <code>index.html</code> añade un enlace que abra
+        <code>info.html</code>.
+      </p>
+
+      <p>Por ejemplo:</p>
+      <p><code>&lt;a href="info.html"&gt;Más información&lt;/a&gt;</code></p>
+
+      <p>
+        En <code>info.html</code> debes incluir un enlace que permita volver a
+        <code>index.html</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Página secundaria: info.html</h2>
+      <p>Esta página será más pequeña. Debe contener:</p>
+      <ul>
+        <li>Un <code>&lt;h1&gt;</code>.</li>
+        <li>Dos párrafos.</li>
+        <li>Un <code>&lt;h2&gt;</code>.</li>
+        <li>Una lista con tres elementos.</li>
+        <li>Un enlace para volver a la página principal.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Enlace a una página web que ya exista</h2>
+      <p>
+        En <code>index.html</code> añade también un enlace externo hacia una página
+        real de Internet relacionada con el tema de tu web.
+      </p>
+
+      <p>Ejemplo:</p>
+      <p>
+        <code>&lt;a href="https://www.w3schools.com/html/" target="_blank"&gt;Aprender HTML&lt;/a&gt;</code>
+      </p>
+
+      <p>
+        Debe utilizar <code>target="_blank"</code> para abrir la página externa en
+        otra pestaña.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. CSS</h2>
+      <p>
+        Incluye CSS sencillo dentro de <code>&lt;style&gt;</code> en cada página.
+      </p>
+      <p>Utiliza como mínimo:</p>
+      <ul>
+        <li><code>background-color</code></li>
+        <li><code>color</code></li>
+        <li><code>font-family</code></li>
+        <li><code>margin</code></li>
+        <li><code>padding</code></li>
+        <li><code>border</code></li>
+        <li><code>text-align</code></li>
+      </ul>
+    </section>
+
+    <section class="checkpoint">
+      <h2>Comprobación antes de entregar</h2>
+      <ul>
+        <li>¿Se abre correctamente <code>index.html</code>?</li>
+        <li>¿El enlace a <code>info.html</code> funciona?</li>
+        <li>¿Desde <code>info.html</code> puedes volver a <code>index.html</code>?</li>
+        <li>¿El enlace externo abre una página real?</li>
+        <li>¿El enlace externo se abre en otra pestaña?</li>
+        <li>¿La imagen se ve correctamente?</li>
+        <li>¿La tabla tiene <code>&lt;th&gt;</code> y <code>&lt;td&gt;</code>?</li>
+        <li>¿Los dos archivos están en la misma carpeta?</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Entrega</h2>
+      <p>
+        Entrega una carpeta con los dos archivos:
+        <strong>index.html</strong> e <strong>info.html</strong>.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Lenguajes de Marcas · 1.º ASIR · Curso 2026/27</p>
+  </footer>
+
+</body>
+</html>

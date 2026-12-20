@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; frame-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Retos y juegos · Aula NOVA</title>
+<link rel="icon" href="assets/logo-aula-nova.svg">
+<link rel="stylesheet" href="css/aula.css">
+</head><body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="in">
+<a class="logo" href="index.html" aria-label="Aula NOVA, inicio"><img src="assets/logo-aulanova-alumnado.svg" alt="AulaNova"></a>
+<nav aria-label="Aulas"><a href="aula.html?curso=dam" data-curso="dam">1.º DAM</a><a href="aula.html?curso=asir" data-curso="asir">1.º ASIR</a><a href="aula.html?curso=daw" data-curso="daw">1.º DAW</a><a href="aula.html?curso=smr" data-curso="smr">2.º SMR</a><a href="comunidad.html" data-curso="comunidad">Comunidad</a></nav>
+<button type="button" class="tema" id="btnTema">☀ Claro</button>
+</div></header>
+<main id="contenido">
+<p class="migas" id="migas"></p>
+<div id="practica"></div>
+</main>
+<footer id="pie">Aula NOVA · Retos y juegos. Se corrigen en tu navegador: no se envía nada y tu progreso solo se guarda en este dispositivo.</footer>
+<script src="config.js"></script>
+<script src="data/cursos.js"></script>
+<script src="data/bd-practica.js"></script>
+<script src="data/retos.js"></script>
+<script src="data/juegos.js"></script>
+<script src="vendor/sqljs/sql-wasm.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/practica.js"></script>
+<script src="js/practica-pagina.js"></script>
+</body></html>

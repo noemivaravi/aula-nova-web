@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explora la tecnología · Solución</title>
+  <style>
+    /* Estilos básicos y modelo de caja */
+    * { box-sizing: border-box; }
+    body { margin: 0; background-color: #e8eef3; color: #263846; font-family: Arial, sans-serif; line-height: 1.5; }
+    .pagina { width: 96%; max-width: 1250px; margin: 0 auto; }
+    header { background-color: #173852; background-image: url("imagenes/cabecera.jpg"); background-size: cover; background-position: center; padding: 45px 28px; color: white; }
+    header h1 { margin: 0; font-size: 2.5em; }
+    header p { background-color: #173852; padding: 7px; display: inline-block; }
+    /* Menú superior horizontal */
+    nav.superior { background-color: #0c4e68; padding: 12px 16px; }
+    nav.superior a { display: inline-block; color: white; text-decoration: none; padding: 9px 15px; margin: 3px; border: 1px solid #8fbed0; }
+    nav.superior a:hover { background-color: #276f87; }
+    /* Columnas: float, sin flex ni grid */
+    .izquierda { float: left; width: 19%; }
+    main { float: left; width: 58%; margin-left: 2%; }
+    .derecha { float: right; width: 19%; }
+    aside, main section { background-color: white; border: 1px solid #cedde6; padding: 16px; margin-top: 18px; }
+    aside h2 { font-size: 1.2em; }
+    main h2 { color: #145a78; }
+    article { background-color: #eaf3f8; border-left: 4px solid #3f86a3; padding: 12px; }
+    /* Menú lateral vertical */
+    nav.lateral a { display: block; padding: 8px 5px; border-bottom: 1px solid #d2e1e8; }
+    a { color: #136183; }
+    video, iframe { width: 100%; border: 1px solid #a6bdc9; }
+    footer { clear: both; background-color: #173852; color: white; text-align: center; padding: 22px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <h1>Explora la tecnología</h1>
+    <p>Ideas, recursos y vídeos para descubrir cómo funciona el mundo digital</p>
+  </header>
+  <nav class="superior" aria-label="Navegación superior">
+    <a href="#inicio">Inicio</a>
+    <a href="#multimedia">Vídeos</a>
+    <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+    <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer">HTML</a>
+  </nav>
+  <aside class="izquierda">
+    <h2>Recursos externos</h2>
+    <nav class="lateral" aria-label="Recursos externos">
+      <a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a>
+      <a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">Aprende CSS</a>
+      <a href="https://es.wikipedia.org/wiki/HTML" target="_blank" rel="noopener noreferrer">HTML en Wikipedia</a>
+    </nav>
+    <p>Selecciona cualquiera de los enlaces para consultar otra página.</p>
+  </aside>
+  <main>
+    <section id="inicio">
+      <h2>1. Bienvenidos a nuestra web</h2>
+      <p>La tecnología está presente en nuestras comunicaciones, nuestros estudios y nuestro trabajo. En esta web presentamos recursos sencillos para explorarla.</p>
+      <article>
+        <h3>¿Qué es una página web?</h3>
+        <p>Es un documento que puede mostrar texto, imágenes, enlaces y vídeos en un navegador. Con HTML organizamos sus partes y con CSS cambiamos su presentación.</p>
+      </article>
+    </section>
+    <section id="contenidos">
+      <h2>2. Tres elementos de una web</h2>
+      <p>Una página bien organizada utiliza títulos claros, enlaces que facilitan la navegación e imágenes o vídeos que ayudan a comprender el contenido.</p>
+      <ul><li>HTML define las secciones y sus contenidos.</li><li>CSS aplica colores, fondos y espacios.</li><li>Los enlaces conectan contenidos.</li></ul>
+      <h3>Ejemplo de vídeo MP4 alojado fuera de nuestra web</h3>
+      <video controls width="100%">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+      </video>
+      <p>Este reproductor utiliza <strong>video</strong> y la dirección directa de un archivo MP4 externo.</p>
+    </section>
+    <section id="multimedia">
+      <h2>3. Vídeo de YouTube</h2>
+      <p>Además del vídeo MP4, podemos mostrar un reproductor de YouTube dentro de nuestra página mediante <strong>iframe</strong>.</p>
+      <iframe width="100%" height="300" src="https://www.youtube.com/embed/jNQXAC9IVRw" title="Ejemplo de vídeo incrustado desde YouTube" allowfullscreen></iframe>
+      <p>La dirección del reproductor incluye <code>/embed/</code> y el identificador del vídeo.</p>
+    </section>
+  </main>
+  <aside class="derecha">
+    <h2>¿Sabías que...?</h2>
+    <p>HTML permite indicar qué partes de la página son títulos, secciones o contenido complementario.</p>
+    <h2>Consejo</h2>
+    <p>Revisa las rutas de tus imágenes y prueba todos tus enlaces antes de entregar.</p>
+    <h2>Recuerda</h2>
+    <p>El vídeo externo necesita Internet y los vídeos de YouTube pueden tener restricciones para insertarse.</p>
+  </aside>
+  <footer><p>Realizado por: Alumno/a de 1.º DAW · Lenguajes de Marcas · 03/11/2026</p></footer>
+</div>
+</body>
+</html>

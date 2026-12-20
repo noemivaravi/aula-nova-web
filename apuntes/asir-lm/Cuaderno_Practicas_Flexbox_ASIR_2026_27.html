@@ -1,0 +1,219 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuaderno de prácticas de Flexbox</title><style>*{box-sizing:border-box}body{margin:0;background:#edf3ff;color:#152743;font:16px/1.55 system-ui}header{color:white;background:linear-gradient(130deg,#133772,#3f2b78);border-bottom:5px solid #56dff4}header div,main{max-width:940px;padding:1.15rem;margin:auto}header img{width:3.1rem;height:3.1rem;object-fit:contain;vertical-align:middle;border-radius:.45rem;background:white;margin-right:.55rem}h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.1;margin:.5rem 0}article{background:white;border:1px solid #c0d0f2;border-radius:.8rem;margin:.75rem 0;padding:1rem}article h3{margin:.4rem 0;color:#24276a}.badge{display:inline-block;background:#e8e4ff;padding:.2rem .55rem;border-radius:.7rem;font-weight:700;color:#443584}pre{overflow:auto;background:#182746;color:#eef6ff;padding:.75rem;border-radius:.5rem}nav{display:flex;flex-wrap:wrap;gap:.45rem}nav a,button{background:#e8f4ff;border:1px solid #8eacd6;border-radius:.45rem;color:#153369;padding:.3rem .55rem;font:inherit;font-weight:700;cursor:pointer}summary{cursor:pointer;font-weight:700}.tip{background:#e8f1ff;padding:.55rem .85rem;border-radius:.5rem}iframe{display:block;width:100%;height:390px;border:1px solid #8eacd6;border-radius:.55rem;margin:.55rem 0}footer{padding:1rem;text-align:center}</style><header><div><p><img alt="IES Venancio Blanco" src="data:image/jpeg;base64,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"><strong>1.º ASIR · LENGUAJES DE MARCAS</strong></p><h1>Cuaderno de prácticas de Flexbox</h1><p>13 ejercicios progresivos · Solo CSS Flexbox · Complemento de «Apagón en el laboratorio»</p></div></header><main><p class="tip">Abre «Ver HTML de partida» y guarda una copia por ejercicio. Completa el CSS, recarga y anota qué cambió. En los retos con medidas, mide en el inspector del navegador; si tu pantalla es demasiado estrecha, prueba el ancho indicado en modo adaptable.</p><nav aria-label="Bloques"><a href="#e1">1–4 · Ejes</a><a href="#e5">5–7 · Líneas y orden</a><a href="#e8">8–12 · Tamaños</a><a href="#e13">13 · Reto final</a></nav><article id="e1"><span class="badge">Contenedor e hijos directos</span><h3>01. La puerta automática</h3><p>Pon los tres enlaces en una fila con separación de 12 px. Pon el título de la puerta fuera del contenedor. Cambia el CSS únicamente en el padre para convertir sus enlaces en elementos flex.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="0">Descargar HTML de partida</button></p></article><article id="e2"><span class="badge">flex-direction · justify-content · align-items</span><h3>02. Ascensor de suministros</h3><p>En la primera prueba pon tres tarjetas en columna. Centra el conjunto de arriba abajo y alinea cada tarjeta al borde derecho. En la segunda, invierte el orden visual sin tocar el HTML.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="1">Descargar HTML de partida</button></p></article><article id="e3"><span class="badge">justify-content</span><h3>03. Tres andenes</h3><p>Primero deja la tarjeta A pegada al principio y la C al final, con hueco igual entre las tres. Después prueba que el hueco añadido sea igual también en los bordes. Describe qué pasa con los bordes en el tercer caso, space-around.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="2">Descargar HTML de partida</button></p></article><article id="e4"><span class="badge">align-items · baseline · stretch</span><h3>04. Etiquetas de tamaños distintos</h3><p>Pon A, B y C con textos de 14, 26 y 19 px. Alinea sus bases tipográficas sin cambiar el tamaño de letra. Después deja que las cajas llenen la altura del tablero sin asignarles height.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+.pieza-a { font-size: 14px; } .pieza-b { font-size: 26px; } .pieza-c { font-size: 19px; }
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="3">Descargar HTML de partida</button></p></article><article id="e5"><span class="badge">flex-wrap · flex-flow · gap</span><h3>05. Bodega estrecha</h3><p>Cinco cajas parten de 100 px. Mantenlas en fila, permite el salto, y deja 8 px entre filas y 14 px entre cajas de cada fila. Prueba nowrap y explica por qué las cajas sobresalen.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-d&quot; href=&quot;#d&quot;&gt;D&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-e&quot; href=&quot;#e&quot;&gt;E&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="4">Descargar HTML de partida</button></p></article><article id="e6"><span class="badge">align-content · wrap-reverse</span><h3>06. Filas contra los bordes</h3><p>En 280 px de ancho, coloca cinco tarjetas de base 100 px. Haz que las filas ocupen los dos extremos verticales y se repartan a la misma distancia. Luego invierte el sentido de apilado de las filas sin reordenar las tarjetas dentro de cada una.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-d&quot; href=&quot;#d&quot;&gt;D&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-e&quot; href=&quot;#e&quot;&gt;E&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="5">Descargar HTML de partida</button></p></article><article id="e7"><span class="badge">order · align-self</span><h3>07. La tarjeta VIP</h3><p>Coloca C visualmente antes de A, sin mover su etiqueta en el HTML. Centra todas las piezas en vertical, salvo B, que debe bajar al borde inferior. Explica por qué el teclado puede seguir recorriendo A, B y C en su orden original.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="6">Descargar HTML de partida</button></p></article><article id="e8"><span class="badge">flex-grow · flex-basis</span><h3>08. Una sola tarjeta crece</h3><p>En 420 px con huecos de 10 px, tres piezas parten de 100 px. Haz que solo B crezca con factor 1. Mide los anchos y repite con factor 2 en B. Anota si cambian y por qué.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="7">Descargar HTML de partida</button></p></article><article id="e9"><span class="badge">flex-grow · reparto proporcional</span><h3>09. Ahora sí se nota el 2</h3><p>Repite la base de 100 px y los 420 px. Primero configura A/B/C como 1/1/0. Después 1/2/0. En una tercera prueba usa 2/4/0 y predice el resultado antes de mirar.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="8">Descargar HTML de partida</button></p></article><article id="e10"><span class="badge">flex-basis · flex-grow</span><h3>10. Misma proporción, bases distintas</h3><p>Haz que A parta de 60 px, B de 100 px y C de 100 px. En 320 px con dos huecos de 10 px, reparte el espacio libre por igual entre A y B. ¿Terminan midiendo igual?</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="9">Descargar HTML de partida</button></p></article><article id="e11"><span class="badge">flex-shrink · min-width</span><h3>11. La batería no se comprime</h3><p>A, B y C parten de 100 px. Si solo tienes 260 px, más dos huecos de 10 px incluidos en esos 260, haz que B conserve sus 100 px y las otras cedan por igual. Después deja que las tres cedan con factores A/B/C de 1/2/1.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="10">Descargar HTML de partida</button></p></article><article id="e12"><span class="badge">flex: auto · none · 1</span><h3>12. Tres variantes de tarjeta</h3><p>Haz que A crezca conservando su base automática, que B no crezca ni reduzca y que C compita por el espacio con base 0. En una segunda prueba pon A y C con base 0 y explica la diferencia.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;h1&gt;Estación NOVA&lt;/h1&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="11">Descargar HTML de partida</button></p></article><article id="e13"><span class="badge">Integración y diseño adaptable</span><h3>13. Reto final: panel de la estación</h3><p>Construye una cabecera con marca, menú y ayuda. Haz que el inventario de 5 tarjetas salte de fila con 14 px de hueco y parta de 155 px por tarjeta. Haz que la tarjeta C se destaque con una alineación propia sin cambiar el orden de lectura. Pon una regla opcional que haga vertical la cabecera bajo 480 px. Prueba a 320 y 900 px: nada debe desbordar.</p><details><summary>Ver HTML de partida</summary><pre><code>&lt;!doctype html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;Práctica Flexbox&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }
+.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }
+.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }
+.pieza:nth-child(even) { background: #e9d8ff; }
+
+.pieza-d { min-height: 105px; }
+/* Escribe aquí las reglas Flexbox del ejercicio. */
+&lt;/style&gt;
+&lt;header class=&quot;cabecera&quot;&gt;&lt;strong&gt;Estación NOVA&lt;/strong&gt;&lt;nav class=&quot;menu&quot;&gt;&lt;a href=&quot;#inventario&quot;&gt;Inventario&lt;/a&gt; &lt;a href=&quot;#ayuda&quot;&gt;Ayuda&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;main class=&quot;tablero&quot; id=&quot;inventario&quot;&gt;
+  &lt;a class=&quot;pieza pieza-a&quot; href=&quot;#a&quot;&gt;A&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-b&quot; href=&quot;#b&quot;&gt;B&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-c&quot; href=&quot;#c&quot;&gt;C&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-d&quot; href=&quot;#d&quot;&gt;D&lt;/a&gt;
+  &lt;a class=&quot;pieza pieza-e&quot; href=&quot;#e&quot;&gt;E&lt;/a&gt;
+&lt;/main&gt;&lt;/html&gt;</code></pre></details><p><button data-file="12">Descargar HTML de partida</button></p></article></main><footer>IES Venancio Blanco · Lenguajes de Marcas</footer><script id="payload" type="application/json">["\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n.pieza-a { font-size: 14px; } .pieza-b { font-size: 26px; } .pieza-c { font-size: 19px; }\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n  \u003ca class=\"pieza pieza-d\" href=\"#d\">D\u003c/a>\n  \u003ca class=\"pieza pieza-e\" href=\"#e\">E\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n  \u003ca class=\"pieza pieza-d\" href=\"#d\">D\u003c/a>\n  \u003ca class=\"pieza pieza-e\" href=\"#e\">E\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003ch1>Estación NOVA\u003c/h1>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n\u003c/main>\u003c/html>", "\u003c!doctype html>\u003chtml lang=\"es\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>Práctica Flexbox\u003c/title>\n\u003cstyle>\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 1rem; background: #eaf2ff; color: #14284d; font: 16px/1.5 system-ui, sans-serif; }\n.tablero { width: min(100%, 540px); min-height: 180px; background: #eef4ff; outline: 1px dashed #6080b2; }\n.pieza { border-radius: .5rem; border: 1px solid #718cc6; background: #d7e8ff; color: #162f65; padding: .3rem .6rem; }\n.pieza:nth-child(even) { background: #e9d8ff; }\n\n.pieza-d { min-height: 105px; }\n/* Escribe aquí las reglas Flexbox del ejercicio. */\n\u003c/style>\n\u003cheader class=\"cabecera\">\u003cstrong>Estación NOVA\u003c/strong>\u003cnav class=\"menu\">\u003ca href=\"#inventario\">Inventario\u003c/a> \u003ca href=\"#ayuda\">Ayuda\u003c/a>\u003c/nav>\u003c/header>\n\u003cmain class=\"tablero\" id=\"inventario\">\n  \u003ca class=\"pieza pieza-a\" href=\"#a\">A\u003c/a>\n  \u003ca class=\"pieza pieza-b\" href=\"#b\">B\u003c/a>\n  \u003ca class=\"pieza pieza-c\" href=\"#c\">C\u003c/a>\n  \u003ca class=\"pieza pieza-d\" href=\"#d\">D\u003c/a>\n  \u003ca class=\"pieza pieza-e\" href=\"#e\">E\u003c/a>\n\u003c/main>\u003c/html>"]</script><script>
+const files=JSON.parse(document.getElementById('payload').textContent);
+document.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([files[b.dataset.file]],{type:'text/html;charset=utf-8'}));a.download='flex-ejercicio-'+String(Number(b.dataset.file)+1).padStart(2,'0')+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);});
+document.querySelectorAll('[data-preview]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('iframe').srcdoc)d.querySelector('iframe').srcdoc=files[d.dataset.preview];}));
+</script></html>

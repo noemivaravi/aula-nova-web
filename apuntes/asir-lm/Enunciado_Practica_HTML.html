@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Práctica HTML y CSS: web con vídeos</title><style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background-color: #edf3f7; color: #243746; line-height: 1.55; }
+  .pagina { width: 94%; max-width: 1200px; margin: 0 auto; }
+  header { background-color: #173852; color: white; padding: 34px 24px; }
+  header h1 { margin: 0 0 8px; font-size: 2.2em; }
+  header p { margin: 0; }
+  nav.superior { background-color: #0e536d; padding: 12px; }
+  nav.superior a { display: inline-block; color: white; text-decoration: none; padding: 8px 15px; border: 1px solid #8bbaca; margin: 3px; border-radius: 5px; }
+  nav.superior a:hover { background-color: #28758f; }
+  .bloque { background-color: white; margin: 16px 0; padding: 18px; border: 1px solid #d4e0e8; border-radius: 7px; }
+  h2 { color: #0f5a77; margin-top: 0; }
+  h3 { color: #284f68; }
+  code { background-color: #e6f0f5; padding: 2px 4px; }
+  pre { overflow: auto; background-color: #182d40; color: #eef8ff; padding: 14px; border-radius: 5px; font-size: .93em; }
+  .aviso { padding: 12px; border-left: 5px solid #dc992f; background-color: #fff3dc; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #b6ceda; padding: 9px; text-align: left; }
+  th { background-color: #dcecf3; }
+  footer { background-color: #173852; padding: 20px; color: white; text-align: center; }
+  a { color: #126184; }
+</style></head>
+<body><div class="pagina">
+<header><h1>Práctica · Diseña una web de divulgación</h1><p>Lenguajes de Marcas · 1.º DAW · HTML5 y CSS</p></header>
+<nav class="superior"><a href="#objetivo">Objetivo</a><a href="#requisitos">Requisitos</a><a href="#videos">Vídeos paso a paso</a><a href="#evaluacion">Evaluación</a></nav>
+<main>
+<section id="objetivo" class="bloque"><h2>1. Objetivo</h2><p>Crea una página web sobre <strong>tecnología, informática o un tema divulgativo</strong>. Debe tener una cabecera con imagen de fondo, dos menús, un contenido principal dividido en varias secciones y <strong>dos bloques laterales</strong>, uno a cada lado.</p><p>Usa las etiquetas HTML5 estudiadas y CSS con <code>float</code>, <code>clear</code>, <code>width</code>, <code>margin</code>, <code>padding</code>, <code>background-image</code>, <code>background-size</code>, <code>background-position</code> y <code>display: inline-block</code>. <strong>No uses Flexbox, Grid ni JavaScript.</strong></p><p><strong>Duración orientativa:</strong> 3 horas (supuesto para organizar la actividad).</p></section>
+<section id="requisitos" class="bloque"><h2>2. Requisitos obligatorios</h2>
+<ol>
+<li><strong>Cabecera:</strong> <code>&lt;header&gt;</code> con título, subtítulo y una imagen como fondo mediante CSS (<code>background-image</code>).</li>
+<li><strong>Menú superior:</strong> <code>&lt;nav&gt;</code> con al menos cuatro enlaces. Dos apuntarán a secciones de la propia página y dos a sitios externos.</li>
+<li><strong>Menú lateral:</strong> situado en el <code>&lt;aside&gt;</code> izquierdo, con al menos tres enlaces a páginas externas que se abran en otra pestaña.</li>
+<li><strong>Dos laterales:</strong> un <code>&lt;aside&gt;</code> a la izquierda para el menú y otro a la derecha con datos curiosos, novedades o recursos.</li>
+<li><strong>Parte principal:</strong> <code>&lt;main&gt;</code> en el centro con <strong>tres secciones</strong> (<code>&lt;section&gt;</code>), todas con título y texto. Al menos una sección tendrá un <code>&lt;article&gt;</code>.</li>
+<li><strong>Multimedia:</strong> incluye un vídeo MP4 externo mediante <code>&lt;video&gt;</code> y otro de YouTube mediante <code>&lt;iframe&gt;</code>.</li>
+<li><strong>Pie:</strong> <code>&lt;footer&gt;</code> con nombre del alumno, grupo y fecha.</li>
+<li><strong>CSS:</strong> coloca las tres columnas con <code>float</code> y utiliza <code>clear: both</code> para que el pie quede por debajo; da diferentes colores, márgenes, bordes y rellenos.</li>
+</ol>
+<h3>Esquema de lo que debe verse</h3><pre>┌───────────────────────────────────────────────┐
+│ HEADER con imagen de fondo                    │
+├───────────────────────────────────────────────┤
+│ NAV superior: enlaces internos y externos     │
+├──────────────┬────────────────────┬───────────┤
+│ ASIDE        │ MAIN               │ ASIDE     │
+│ izquierdo    │ Sección 1          │ derecho   │
+│ NAV lateral  │ Sección 2 + vídeo  │ datos     │
+│ enlaces      │ Sección 3 + YT     │ recursos  │
+│ externos     │                    │           │
+├──────────────┴────────────────────┴───────────┤
+│ FOOTER                                        │
+└───────────────────────────────────────────────┘</pre>
+<p class="aviso">Los dos <code>aside</code> son hermanos del <code>main</code>, no van dentro de él. <code>main</code> contiene las secciones centrales. Los tres elementos se colocan uno junto al otro mediante CSS.</p>
+</section>
+<section class="bloque"><h2>3. Guía de trabajo</h2>
+<ol><li>Crea una carpeta con <code>index.html</code> y una subcarpeta <code>imagenes</code>. Coloca en ella <code>cabecera.jpg</code> (puedes usar la imagen incluida en este ZIP).</li>
+<li>Escribe la estructura básica HTML5 y en <code>&lt;head&gt;</code> añade un bloque <code>&lt;style&gt;</code> para el CSS.</li>
+<li>Dentro del <code>&lt;body&gt;</code> crea <code>&lt;header&gt;</code>, el <code>&lt;nav&gt;</code> superior, un contenedor con los dos <code>&lt;aside&gt;</code> y <code>&lt;main&gt;</code>, y finalmente el <code>&lt;footer&gt;</code>.</li>
+<li>Completa las tres secciones con contenido original y añade enlaces externos reales.</li>
+<li>Coloca los dos vídeos siguiendo los ejemplos del apartado siguiente.</li>
+<li>Aplica el CSS de las tres columnas y comprueba que el pie no se coloca a un lado.</li></ol>
+<h3>Pista · cabecera con imagen</h3><pre>header {
+  background-image: url("imagenes/cabecera.jpg");
+  background-size: cover;
+  background-position: center;
+  background-color: #173852;
+  color: white;
+  padding: 35px;
+}</pre>
+<p><code>url(...)</code> indica la ruta de la imagen; <code>cover</code> hace que cubra el fondo, aunque recorte parte; <code>center</code> centra la imagen; el color sirve de fondo si la imagen no carga.</p>
+<h3>Pista · columnas con float</h3><pre>.izquierda { float: left; width: 19%; }
+main { float: left; width: 58%; margin-left: 2%; }
+.derecha { float: right; width: 19%; }
+footer { clear: both; }</pre>
+<p><strong>Atención:</strong> con <code>box-sizing: border-box</code>, el ancho incluye el relleno y borde. Las proporciones son orientativas; ajústalas para que no se monten las columnas.</p>
+<h3>Pista · enlace externo</h3><pre>&lt;a href="https://es.wikipedia.org" target="_blank"
+   rel="noopener noreferrer"&gt;Wikipedia&lt;/a&gt;</pre>
+<p><code>href</code> es la dirección, <code>target="_blank"</code> abre otra pestaña y <code>rel</code> añade una medida de seguridad.</p></section>
+<section id="videos" class="bloque"><h2>4. Cómo insertar los dos tipos de vídeo</h2>
+<h3>A. Vídeo MP4 desde una URL externa</h3>
+<p>Se utiliza la etiqueta <code>&lt;video&gt;</code> cuando el enlace apunta directamente a un archivo de vídeo compatible (por ejemplo, un <code>.mp4</code>). No sirve pegar aquí la dirección normal de una página de YouTube.</p>
+<pre>&lt;video controls width="100%"&gt;
+  &lt;source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+          type="video/mp4"&gt;
+  Tu navegador no puede reproducir este vídeo.
+&lt;/video&gt;</pre>
+<p><strong>Qué significa cada parte:</strong> <code>controls</code> muestra los botones de reproducción, pausa y volumen; <code>width</code> indica el ancho; <code>source</code> indica la URL del archivo; <code>type="video/mp4"</code> informa del formato. El texto final aparece si el navegador no admite el vídeo.</p>
+<h3>B. Vídeo de YouTube incrustado</h3>
+<ol><li>Abre un vídeo público de YouTube.</li><li>Selecciona <strong>Compartir → Insertar</strong> y copia el código <code>&lt;iframe&gt;</code> si el propietario permite insertarlo.</li><li>Pega el código en tu sección multimedia. Puedes adaptar su ancho.</li></ol>
+<pre>&lt;iframe width="100%" height="260"
+        src="https://www.youtube.com/embed/jNQXAC9IVRw"
+        title="Vídeo de YouTube"
+        allowfullscreen&gt;&lt;/iframe&gt;</pre>
+<p>En <code>src</code> se utiliza la ruta <code>youtube.com/embed/IDENTIFICADOR</code>, no la dirección habitual <code>youtube.com/watch?v=...</code>. <code>title</code> describe el reproductor y <code>allowfullscreen</code> permite pantalla completa.</p>
+<p class="aviso">Para reproducir ambos vídeos hace falta conexión a Internet. Algunos vídeos de YouTube no permiten incrustación; en ese caso hay que elegir otro que sí la permita.</p>
+</section>
+<section id="evaluacion" class="bloque"><h2>5. Entrega y evaluación</h2><p><strong>Entrega:</strong> un ZIP con tu <code>index.html</code> y la carpeta <code>imagenes</code>, de modo que la cabecera cargue al abrir el HTML. No incluyas la solución del profesor.</p>
+<table><tr><th>Criterio</th><th>Puntos</th></tr><tr><td>Estructura semántica: header, main, 3 section, article, 2 aside, footer</td><td>2</td></tr><tr><td>Menú superior y lateral; enlaces externos funcionales</td><td>1,5</td></tr><tr><td>Diseño a tres columnas con float y clear correcto</td><td>2</td></tr><tr><td>Cabecera con imagen de fondo y CSS de presentación</td><td>1,5</td></tr><tr><td>Vídeo MP4 externo con controles</td><td>1</td></tr><tr><td>Vídeo de YouTube incrustado</td><td>1</td></tr><tr><td>Organización, legibilidad y comprobación final</td><td>1</td></tr><tr><th>Total</th><th>10</th></tr></table>
+<h3>Comprueba antes de entregar</h3><ul><li>¿Los tres bloques quedan en una misma fila en pantalla amplia?</li><li>¿Se ven dos <code>aside</code>, uno a cada lado del <code>main</code>?</li><li>¿Las tres secciones están dentro de <code>main</code>?</li><li>¿Funcionan los enlaces y se abren las páginas externas?</li><li>¿Carga la imagen de fondo de la cabecera?</li><li>¿Se pueden reproducir ambos vídeos con Internet?</li><li>¿El pie queda debajo de las columnas?</li></ul></section>
+</main><footer>Actividad didáctica · Lenguajes de Marcas · Versión 1.0 · 03/11/2026</footer></div></body></html>

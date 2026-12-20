@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190" role="img" aria-label="AulaNova">
+      
+      <ellipse cx="230" cy="92" rx="218" ry="66" transform="rotate(-8 230 92)" fill="none" stroke="#6fd3f2" stroke-width="1.6" opacity="0.55" />
+      <ellipse cx="230" cy="92" rx="218" ry="66" transform="rotate(6 230 92)" fill="none" stroke="#f2a65a" stroke-width="1.4" opacity="0.45" />
+      <circle cx="26" cy="122" r="4" fill="#0a1e3a" stroke="#6fd3f2" stroke-width="2" />
+      <circle cx="434" cy="62" r="4" fill="#0a1e3a" stroke="#f2a65a" stroke-width="2" />
+      
+      <path d="M404 14 L407 23 L416 26 L407 29 L404 38 L401 29 L392 26 L401 23 Z" fill="#fbbf24" opacity="0.9" />
+
+      
+      <g fill="none" stroke="#dbe7f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="34" y="86" width="58" height="40" rx="5" />
+        <path d="M28 134 h70" />
+        <path d="M57 98 L72 106 L57 114 Z" fill="#7fd8f2" stroke="none" />
+        <path d="M44 72 a10 10 0 0 1 19-4 a8 8 0 0 1 12 7 a7 7 0 0 1-6 7 H50 a8 8 0 0 1-6-10 Z" opacity="0.85" />
+      </g>
+
+      
+      <g fill="none" stroke="#dbe7f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M230 18 L282 40 L230 62 L178 40 Z" fill="rgba(244,247,250,0.14)" />
+        <path d="M202 50 v14 c0 9 56 9 56 0 V50" />
+        <path d="M274 44 v18" stroke="#f2a65a" />
+        <circle cx="274" cy="67" r="3.6" fill="#f2a65a" stroke="none" />
+        <path d="M186 82 c14-7 30-7 44 1 c14-8 30-8 44-1 v16 c-14-7-30-7-44 1 c-14-8-30-8-44-1 Z" fill="rgba(244,247,250,0.1)" />
+        <path d="M230 83 v16" />
+        <path d="M196 88 c8-3 16-3 24 1 M240 89 c8-4 16-4 24-1" stroke="#7fd8f2" stroke-width="2" opacity="0.8" />
+        
+        <path d="M168 40 h-16 v-12 M292 40 h16 v-12" stroke="#7fd8f2" stroke-width="2" opacity="0.8" />
+        <circle cx="152" cy="24" r="3.4" stroke="#7fd8f2" stroke-width="2" />
+        <circle cx="308" cy="24" r="3.4" stroke="#7fd8f2" stroke-width="2" />
+      </g>
+
+      
+      <g fill="none" stroke="#dbe7f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="376" y="78" width="40" height="54" rx="5" />
+        <path d="M396 88 L416 96 L396 104 L376 96 Z" opacity="0.9" />
+        <path d="M386 116 h20 M386 124 h14" stroke="#7fd8f2" stroke-width="2" opacity="0.8" />
+        <path d="M362 132 h62 M368 140 h50" opacity="0.85" />
+      </g>
+
+      
+      <text x="230" y="152" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="800" letter-spacing="-1">
+        <tspan fill="#ffffff">Aula</tspan>
+        <tspan fill="#c9d6e4">Nova</tspan>
+      </text>
+      
+      <path d="M40 166 h380" stroke="#dbe7f5" stroke-width="1.6" opacity="0.55" />
+      <circle cx="40" cy="166" r="3" fill="none" stroke="#7fd8f2" stroke-width="2" />
+      <circle cx="420" cy="166" r="3" fill="none" stroke="#7fd8f2" stroke-width="2" />
+      <path d="M150 172 Q230 192 310 172" fill="none" stroke="#7fd8f2" stroke-width="3.4" stroke-linecap="round" />
+    </svg>

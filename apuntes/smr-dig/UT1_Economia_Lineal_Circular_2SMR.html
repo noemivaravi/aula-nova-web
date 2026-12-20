@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UT1 · Economía Lineal y Circular · Digitalización 2.º SMR</title>
+<style>
+:root{
+  --blue:#0B5ED7;
+  --blue2:#0D6EFD;
+  --blue3:#EAF3FF;
+  --blue4:#D7E9FF;
+  --navy:#12345B;
+  --orange:#3F6FB5;
+  --orange2:#EAF1FB;
+  --white:#FFFFFF;
+  --bg:#F5F9FF;
+  --text:#243447;
+  --muted:#66788A;
+  --border:#D7E3F0;
+  --green:#198754;
+  --red:#C0392B;
+  --yellow:#F4B400;
+  --shadow:0 10px 30px rgba(20,60,100,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:linear-gradient(180deg,#f7fbff 0%,#eef6ff 100%);
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--navy),var(--blue2));
+  color:white;
+  padding:34px 20px 28px;
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:"";
+  position:absolute; right:-80px; top:-80px;
+  width:240px; height:240px; border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.wrap{max-width:1180px;margin:auto}
+.hero{
+  display:grid;
+  grid-template-columns:1.6fr .8fr;
+  gap:24px;
+  align-items:center;
+}
+.hero h1{font-size:clamp(2rem,4vw,3.2rem);margin:.1rem 0 .4rem;line-height:1.08}
+.kicker{
+  display:inline-block;
+  background:var(--orange);
+  color:white;
+  border-radius:999px;
+  padding:6px 12px;
+  font-weight:800;
+  letter-spacing:.02em;
+  font-size:.9rem;
+}
+.hero p{font-size:1.08rem;max-width:800px}
+.hero-card{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:18px;
+  padding:18px;
+  backdrop-filter:blur(4px);
+}
+.hero-card strong{font-size:1.15rem}
+nav{
+  position:sticky; top:0; z-index:10;
+  background:white;
+  border-bottom:1px solid var(--border);
+  box-shadow:0 3px 12px rgba(20,60,100,.06);
+}
+.navinner{
+  max-width:1180px;margin:auto;padding:10px 14px;
+  display:flex;gap:8px;overflow:auto;
+}
+nav a{
+  text-decoration:none;color:var(--navy);font-weight:700;
+  padding:8px 12px;border-radius:10px;white-space:nowrap;
+}
+nav a:hover{background:var(--blue3);color:var(--blue)}
+main{max-width:1180px;margin:26px auto;padding:0 16px 60px}
+section{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:20px;
+  margin:22px 0;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+h2{color:var(--navy);margin-top:0;font-size:1.65rem}
+h3{color:var(--blue);margin-bottom:.4rem}
+.accent{color:var(--orange);font-weight:800}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  background:#fff;
+}
+.card.soft{background:var(--blue3)}
+.card.orange{background:var(--orange2);border-color:#C5D7F0}
+.card h3,.card h4{margin-top:0}
+.pill{
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:.85rem;
+  font-weight:800;
+  margin:2px 4px 2px 0;
+}
+.pill.blue{background:var(--blue3);color:var(--blue)}
+.pill.orange{background:var(--orange2);color:#2E5C99}
+.pill.green{background:#e8f6ef;color:var(--green)}
+.timeline{display:grid;gap:12px}
+.step{
+  display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;
+}
+.step .num{
+  width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--blue);color:#fff;font-weight:900;
+}
+.flow{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;
+}
+.flow span{
+  padding:9px 12px;border:1px solid var(--border);
+  border-radius:10px;background:white;font-weight:700;
+}
+.flow b{color:var(--orange);font-size:1.3rem}
+.compare{
+  overflow:auto;
+}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{border-bottom:1px solid var(--border);padding:12px;text-align:left;vertical-align:top}
+th{background:var(--blue3);color:var(--navy)}
+.activity{
+  border-left:5px solid var(--orange);
+  background:linear-gradient(90deg,#f3f7fd,#fff);
+  padding:18px;border-radius:14px;margin:16px 0;
+}
+.activity h3{color:#2E5C99}
+button{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:800;
+}
+button:hover{filter:brightness(.95)}
+button.alt{background:var(--orange)}
+button.ghost{background:#eef5ff;color:var(--blue);border:1px solid var(--blue4)}
+.hidden{
+  display:none;
+  margin-top:12px;
+  padding:14px;
+  border-radius:12px;
+  background:#f7fbff;
+  border:1px dashed #b9d6fa;
+}
+.question{
+  padding:14px 0;border-bottom:1px solid var(--border)
+}
+.question:last-child{border-bottom:0}
+.choice{
+  display:block;margin:8px 0;padding:10px 12px;
+  border:1px solid var(--border);border-radius:10px;cursor:pointer;
+  background:#fff;
+}
+.choice:hover{background:#f8fbff}
+.feedback{margin-top:8px;font-weight:800}
+.ok{color:var(--green)} .bad{color:var(--red)}
+.checklist label{display:block;margin:8px 0}
+input[type="text"], textarea, select{
+  width:100%;padding:10px 12px;border:1px solid #bdd0e3;border-radius:10px;
+  font:inherit;background:white;
+}
+textarea{min-height:88px;resize:vertical}
+.workspace{
+  border:2px dashed #bfd6ef;border-radius:14px;padding:16px;background:#fbfdff
+}
+.progress{
+  height:12px;background:#e9eef5;border-radius:999px;overflow:hidden;margin:10px 0 18px
+}
+.progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));transition:.3s}
+.callout{
+  border-radius:14px;padding:16px;margin:12px 0;
+  background:var(--blue3);border:1px solid var(--blue4)
+}
+.callout.warn{background:#f1f5fb;border-color:#c7d7ec}
+.small{font-size:.93rem;color:var(--muted)}
+footer{
+  text-align:center;padding:28px;color:#567; font-size:.92rem
+}
+.teacher-note{background:#f2f6fa;border-left:5px solid var(--navy)}
+@media(max-width:850px){
+  .hero,.grid2,.grid3{grid-template-columns:1fr}
+}
+@media print{
+  nav,button{display:none!important}
+  body{background:white}
+  section{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="kicker">Digitalización aplicada a los sectores productivos · 2.º SMR</span>
+      <h1>UT1 · Economía Lineal y Circular</h1>
+      <p><strong>Pregunta guía:</strong> ¿cómo puede una empresa tradicional dejar de “usar y tirar” y empezar a aprovechar mejor sus recursos?</p>
+      <p class="small" style="color:#dfeeff">Duración prevista: 3 sesiones · 1 hora semanal · Unidad vinculada al RA1</p>
+    </div>
+    <div class="hero-card">
+      <strong>Producto para el proyecto final</strong>
+      <p>Diagnóstico inicial de la empresa + detección de procesos lineales + propuestas de mejora circular + relación con ODS.</p>
+      <span class="pill orange">Problema → mejora → beneficio → justificación</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="navinner">
+    <a href="#ruta">Ruta</a>
+    <a href="#conceptos">Conceptos</a>
+    <a href="#sesion1">Sesión 1</a>
+    <a href="#sesion2">Sesión 2</a>
+    <a href="#sesion3">Sesión 3</a>
+    <a href="#proyecto">Proyecto</a>
+    <a href="#quiz">Autoevaluación</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="ruta">
+  <h2>🧭 Qué vas a aprender</h2>
+  <div class="callout">
+    <strong>Cómo usaremos los retos:</strong> primero pensaremos la respuesta entre todos; después podremos abrir la <strong>pista</strong> y finalmente la <strong>solución orientativa</strong> para comentarla en clase. No son ejercicios de entrega, sino actividades para comprender y debatir.
+  </div>
+  <p>Al terminar esta unidad deberías ser capaz de <strong>diferenciar Economía Lineal (EL) y Economía Circular (EC)</strong>, analizar su impacto ambiental, reconocer procesos reales, valorar la reutilización y el reciclaje y proponer mejoras para una empresa.</p>
+
+  <div class="grid3">
+    <div class="card soft">
+      <h3>RA1</h3>
+      <p>Establece las diferencias entre EL y EC e identifica las ventajas de la EC respecto al medioambiente y el desarrollo sostenible.</p>
+    </div>
+    <div class="card">
+      <h3>Lo importante</h3>
+      <span class="pill blue">Analizar</span>
+      <span class="pill blue">Comparar</span>
+      <span class="pill blue">Detectar</span>
+      <span class="pill blue">Proponer</span>
+      <span class="pill orange">Justificar</span>
+    </div>
+    <div class="card orange">
+      <h3>No buscamos</h3>
+      <p>Memorizar definiciones largas. Queremos que puedas explicar <strong>qué ocurre en una empresa, qué problema genera y cómo mejorarlo</strong>.</p>
+    </div>
+  </div>
+
+  <h3>Criterios que trabajamos</h3>
+  <div>
+    <span class="pill blue">a) Etapas EL y EC</span>
+    <span class="pill blue">b) Impacto ambiental</span>
+    <span class="pill blue">c) Reciclaje</span>
+    <span class="pill blue">d) Procesos EL</span>
+    <span class="pill blue">e) Procesos EC</span>
+    <span class="pill blue">f) ODS e impacto</span>
+  </div>
+</section>
+
+<section id="conceptos">
+  <h2>🔵 Conceptos esenciales</h2>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Economía lineal</h3>
+      <p>Modelo tradicional basado en extraer recursos, fabricar, utilizar y desechar.</p>
+      <div class="flow">
+        <span>Extraer</span><b>→</b><span>Fabricar</span><b>→</b><span>Usar</span><b>→</b><span>Tirar</span>
+      </div>
+      <p class="small">Problema típico: se pierden materiales, energía y valor cuando el producto deja de utilizarse.</p>
+    </div>
+    <div class="card soft">
+      <h3>Economía circular</h3>
+      <p>Busca mantener productos, materiales y recursos en uso durante el mayor tiempo posible.</p>
+      <div class="flow">
+        <span>Reducir</span><b>→</b><span>Reutilizar</span><b>→</b><span>Reparar</span><b>→</b><span>Recuperar</span><b>→</b><span>Reciclar</span>
+      </div>
+      <p class="small">La clave no es únicamente reciclar: antes debemos intentar evitar, reducir, reparar y reutilizar.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Ejemplo cotidiano:</strong> un móvil con batería degradada. En un modelo lineal se sustituye el teléfono entero. En un enfoque circular se valora primero si puede repararse, sustituirse la batería o reacondicionarse.
+  </div>
+
+  <div class="callout warn">
+    <strong>Ejemplo SMR:</strong> un ordenador lento no siempre necesita ser reemplazado. Ampliar RAM, instalar un SSD, limpiar el sistema o reutilizar componentes puede alargar su vida útil.
+  </div>
+
+  <div class="activity">
+    <h3>🎯 Microreto · 2 minutos</h3>
+    <p>Un centro sustituye 25 ordenadores porque “van lentos”. Antes de comprar equipos nuevos, ¿qué tres comprobaciones harías?</p>
+    <button onclick="toggle('pista1')">Ver pista</button>
+    <button class="alt" onclick="toggle('solreto1')">Ver solución orientativa</button>
+    <div id="pista1" class="hidden">
+      Piensa en <strong>hardware, software y uso real</strong>: almacenamiento, memoria, estado del sistema, programas instalados, necesidades del usuario...
+    </div>
+    <div id="solreto1" class="hidden">
+      <strong>Solución orientativa:</strong>
+      <ol>
+        <li>Comprobar el estado del almacenamiento y valorar el cambio de HDD a SSD si procede.</li>
+        <li>Revisar la cantidad de RAM y si una ampliación permitiría seguir utilizando el equipo.</li>
+        <li>Analizar el sistema operativo, programas instalados, procesos innecesarios y necesidades reales del usuario antes de sustituir el ordenador.</li>
+      </ol>
+      <p><strong>Idea clave para comentar en clase:</strong> antes de comprar un equipo nuevo, conviene diagnosticar si una mejora parcial puede alargar su vida útil. Eso reduce coste y residuos electrónicos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sesion1">
+  <h2>🕐 Sesión 1 · Radiografía de nuestra empresa</h2>
+  <p><span class="accent">Objetivo:</span> comprender EL y EC y empezar el diagnóstico de la empresa del proyecto.</p>
+
+  <div class="timeline">
+    <div class="step"><div class="num">1</div><div><strong>10 min · Caso inicial</strong><br>Analizamos una empresa poco digitalizada y detectamos decisiones ineficientes.</div></div>
+    <div class="step"><div class="num">2</div><div><strong>15 min · Conceptos</strong><br>Economía lineal, circular y ciclo de vida.</div></div>
+    <div class="step"><div class="num">3</div><div><strong>25 min · Práctica guiada</strong><br>Radiografía de la empresa del equipo.</div></div>
+    <div class="step"><div class="num">4</div><div><strong>10 min · Cierre</strong><br>Cada equipo comparte un problema detectado.</div></div>
+  </div>
+
+  <div class="activity">
+    <h3>🏢 Caso inicial · TecnoBarrio</h3>
+    <p><em>Caso ficticio.</em> TecnoBarrio es una pequeña tienda de reparación informática. Anota las reparaciones en papel, acumula componentes usados sin clasificarlos, sustituye ordenadores completos cuando dan problemas y compra material sin revisar el stock disponible.</p>
+    <p><strong>Pregunta:</strong> detecta al menos cuatro problemas.</p>
+    <textarea placeholder="Escribe aquí tus ideas..."></textarea>
+    <button class="ghost" onclick="toggle('solcaso1')">Ver solución orientativa</button>
+    <div id="solcaso1" class="hidden">
+      <strong>Orientación:</strong> pueden aparecer pérdida de tiempo, compras duplicadas, residuos electrónicos, desaprovechamiento de piezas, falta de trazabilidad, uso excesivo de papel o sustitución prematura de equipos.
+    </div>
+  </div>
+
+  <div class="activity">
+    <h3>🧩 Práctica 1 · Radiografía de mi empresa</h3>
+    <p>Elegid una empresa tradicional real o ficticia. Debe ser sencilla y comprensible.</p>
+    <div class="workspace grid2">
+      <div><label>Nombre de la empresa<input type="text"></label></div>
+      <div><label>Actividad principal<input type="text"></label></div>
+      <div><label>¿Qué vende u ofrece?<textarea></textarea></label></div>
+      <div><label>¿Quiénes son sus clientes?<textarea></textarea></label></div>
+      <div><label>¿Qué tareas hace manualmente?<textarea></textarea></label></div>
+      <div><label>¿Qué tecnología utiliza?<textarea></textarea></label></div>
+      <div><label>¿Qué residuos genera?<textarea></textarea></label></div>
+      <div><label>Problema principal detectado<textarea></textarea></label></div>
+    </div>
+  </div>
+
+  <div class="activity">
+    <h3>🚦 Semáforo de procesos</h3>
+    <p>Clasificad varios aspectos de vuestra empresa:</p>
+    <div class="grid3">
+      <div class="card"><strong>🟢 Funciona bien</strong><textarea placeholder="Ejemplo: atención directa al cliente..."></textarea></div>
+      <div class="card"><strong>🟡 Puede mejorar</strong><textarea placeholder="Ejemplo: control de stock..."></textarea></div>
+      <div class="card"><strong>🔴 Necesita cambiar</strong><textarea placeholder="Ejemplo: gestión de residuos..."></textarea></div>
+    </div>
+  </div>
+</section>
+
+<section id="sesion2">
+  <h2>🕑 Sesión 2 · Detectives del desperdicio</h2>
+  <p><span class="accent">Objetivo:</span> identificar recursos desaprovechados, distinguir reutilización de reciclaje y relacionar las decisiones con su impacto.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Reutilizar</h3>
+      <p>Volver a utilizar un producto o componente sin convertirlo en materia prima.</p>
+      <p><strong>Ejemplo:</strong> aprovechar un monitor retirado para un segundo puesto.</p>
+    </div>
+    <div class="card">
+      <h3>Reciclar</h3>
+      <p>Transformar residuos para recuperar materiales que puedan volver a utilizarse.</p>
+      <p><strong>Ejemplo:</strong> entregar residuos electrónicos a un gestor adecuado para recuperar materiales.</p>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <strong>⚠️ SMR + ciberseguridad:</strong> reutilizar un disco duro puede ser una buena decisión ambiental, pero antes hay que valorar el borrado seguro de la información.
+  </div>
+
+  <div class="activity">
+    <h3>🔎 Práctica 2 · Detectives del desperdicio</h3>
+    <p>Buscad ejemplos en vuestra empresa. No basta con escribir “se desperdicia energía”: hay que concretar.</p>
+    <div class="compare">
+      <table>
+        <thead><tr><th>Recurso</th><th>¿Qué ocurre ahora?</th><th>¿Qué problema provoca?</th><th>Posible mejora</th></tr></thead>
+        <tbody>
+          <tr><td>Materiales</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+          <tr><td>Energía</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+          <tr><td>Equipos</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+          <tr><td>Papel / información</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+          <tr><td>Tiempo</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="activity">
+    <h3>⚖️ ¿Lineal, circular o mejorable?</h3>
+
+    <div class="question">
+      <p><strong>1.</strong> Una empresa sustituye todos sus ordenadores cada cuatro años aunque algunos sigan funcionando.</p>
+      <button onclick="answer('f1',false)">Circular</button>
+      <button onclick="answer('f1',true)">Lineal / mejorable</button>
+      <div id="f1" class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <p><strong>2.</strong> Una empresa amplía RAM y SSD de los equipos para prolongar su vida útil.</p>
+      <button onclick="answer('f2',true)">Circular</button>
+      <button onclick="answer('f2',false)">Lineal</button>
+      <div id="f2" class="feedback"></div>
+    </div>
+
+    <div class="question">
+      <p><strong>3.</strong> Los dispositivos retirados se entregan directamente a reciclaje, aunque varios aún podrían reutilizarse.</p>
+      <button onclick="answerText('f3','Mejorable: reciclar está bien, pero antes conviene valorar reutilización o reparación.')">Mejorable</button>
+      <button onclick="answerText('f3','No exactamente. Reciclar es positivo, pero no siempre debe ser la primera opción.')">Perfectamente circular</button>
+      <div id="f3" class="feedback"></div>
+    </div>
+  </div>
+</section>
+
+<section id="sesion3">
+  <h2>🕒 Sesión 3 · Del problema a la mejora circular</h2>
+  <p><span class="accent">Objetivo:</span> relacionar las mejoras con los Objetivos de Desarrollo Sostenible (ODS) y cerrar la primera parte del proyecto.</p>
+
+  <div class="grid3">
+    <div class="card soft"><h3>ODS 9</h3><p>Industria, innovación e infraestructura.</p></div>
+    <div class="card soft"><h3>ODS 12</h3><p>Producción y consumo responsables.</p></div>
+    <div class="card soft"><h3>ODS 13</h3><p>Acción por el clima.</p></div>
+  </div>
+
+  <div class="callout">
+    No se trata de poner “ODS 12” al final de una diapositiva. Hay que <strong>explicar la relación</strong>: qué decisión de la empresa cambia y por qué esa decisión reduce consumo, residuos o impacto.
+  </div>
+
+  <div class="activity">
+    <h3>🌍 Mini caso · ¿Cuál es la mejor decisión?</h3>
+    <p>Un taller informático retira 60 ordenadores al año. Ordena estas decisiones de más lineal a más circular:</p>
+    <ol>
+      <li>Desechar todos los equipos.</li>
+      <li>Reciclarlos directamente.</li>
+      <li>Reutilizar los que aún funcionan.</li>
+      <li>Reparar o actualizar los recuperables.</li>
+      <li>Reacondicionar, donar o vender los utilizables y reciclar solo lo no recuperable.</li>
+    </ol>
+    <button onclick="toggle('solorden')">Ver solución orientativa</button>
+    <div id="solorden" class="hidden">
+      <strong>Solución orientativa:</strong> el orden general sería <strong>1 → 2 → 3/4 → 5</strong>.
+      <ul>
+        <li><strong>1. Desechar:</strong> es la opción más lineal porque se pierde casi todo el valor del producto.</li>
+        <li><strong>2. Reciclar directamente:</strong> mejora la gestión del residuo, pero todavía se pierde la posibilidad de seguir utilizando el equipo.</li>
+        <li><strong>3. Reutilizar:</strong> mantiene el producto en uso sin necesidad de fabricar otro.</li>
+        <li><strong>4. Reparar o actualizar:</strong> prolonga la vida útil y evita compras innecesarias.</li>
+        <li><strong>5. Reacondicionar, donar o vender y reciclar solo lo no recuperable:</strong> es la opción más cercana a la economía circular porque intenta conservar el máximo valor antes de generar residuo.</li>
+      </ul>
+      <p><strong>Idea clave para comentar en clase:</strong> economía circular no significa “reciclar todo”, sino evitar que un producto se convierta en residuo mientras aún puede aportar valor.</p>
+    </div>
+  </div>
+
+  <div class="activity">
+    <h3>🧠 Reto final UT1 · Haz nuestra empresa un poco más circular</h3>
+    <p>Antes de ver el ejemplo, proponed una mejora para vuestra empresa siguiendo la estructura <strong>problema → cambio → beneficio → justificación</strong>.</p>
+    <button class="ghost" onclick="toggle('pistafinal')">Ver pista</button>
+    <button class="alt" onclick="toggle('solfinal')">Ver solución de ejemplo</button>
+    <div id="pistafinal" class="hidden">
+      Buscad una situación concreta: equipos que se sustituyen demasiado pronto, exceso de papel, embalajes, consumo energético, compras duplicadas, material almacenado sin control...
+    </div>
+    <div id="solfinal" class="hidden">
+      <strong>Ejemplo resuelto para una tienda de informática:</strong>
+      <p><strong>AHORA:</strong> cuando un ordenador funciona lento, se recomienda sustituirlo por uno nuevo.</p>
+      <p><strong>PROPUESTA:</strong> implantar un protocolo previo de diagnóstico: revisar RAM, almacenamiento, sistema operativo y posibilidades de ampliación o reparación.</p>
+      <p><strong>BENEFICIO:</strong> menor gasto para el cliente, reducción de residuos electrónicos y aprovechamiento de equipos durante más tiempo.</p>
+      <p><strong>ODS / JUSTIFICACIÓN:</strong> se relaciona especialmente con el <strong>ODS 12, Producción y consumo responsables</strong>, porque reduce compras innecesarias y prolonga la vida útil de los productos.</p>
+    </div>
+    <div class="compare">
+      <table>
+        <thead><tr><th>AHORA</th><th>PROPUESTA</th><th>BENEFICIO</th><th>ODS / JUSTIFICACIÓN</th></tr></thead>
+        <tbody>
+          <tr><td><textarea placeholder="Qué hacemos ahora"></textarea></td><td><textarea placeholder="Qué cambiaríamos"></textarea></td><td><textarea placeholder="Qué mejora obtenemos"></textarea></td><td><textarea placeholder="ODS y por qué"></textarea></td></tr>
+          <tr><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+          <tr><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="activity">
+    <h3>🎤 Checkpoint del proyecto · 15 minutos</h3>
+    <p>Dos grupos presentan de forma muy breve:</p>
+    <div class="grid3">
+      <div class="card"><strong>1 min</strong><br>Qué empresa han elegido.</div>
+      <div class="card"><strong>2 min</strong><br>Problema lineal detectado.</div>
+      <div class="card"><strong>2 min</strong><br>Mejora propuesta y beneficio.</div>
+    </div>
+    <p class="small">El profesor dedica los minutos restantes a feedback y preguntas.</p>
+  </div>
+</section>
+
+<section id="proyecto">
+  <h2>📘 Entregable del proyecto después de la UT1</h2>
+  <p>Al terminar la unidad, vuestro Plan de Transformación Digital ya debe contener:</p>
+  <div class="checklist">
+    <label><input type="checkbox" onchange="updateProgress()"> Descripción breve de la empresa.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> Situación inicial.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> Procesos lineales detectados.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> Recursos o residuos desaprovechados.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> Tres propuestas de mejora circular.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> Beneficio esperado de cada propuesta.</label>
+    <label><input type="checkbox" onchange="updateProgress()"> Relación razonada con al menos un ODS.</label>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="progtext" class="small">0 % completado</div>
+
+  <div class="callout warn">
+    <strong>Regla del proyecto:</strong> una propuesta no se considera buena solo porque “suene tecnológica”. Debéis explicar siempre:
+    <br><strong>problema → cambio → beneficio → justificación.</strong>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>✅ Autoevaluación rápida</h2>
+
+  <div class="question">
+    <p><strong>1.</strong> ¿Qué describe mejor la economía lineal?</p>
+    <label class="choice"><input type="radio" name="q1" value="a"> Reparar, reutilizar y recuperar.</label>
+    <label class="choice"><input type="radio" name="q1" value="b"> Extraer, fabricar, usar y desechar.</label>
+    <label class="choice"><input type="radio" name="q1" value="c"> Compartir datos entre departamentos.</label>
+  </div>
+
+  <div class="question">
+    <p><strong>2.</strong> ¿Qué opción conserva más valor antes de reciclar?</p>
+    <label class="choice"><input type="radio" name="q2" value="a"> Reparar y reutilizar.</label>
+    <label class="choice"><input type="radio" name="q2" value="b"> Desechar.</label>
+    <label class="choice"><input type="radio" name="q2" value="c"> Comprar nuevo directamente.</label>
+  </div>
+
+  <div class="question">
+    <p><strong>3.</strong> Una empresa reutiliza discos duros. ¿Qué aspecto adicional debe valorar?</p>
+    <label class="choice"><input type="radio" name="q3" value="a"> Solo su color.</label>
+    <label class="choice"><input type="radio" name="q3" value="b"> Borrado seguro y protección de datos.</label>
+    <label class="choice"><input type="radio" name="q3" value="c"> Que sean todos de la misma marca.</label>
+  </div>
+
+  <div class="question">
+    <p><strong>4.</strong> ¿Qué ODS se relaciona directamente con producción y consumo responsables?</p>
+    <label class="choice"><input type="radio" name="q4" value="a"> ODS 12.</label>
+    <label class="choice"><input type="radio" name="q4" value="b"> ODS 4.</label>
+    <label class="choice"><input type="radio" name="q4" value="c"> ODS 16.</label>
+  </div>
+
+  <button class="alt" onclick="checkQuiz()">Comprobar respuestas</button>
+  <div id="quizresult" class="feedback"></div>
+</section>
+
+
+
+</main>
+
+<footer>
+   <B>UT1 · Digitalización aplicada a los sectores productivos · 2.º SMR<br>
+  Material didáctico interactivo · Economía Lineal y Circular<br>
+ PROFESORA: NOEMI DE LA VARGA AVILA</B>
+</footer>
+
+<script>
+function toggle(id){
+  const el=document.getElementById(id);
+  el.style.display=(el.style.display==="block")?"none":"block";
+}
+function answer(id,correct){
+  const el=document.getElementById(id);
+  el.innerHTML=correct ? "✓ Correcto. Has identificado bien el modelo." : "✗ Revisa el concepto: piensa si se mantiene el producto en uso o se desecha.";
+  el.className="feedback "+(correct?"ok":"bad");
+}
+function answerText(id,text){
+  const el=document.getElementById(id);
+  el.textContent=text;
+  el.className="feedback";
+}
+function updateProgress(){
+  const all=[...document.querySelectorAll('.checklist input[type="checkbox"]')];
+  const done=all.filter(x=>x.checked).length;
+  const pct=Math.round(done/all.length*100);
+  document.getElementById("bar").style.width=pct+"%";
+  document.getElementById("progtext").textContent=pct+" % completado";
+}
+function checkQuiz(){
+  const key={q1:"b",q2:"a",q3:"b",q4:"a"};
+  let score=0;
+  let answered=0;
+  for(const q in key){
+    const checked=document.querySelector('input[name="'+q+'"]:checked');
+    if(checked){answered++; if(checked.value===key[q]) score++;}
+  }
+  const out=document.getElementById("quizresult");
+  if(answered<4){
+    out.textContent="Te faltan preguntas por responder.";
+    out.className="feedback bad";
+  }else{
+    out.textContent="Resultado: "+score+"/4. "+(score===4?"¡Perfecto!":"Revisa las preguntas que has fallado.");
+    out.className="feedback "+(score>=3?"ok":"bad");
+  }
+}
+</script>
+</body>
+</html>

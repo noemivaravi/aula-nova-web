@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Formularios HTML y CSS básico</title><style>body{font:16px/1.65 Arial,sans-serif;background:#f3f5f8;color:#253143;margin:0}header{background:#183c65;color:white;padding:32px max(22px,calc((100% - 950px)/2))}main{max-width:950px;margin:auto;padding:24px}section{background:white;border:1px solid #d6dee8;border-radius:10px;padding:24px;margin:22px 0}h1,h2,h3{line-height:1.3}h2{color:#164575;border-bottom:1px solid #e3e9f0;padding-bottom:8px}pre{overflow:auto;background:#142336;color:#eaf3ff;padding:17px;border-radius:8px;white-space:pre}code{font-family:Consolas,monospace}p code,li code,td code{background:#edf3f8;padding:2px 5px;border-radius:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd6e1;text-align:left;padding:8px}th{background:#eaf1f8}.notice{border-left:4px solid #b97411;background:#fff7e6;padding:12px}.ok{border-left:4px solid #237b58;background:#edf8f2;padding:12px}a{color:#145b9d}.demo{border:1px dashed #8295ab;background:#fbfcff;padding:18px;border-radius:6px;margin-top:12px}.demo label{display:inline-block;margin:5px}.demo input,.demo select,.demo textarea{margin:5px;padding:5px}.demo fieldset{margin-bottom:10px}.demo button{padding:8px}footer{padding:25px;text-align:center;color:#57677c}
+/* Ejemplos visuales: alumnado */
+.example-block{margin:18px 0 27px;border:1px solid #d0dce9;border-radius:10px;overflow:hidden;background:#fff}.example-block h3{font-size:1.1rem;margin:0;padding:13px 16px;background:#eaf1f8;color:#164575}.example-block p{margin:12px 16px}.example-block pre{margin:12px 16px}.example-block .preview{margin:12px 16px 16px;background:#f7fbff;border:2px dashed #9ab1c8;border-radius:8px;padding:16px;min-height:52px}.example-block .preview strong.preview-label{display:block;font-size:.9rem;color:#375779;margin-bottom:10px}.example-block .preview input:not([type=radio]):not([type=checkbox]),.example-block .preview select,.example-block .preview textarea{max-width:100%;padding:8px;border:1px solid #8599af;border-radius:4px;box-sizing:border-box}.example-block .preview label{margin-right:8px}.example-block .preview button{padding:8px 13px;background:#2866a8;color:#fff;border:0;border-radius:4px}.example-block .preview fieldset{padding:12px;border:1px solid #91a7bc}.example-block .preview legend{font-weight:bold}.preview .mini-note{font-size:.88rem;color:#445a70}.example-block .preview input:focus,.example-block .preview textarea:focus{outline:2px solid #2866a8}@media(max-width:600px){main{padding:12px}section{padding:15px}.example-block pre{padding:12px;margin:10px}.example-block .preview{margin:10px}}
+</style></head><body><header><h1>Formularios HTML y CSS básico</h1><p>Apuntes · Lenguaje de Marcas · Ejemplos de mayor a menor dificultad</p></header><main><section><h2>1. Qué hace form</h2><p>Los formularios recogen datos de una persona: búsquedas, encuestas, inscripciones o mensajes. HTML construye los controles; CSS define su aspecto.</p><p><strong>Objetivos:</strong> crear formularios semánticos, identificar datos enviados, distinguir tipos de controles, utilizar validación HTML y darles un estilo sencillo sin Flex ni Grid.</p><p class="notice"><strong>Importante:</strong> HTML por sí solo no almacena los datos. Para procesarlos necesitamos un servidor o servicio. Los ejemplos con <code>method="get"</code> y <code>action=""</code> sirven para observar parámetros en la URL, no para guardar inscripciones reales. No introduzcas datos personales reales.</p><pre><code>&lt;form action="" method="get"&gt;
+  &lt;label for="usuario"&gt;Nombre:&lt;/label&gt;
+  &lt;input id="usuario" name="usuario" type="text"&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre><p><strong>action</strong> señala el destino del envío; <strong>method</strong> indica el método HTTP. GET incluye los valores en la URL; POST los lleva en el cuerpo de la petición. <strong>POST no cifra los datos</strong>: para protegerlos durante el transporte se utiliza HTTPS. Nunca pruebes contraseñas reales con GET.</p></section><section id="action-method"><h2>1.1. ¿Adónde se envía el formulario y cómo? <code>action</code> y <code>method</code></h2>
+<p>Cuando alguien pulsa <strong>Enviar</strong>, el navegador recoge los valores de los controles que se envían y prepara una petición. Para entender lo que ocurre, debemos fijarnos en dos atributos de la etiqueta <code>&lt;form&gt;</code>:</p>
+<table><tr><th>Atributo</th><th>Pregunta que responde</th><th>Ejemplo</th></tr><tr><td><code>action</code></td><td>¿A qué dirección se envían los datos?</td><td><code>action="/buscar"</code></td></tr><tr><td><code>method</code></td><td>¿Cómo viajan esos datos?</td><td><code>method="get"</code> o <code>method="post"</code></td></tr></table>
+<h3>A. <code>action</code>: el destino</h3><p>Con <code>action="/buscar"</code>, el navegador intenta enviar los datos a la ruta <code>/buscar</code> del sitio web. Con <code>action=""</code>, los envía a la dirección del documento actual. Si se omite <code>action</code>, también se utiliza la dirección del documento actual.</p>
+<pre><code>&lt;form action="/buscar" method="get"&gt;
+  &lt;label for="tema"&gt;Tema:&lt;/label&gt;
+  &lt;input type="text" id="tema" name="tema"&gt;
+  &lt;button type="submit"&gt;Buscar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p class="notice"><strong>Atención:</strong> escribir una ruta como <code>/buscar</code>, <code>procesar.php</code> o <code>/registro</code> no crea ese servicio. Si no existe una página o un servidor que atienda esa dirección, la petición no se procesará. Por ahora estamos aprendiendo a construir formularios, no a programar su servidor.</p>
+<h3>B. <code>method="get"</code>: datos en la URL</h3><p>Con GET, los datos se añaden a la dirección después del signo <code>?</code>, como pares <code>nombre=valor</code>. Cuando hay varios, se separan mediante <code>&amp;</code>. Se utiliza habitualmente para búsquedas o filtros que pueden repetirse o compartirse mediante un enlace.</p>
+<pre><code>&lt;form action="" method="get"&gt;
+  &lt;label for="ciudad"&gt;Ciudad:&lt;/label&gt;
+  &lt;input id="ciudad" name="ciudad" type="text"&gt;
+  &lt;button type="submit"&gt;Buscar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p>Si escribimos <strong>Salamanca</strong> en ese campo, aparecerá una dirección parecida a:</p><p class="ok"><code>pagina.html?ciudad=Salamanca</code></p>
+<p>Fíjate: <code>ciudad</code> procede del atributo <code>name</code>, y <code>Salamanca</code> es el valor escrito. El atributo <code>id</code> sirve aquí para asociar la etiqueta <code>label</code>, pero no determina el nombre del dato enviado.</p>
+<h3>C. <code>method="post"</code>: datos en el cuerpo de la petición</h3><p>Con POST, el navegador manda los campos en el <strong>cuerpo de la petición HTTP</strong>, por lo que sus valores no se añaden a la barra de direcciones. Es habitual en registros, formularios de contacto y operaciones que cambian datos en un servidor.</p>
+<pre><code>&lt;form action="/registro" method="post"&gt;
+  &lt;label for="usuarioRegistro"&gt;Usuario:&lt;/label&gt;
+  &lt;input id="usuarioRegistro" name="usuario" type="text"&gt;
+  &lt;button type="submit"&gt;Registrarse&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p>Este ejemplo muestra la sintaxis, pero necesita un servidor que reciba la petición POST en <code>/registro</code>. <strong>POST no cifra ni protege por sí solo la información</strong>: las comunicaciones sensibles deben usar <code>https://</code>. No utilizaremos contraseñas ni datos personales reales en las prácticas.</p>
+<h3>D. GET y POST, comparados</h3>
+<table><tr><th>GET</th><th>POST</th></tr><tr><td>Añade normalmente los campos a la URL.</td><td>Los manda en el cuerpo de la petición.</td></tr><tr><td>Resulta útil para buscar y filtrar.</td><td>Resulta útil para enviar registros o cambios.</td></tr><tr><td>Los datos pueden quedar visibles en el historial o enlaces compartidos.</td><td>Los valores no aparecen en la URL por el propio envío.</td></tr><tr><td>No es adecuado para contraseñas ni información privada.</td><td>También necesita HTTPS para proteger datos sensibles.</td></tr></table>
+<p><strong>¿Y si no escribimos <code>method</code>?</strong> El navegador utiliza GET por defecto. Aunque funciona, es preferible escribirlo al principio para que el código sea claro.</p>
+<h3>E. Pruébalo tú: observa el envío GET</h3><p>Utiliza este pequeño formulario con <strong>datos inventados</strong>. Al pulsar «Enviar prueba GET», la página se abrirá con los valores en su URL. Puedes hacerlo sin servidor desde un archivo HTML local; no se guardará nada en una base de datos.</p>
+<div class="demo"><form action="" method="get"><label for="demoTema">Tema de búsqueda:</label><input id="demoTema" name="tema" required="" type="text" value="HTML"/><label for="demoNivel">Nivel:</label><select id="demoNivel" name="nivel"><option value="basico">Básico</option><option value="intermedio">Intermedio</option></select><button type="submit">Enviar prueba GET</button></form><p><strong>Observa:</strong> en la URL aparecerán parámetros parecidos a <code>?tema=HTML&amp;nivel=basico</code>. Si abres esta página desde una carpeta local, el comienzo de la dirección será <code>file:///...</code>.</p></div>
+<h3>F. Comprueba si lo has entendido</h3><ol><li>En <code>&lt;form action="/buscar" method="get"&gt;</code>, ¿cuál es el destino y dónde se verán los datos?</li><li>Si el campo tiene <code>id="nombreAlumno"</code> y <code>name="nombre"</code>, ¿qué texto se usa como clave al enviarlo?</li><li>¿Qué cambia si sustituimos <code>get</code> por <code>post</code>?</li><li>¿Por qué no basta con poner <code>method="post"</code> para proteger una contraseña?</li></ol>
+<p class="notice"><strong>Idea para recordar:</strong> <code>action</code> = destino; <code>method</code> = forma de envío; <code>name</code> = nombre con el que viaja cada dato.</p>
+</section><section id="pruebas-reales"><h2>1.2. Laboratorio: comprobar qué envía un formulario</h2>
+<p>Primero comprobamos el envío <strong>sin Internet ni servidor</strong>. Esta demostración utiliza un pequeño programa de apoyo que muestra los datos; <strong>no los envía realmente a un servidor</strong>. No necesitas aprender JavaScript para esta unidad.</p>
+<div class="demo"><h3>Prueba A · ¿Qué se enviaría con GET y POST?</h3>
+<form id="laboratorio-form"><label for="lab-nombre">Nombre ficticio:</label> <input id="lab-nombre" name="nombre" required="" type="text" value="Ana"/><label for="lab-curso">Curso:</label> <select id="lab-curso" name="curso"><option value="ASIR">ASIR</option><option value="DAM">DAM</option></select><p><label for="lab-metodo">Elige el método:</label> <select id="lab-metodo"><option value="get">GET</option><option value="post">POST</option></select></p><button type="submit">Comprobar envío</button> <button type="reset">Reiniciar</button></form>
+<div aria-live="polite" class="ok" id="lab-resultado" role="status">Escribe un nombre y pulsa «Comprobar envío».</div></div>
+<p>Con <strong>GET</strong> verás los datos añadidos a una dirección de ejemplo, como <code>https://ejemplo.test/recibir?nombre=Ana&amp;curso=ASIR</code>. Con <strong>POST</strong> verás los datos que viajarían en el cuerpo de la petición. <code>ejemplo.test</code> es un destino ficticio: aquí solo observamos cómo se prepara la petición.</p>
+<h3>Prueba B · Realizar una búsqueda real (requiere Internet)</h3><p>Esta sí utiliza un servicio real. Google espera que el término de búsqueda llegue bajo el nombre <code>q</code>. Puede haber bloqueos de ventanas, conexiones o privacidad; por eso la primera prueba funciona sin él.</p>
+<pre><code>&lt;form action="https://www.google.com/search" method="get" target="_blank"&gt;
+  &lt;label for="buscar"&gt;Buscar:&lt;/label&gt;
+  &lt;input id="buscar" type="search" name="q" required&gt;
+  &lt;button type="submit"&gt;Buscar&lt;/button&gt;
+&lt;/form&gt;</code></pre><div class="demo"><form action="https://www.google.com/search" method="get" rel="noopener" target="_blank"><label for="busqueda-real">Busca una etiqueta HTML:</label> <input id="busqueda-real" name="q" required="" value="formularios HTML"/><button type="submit">Buscar en Google</button></form></div>
+<p>Al enviar, el navegador construye una URL de búsqueda que contiene <code>?q=formularios+HTML</code>. Si no se abre una pestaña o no hay Internet, sigue funcionando la prueba A.</p>
+<h3>Prueba C · Preparar un correo electrónico con mailto:</h3><p>Una dirección <code>mailto:</code> solicita abrir el correo predeterminado con un borrador. <strong>No se envía automáticamente</strong> y no funciona si el dispositivo no tiene configurado un gestor de correo. Por eso no debe usarse como única prueba de funcionamiento.</p>
+<pre><code>&lt;form action="mailto:destinatario@ejemplo.com" method="post" enctype="text/plain"&gt;
+  &lt;input name="nombre" type="text"&gt;
+  &lt;button type="submit"&gt;Preparar correo&lt;/button&gt;
+&lt;/form&gt;</code></pre><div class="demo"><label for="correo-destino">Correo de destino autorizado:</label> <input id="correo-destino" placeholder="profesor@centro.es" type="email"/><label for="correo-mensaje">Mensaje de prueba:</label> <input id="correo-mensaje" value="Estoy probando mi formulario HTML"/><button id="abrir-borrador" type="button">Abrir borrador de correo</button><p aria-live="polite" id="aviso-correo" role="status">No escribas datos personales reales.</p></div>
+<p class="notice">En un formulario HTML puro, <code>action="mailto:..."</code> con <code>method="post"</code> puede comportarse de forma distinta según navegador y aplicación. Este botón de demostración genera un enlace <code>mailto:</code> más compatible usando un pequeño apoyo de JavaScript. No sustituye un servidor para recibir formularios.</p>
+<h3>¿Y para recoger respuestas de verdad?</h3><table><tr><th>Opción</th><th>Qué hace</th><th>Requiere</th></tr><tr><td>GET a un buscador</td><td>El buscador recibe los parámetros y presenta resultados</td><td>Internet</td></tr><tr><td>mailto:</td><td>Intenta abrir un borrador de correo</td><td>Correo configurado y envío manual</td></tr><tr><td>POST a una aplicación web</td><td>Un programa en el servidor puede procesar y guardar datos</td><td>Servidor y código que atienda la ruta indicada en <code>action</code></td></tr></table>
+<p><strong>Preguntas:</strong> ¿Qué cambia en la prueba A al elegir GET o POST? ¿Por qué la página <code>/buscar</code> daría error si nadie la ha creado? ¿Por qué preparar un borrador de correo no equivale a enviarlo?</p></section><section><h2>2. Las piezas imprescindibles: código y resultado</h2><p>Cada etiqueta y atributo tiene un ejemplo pequeño. Primero lee el HTML y después observa el resultado justo debajo.</p><article class="example-block"><h3>&lt;form&gt; y &lt;input&gt;</h3><p>La etiqueta <code>form</code> agrupa los controles. En esta demostración el botón no envía datos; el envío completo se explica en el laboratorio anterior.</p><pre><code>&lt;form action="" method="get"&gt;
+  &lt;label for="nombre1"&gt;Nombre:&lt;/label&gt;
+  &lt;input id="nombre1" name="nombre" type="text"&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="pv-nombre1">Nombre:</label><input id="pv-nombre1" placeholder="Escribe aquí" type="text"/> <button type="button">Enviar (demostración)</button></div></article><article class="example-block"><h3>&lt;label for&gt; e id</h3><p>El texto de la etiqueta se vincula al campo por el mismo identificador. Haz clic en «Ciudad» para comprobar que se selecciona su campo.</p><pre><code>&lt;label for="ciudad"&gt;Ciudad:&lt;/label&gt;
+&lt;input id="ciudad" name="ciudad" type="text"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="pv-ciudad">Ciudad:</label><input id="pv-ciudad" name="ciudad" type="text"/></div></article><article class="example-block"><h3>name</h3><p>Es el nombre del dato que se enviará. No se ve directamente en la pantalla. Si escribimos «Lara» en un campo con <code>name="nombre"</code>, con GET aparecería <code>nombre=Lara</code> en la URL.</p><pre><code>&lt;input type="text" name="nombre" id="dato" value="Lara"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><input aria-label="Nombre para el ejemplo name" type="text" value="Lara"/><p class="mini-note">El atributo <code>name</code> no aparece dibujado, pero identifica el dato enviado.</p></div></article><article class="example-block"><h3>value</h3><p>Indica un valor inicial o el valor que representa una opción seleccionada.</p><pre><code>&lt;label for="pais"&gt;País:&lt;/label&gt;
+&lt;input id="pais" name="pais" value="España"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="pv-pais">País:</label><input id="pv-pais" type="text" value="España"/></div></article><article class="example-block"><h3>placeholder</h3><p>Muestra una pista mientras el campo está vacío. Desaparece al escribir y no sustituye a <code>label</code>.</p><pre><code>&lt;label for="alias"&gt;Alias:&lt;/label&gt;
+&lt;input id="alias" name="alias" placeholder="Ej.: alumno01"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="pv-alias">Alias:</label><input id="pv-alias" placeholder="Ej.: alumno01"/></div></article><article class="example-block"><h3>required</h3><p>Obliga a rellenar el campo antes de que el navegador permita un envío normal. El ejemplo es visual; prueba la validación en el laboratorio.</p><pre><code>&lt;label for="obligatorio"&gt;Nombre (obligatorio):&lt;/label&gt;
+&lt;input id="obligatorio" name="nombre" required&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="pv-req">Nombre (obligatorio):</label><input id="pv-req" placeholder="Campo obligatorio" required=""/><p class="mini-note">El aspecto es parecido al de cualquier otro campo: la diferencia se nota al intentar enviar un formulario.</p></div></article><article class="example-block"><h3>min y max</h3><p>Limitan el valor aceptado en campos compatibles, como <code>number</code>. Aquí se indica una edad de 16 a 99 años.</p><pre><code>&lt;label for="edad"&gt;Edad:&lt;/label&gt;
+&lt;input id="edad" type="number" name="edad" min="16" max="99"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="pv-edad">Edad:</label><input id="pv-edad" max="99" min="16" type="number" value="16"/></div></article><article class="example-block"><h3>fieldset y legend</h3><p><code>fieldset</code> dibuja un grupo de controles y <code>legend</code> le pone título.</p><pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Turno&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="turno" value="m"&gt; Mañana&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="turno" value="t"&gt; Tarde&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><fieldset><legend>Turno</legend><label><input name="pv-turno" type="radio" value="m"/> Mañana</label><label><input name="pv-turno" type="radio" value="t"/> Tarde</label></fieldset></div></article><article class="example-block"><h3>button type="submit"</h3><p>El botón <code>submit</code> intenta enviar el formulario usando <code>action</code> y <code>method</code>. En esta vista no enviamos datos para que puedas seguir leyendo.</p><pre><code>&lt;button type="submit"&gt;Enviar&lt;/button&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><button type="button">Enviar (solo aspecto)</button></div></article><article class="example-block"><h3>button type="reset"</h3><p>Restaura los valores iniciales de un formulario. Prueba a escribir algo y pulsa «Borrar».</p><pre><code>&lt;form&gt;
+  &lt;input name="nombre" value="Ana"&gt;
+  &lt;button type="reset"&gt;Borrar&lt;/button&gt;
+&lt;/form&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><form onsubmit="return false"><label for="pv-reset">Nombre:</label><input id="pv-reset" value="Ana"/><button type="reset">Borrar</button></form></div></article></section><section><h2>3. Tipos de campos: del código a la pantalla</h2><p>En cada caso verás el código y su resultado real. Puedes escribir, seleccionar y cambiar los valores.</p><article class="example-block"><h3>input type="text"</h3><p>Permite escribir texto corto.</p><pre><code>&lt;label for="nombre"&gt;Nombre:&lt;/label&gt;
+&lt;input type="text" id="nombre" name="nombre"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="tv-text">Nombre:</label><input id="tv-text" name="nombre" placeholder="Escribe tu nombre" type="text"/></div></article><article class="example-block"><h3>input type="email"</h3><p>Permite introducir un correo y el navegador comprueba su formato básico al enviar.</p><pre><code>&lt;label for="correo"&gt;Correo:&lt;/label&gt;
+&lt;input type="email" id="correo" name="correo"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="tv-email">Correo:</label><input id="tv-email" placeholder="nombre@ejemplo.com" type="email"/></div></article><article class="example-block"><h3>input type="password"</h3><p>Oculta los caracteres en pantalla, pero no cifra el contenido. No escribas contraseñas reales aquí.</p><pre><code>&lt;label for="clave"&gt;Clave ficticia:&lt;/label&gt;
+&lt;input type="password" id="clave" name="clave"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="tv-pass">Clave ficticia:</label><input id="tv-pass" placeholder="Ejemplo, no real" type="password"/></div></article><article class="example-block"><h3>input type="number"</h3><p>Acepta un número y permite definir límites con <code>min</code> y <code>max</code>.</p><pre><code>&lt;label for="cantidad"&gt;Cantidad:&lt;/label&gt;
+&lt;input type="number" id="cantidad" name="cantidad" min="1" max="10"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="tv-num">Cantidad:</label><input id="tv-num" max="10" min="1" type="number" value="3"/></div></article><article class="example-block"><h3>input type="date"</h3><p>Ofrece un control para introducir o seleccionar una fecha. Su aspecto depende del navegador.</p><pre><code>&lt;label for="fecha"&gt;Fecha:&lt;/label&gt;
+&lt;input type="date" id="fecha" name="fecha"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="tv-date">Fecha:</label><input id="tv-date" type="date"/></div></article><article class="example-block"><h3>input type="tel"</h3><p>Pensado para teléfonos; en móviles puede mostrar un teclado apropiado. No valida automáticamente el formato.</p><pre><code>&lt;label for="telefono"&gt;Teléfono:&lt;/label&gt;
+&lt;input type="tel" id="telefono" name="telefono"&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="tv-tel">Teléfono:</label><input id="tv-tel" placeholder="Ej.: 600 000 000" type="tel"/></div></article><article class="example-block"><h3>input type="radio"</h3><p>Permite elegir una sola opción entre varias con el mismo <code>name</code>. Prueba a alternar opciones.</p><pre><code>&lt;label&gt;&lt;input type="radio" name="turno" value="m"&gt; Mañana&lt;/label&gt;
+&lt;label&gt;&lt;input type="radio" name="turno" value="t"&gt; Tarde&lt;/label&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label><input name="tv-radio" type="radio" value="m"/> Mañana</label><label><input name="tv-radio" type="radio" value="t"/> Tarde</label></div></article><article class="example-block"><h3>input type="checkbox"</h3><p>Permite marcar una o varias opciones de forma independiente.</p><pre><code>&lt;label&gt;&lt;input type="checkbox" name="interes" value="html"&gt; HTML&lt;/label&gt;
+&lt;label&gt;&lt;input type="checkbox" name="interes" value="css"&gt; CSS&lt;/label&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label><input type="checkbox" value="html"/> HTML</label><label><input type="checkbox" value="css"/> CSS</label></div></article></section><section><h2>4. Otros controles: listas y textos largos</h2><p>También podemos seleccionar opciones de una lista, elegir varias o escribir mensajes largos. Radio y checkbox están explicados con vistas reales en el apartado 3.</p><article class="example-block"><h3>select y option</h3><p>Despliega un menú. El atributo <code>value</code> de cada opción es el dato enviado.</p><pre><code>&lt;label for="ciclo"&gt;Ciclo:&lt;/label&gt;
+&lt;select id="ciclo" name="ciclo"&gt;
+  &lt;option value="smr"&gt;SMR&lt;/option&gt;
+  &lt;option value="asir"&gt;ASIR&lt;/option&gt;
+  &lt;option value="dam"&gt;DAM&lt;/option&gt;
+&lt;/select&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="tv-sel">Ciclo:</label><select id="tv-sel"><option value="smr">SMR</option><option value="asir">ASIR</option><option value="dam">DAM</option></select></div></article><article class="example-block"><h3>textarea</h3><p>Permite escribir un texto de varias líneas; <code>rows</code> orienta sobre su altura.</p><pre><code>&lt;label for="mensaje"&gt;Mensaje:&lt;/label&gt;
+&lt;textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe aquí"&gt;&lt;/textarea&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="tv-ta">Mensaje:</label><textarea id="tv-ta" placeholder="Escribe aquí" rows="4"></textarea></div></article><article class="example-block"><h3>select multiple</h3><p>Con <code>multiple</code> se pueden elegir varias opciones. En ordenador suele utilizarse Ctrl (o Cmd en Mac).</p><pre><code>&lt;label for="modulos"&gt;Módulos:&lt;/label&gt;
+&lt;select id="modulos" name="modulo" multiple size="3"&gt;
+  &lt;option value="html"&gt;HTML&lt;/option&gt;
+  &lt;option value="css"&gt;CSS&lt;/option&gt;
+  &lt;option value="xml"&gt;XML&lt;/option&gt;
+&lt;/select&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="tv-multi">Módulos:</label><select id="tv-multi" multiple="" size="3"><option value="html">HTML</option><option value="css">CSS</option><option value="xml">XML</option></select></div></article><article class="example-block"><h3>datalist</h3><p>Ofrece sugerencias para un campo de texto, pero permite escribir otro valor.</p><pre><code>&lt;label for="lenguaje"&gt;Lenguaje:&lt;/label&gt;
+&lt;input id="lenguaje" name="lenguaje" list="opciones"&gt;
+&lt;datalist id="opciones"&gt;
+  &lt;option value="HTML"&gt;
+  &lt;option value="CSS"&gt;
+  &lt;option value="Python"&gt;
+&lt;/datalist&gt;</code></pre><div class="preview"><strong class="preview-label">Así queda en el navegador (puedes probarlo):</strong><label for="tv-lang">Lenguaje:</label><input id="tv-lang" list="tv-opciones" placeholder="Escribe o selecciona"/><datalist id="tv-opciones"><option value="HTML"><option value="CSS"><option value="Python"></option></option></option></datalist></div></article></section><section><h2>5. CSS mínimo, sin Flex ni Grid</h2><pre><code>body { font-family: Arial, sans-serif; background-color: #f0f2f5; }
+form { width: 550px; max-width: 90%; margin: 20px auto; padding: 20px; background: white; border: 1px solid #999; box-sizing: border-box; }
+fieldset { margin-bottom: 18px; padding: 15px; }
+label.etiqueta { display: block; margin-top: 10px; margin-bottom: 5px; }
+.campo { width: 100%; padding: 8px; border: 1px solid #888; box-sizing: border-box; }
+.campo:focus { outline: 2px solid #2866a8; }
+button { padding: 10px 16px; background: #2866a8; color: white; border: 0; }</code></pre><p><code>margin</code> es espacio exterior; <code>padding</code>, interior; <code>width</code>, anchura; <code>box-sizing: border-box</code> incluye borde y relleno dentro de esa anchura; <code>display: block</code> coloca las etiquetas en su propia línea; <code>:focus</code> resalta el campo activo. Aplicamos <code>.campo</code> solo a los campos anchos, no a radios ni casillas.</p></section><section><h2>6.1. Ejemplo 1 · Más difícil: inscripción con grupos y preferencias</h2><p>Copia el siguiente código en un archivo <code>ejemplo1.html</code> y ábrelo en el navegador. Comprueba la estructura y prueba sus campos.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Inscripción&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial;background:#eee}
+form{width:550px;max-width:90%;margin:20px auto;padding:20px;background:white;border:1px solid #777;box-sizing:border-box}
+fieldset{margin-bottom:18px;padding:15px}
+label.etiqueta{display:block;margin:10px 0 5px}
+.campo{width:100%;padding:8px;box-sizing:border-box;border:1px solid #888}
+button{padding:10px;margin:5px;background:#235e9c;color:white;border:0}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Inscripción al taller&lt;/h1&gt;
+&lt;form action="" method="get"&gt;
+&lt;fieldset&gt;
+&lt;legend&gt;Datos personales&lt;/legend&gt;
+&lt;label class="etiqueta" for="nombre"&gt;Nombre:&lt;/label&gt;
+&lt;input class="campo" type="text" id="nombre" name="nombre" required&gt;
+&lt;label class="etiqueta" for="correo"&gt;Correo:&lt;/label&gt;
+&lt;input class="campo" type="email" id="correo" name="correo" required&gt;
+&lt;label class="etiqueta" for="edad"&gt;Edad:&lt;/label&gt;
+&lt;input class="campo" type="number" id="edad" name="edad" min="16" max="99"&gt;
+&lt;/fieldset&gt;
+&lt;fieldset&gt;
+&lt;legend&gt;Preferencias&lt;/legend&gt;
+&lt;label class="etiqueta" for="ciclo"&gt;Ciclo:&lt;/label&gt;
+&lt;select class="campo" id="ciclo" name="ciclo"&gt;
+&lt;option value="SMR"&gt;SMR&lt;/option&gt;
+&lt;option value="ASIR"&gt;ASIR&lt;/option&gt;
+&lt;option value="DAM"&gt;DAM&lt;/option&gt;
+&lt;/select&gt;
+&lt;p&gt;Turno:&lt;/p&gt;
+&lt;input type="radio" id="manana" name="turno" value="manana" required&gt;&lt;label for="manana"&gt;Mañana&lt;/label&gt;
+&lt;input type="radio" id="tarde" name="turno" value="tarde"&gt;&lt;label for="tarde"&gt;Tarde&lt;/label&gt;
+&lt;p&gt;Intereses:&lt;/p&gt;
+&lt;input type="checkbox" id="html" name="interes" value="HTML"&gt;&lt;label for="html"&gt;HTML&lt;/label&gt;
+&lt;input type="checkbox" id="css" name="interes" value="CSS"&gt;&lt;label for="css"&gt;CSS&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;fieldset&gt;
+&lt;legend&gt;Comentarios&lt;/legend&gt;
+&lt;label class="etiqueta" for="comentarios"&gt;¿Qué esperas aprender?&lt;/label&gt;
+&lt;textarea class="campo" id="comentarios" name="comentarios" rows="4" placeholder="Tu respuesta"&gt;&lt;/textarea&gt;
+&lt;/fieldset&gt;
+&lt;button type="submit"&gt;Enviar&lt;/button&gt;&lt;button type="reset"&gt;Borrar&lt;/button&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></section><section><h2>6.2. Ejemplo 2 · Intermedio: formulario de contacto</h2><p>Copia el siguiente código en un archivo <code>ejemplo2.html</code> y ábrelo en el navegador. Comprueba la estructura y prueba sus campos.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Contacto&lt;/title&gt;
+&lt;style&gt;
+body{font-family:Arial}
+form{width:400px;max-width:90%;padding:20px;border:1px solid #888;box-sizing:border-box}
+label{display:block;margin-top:12px}
+.campo{width:100%;padding:8px;box-sizing:border-box}
+button{margin-top:15px;padding:9px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Contacto&lt;/h1&gt;
+&lt;form action="" method="get"&gt;
+&lt;label for="nombre"&gt;Nombre:&lt;/label&gt;
+&lt;input class="campo" type="text" id="nombre" name="nombre" required&gt;
+&lt;label for="correo"&gt;Correo:&lt;/label&gt;
+&lt;input class="campo" type="email" id="correo" name="correo" required&gt;
+&lt;label for="motivo"&gt;Motivo:&lt;/label&gt;
+&lt;select class="campo" id="motivo" name="motivo"&gt;
+&lt;option value="informacion"&gt;Información&lt;/option&gt;
+&lt;option value="problema"&gt;Problema&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for="mensaje"&gt;Mensaje:&lt;/label&gt;
+&lt;textarea class="campo" id="mensaje" name="mensaje" rows="4"&gt;&lt;/textarea&gt;
+&lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></section><section><h2>6.3. Ejemplo 3 · Más sencillo: primer formulario</h2><p>Copia el siguiente código en un archivo <code>ejemplo3.html</code> y ábrelo en el navegador. Comprueba la estructura y prueba sus campos.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;title&gt;Mi primer formulario&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Mi primer formulario&lt;/h1&gt;
+&lt;form action="" method="get"&gt;
+&lt;label for="nombre"&gt;Nombre:&lt;/label&gt;
+&lt;input type="text" id="nombre" name="nombre"&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;label for="correo"&gt;Correo:&lt;/label&gt;
+&lt;input type="email" id="correo" name="correo"&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></section><section><h2>7. Errores habituales y comprobaciones</h2><ul><li><strong>Sin name:</strong> el campo puede rellenarse, pero normalmente no se envía.</li><li><strong>for distinto de id:</strong> la etiqueta deja de activar el campo correcto.</li><li><strong>Radio con nombres diferentes:</strong> se pueden seleccionar varios.</li><li><strong>Confundir value con placeholder:</strong> el primero es valor y el segundo, una pista.</li><li><strong>Estilizar todos los input con width:100%:</strong> los radio y checkbox se deforman; usa una clase para campos anchos.</li><li><strong>Confiar solo en required:</strong> la validación del navegador no sustituye a la del servidor.</li></ul><p class="ok">Comprueba: correo inválido, campos obligatorios vacíos, rango de edad, selección única, selección múltiple y restablecimiento del formulario.</p></section><section><h2>8. Fuentes y alcance</h2><p>Fuente de referencia del curso pasado: HTML5: Listas, Tablas, Estructura Global y Formularios, pp. 14-18. Fuente de consulta: <a href="https://www.w3schools.com/html/html_forms.asp">W3Schools, HTML Forms</a>; <a href="https://www.w3schools.com/html/html_form_input_types.asp">HTML Input Types</a>; <a href="https://www.w3schools.com/html/html_form_attributes.asp">HTML Form Attributes</a>.</p><p>Material adaptado: redacción, ejemplos y ejercicios propios. Este tema aborda exclusivamente HTML y CSS básico; no utiliza JavaScript, Flex ni Grid.</p></section></main><footer>Lenguaje de Marcas · Material docente · 10/11/2026 · versión 5</footer><script>document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('laboratorio-form');
+  const output = document.getElementById('lab-resultado');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const datos = new URLSearchParams(new FormData(form));
+    const metodo = document.getElementById('lab-metodo').value;
+    output.textContent = metodo === 'get'
+      ? 'GET → URL que se construiría: https://ejemplo.test/recibir?' + datos.toString()
+      : 'POST → Destino: https://ejemplo.test/recibir | Datos en el cuerpo de la petición: ' + datos.toString() + ' (simulación: no se ha enviado nada)';
+  });
+  form.addEventListener('reset', function () { output.textContent = 'Escribe un nombre y pulsa «Comprobar envío».'; });
+  document.getElementById('abrir-borrador').addEventListener('click', function () {
+    const email = document.getElementById('correo-destino');
+    if (!email.value || !email.checkValidity()) { email.reportValidity(); return; }
+    const msg = document.getElementById('correo-mensaje').value;
+    document.getElementById('aviso-correo').textContent = 'Se ha solicitado abrir el correo. Comprueba tu aplicación y envía manualmente el borrador si quieres.';
+    window.location.href = 'mailto:' + email.value + '?subject=' + encodeURIComponent('Prueba de formulario HTML') + '&body=' + encodeURIComponent(msg);
+  });
+});</script></body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com data:; frame-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Comunidad NOVA · Aula NOVA</title>
+<link rel="icon" href="assets/logo-aula-nova.svg">
+<link rel="stylesheet" href="css/aula.css">
+</head><body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="in">
+<a class="logo" href="index.html" aria-label="Aula NOVA, inicio"><img src="assets/logo-aulanova-alumnado.svg" alt="AulaNova"></a>
+<nav aria-label="Aulas"><a href="aula.html?curso=dam" data-curso="dam">1.º DAM</a><a href="aula.html?curso=asir" data-curso="asir">1.º ASIR</a><a href="aula.html?curso=daw" data-curso="daw">1.º DAW</a><a href="aula.html?curso=smr" data-curso="smr">2.º SMR</a><a href="comunidad.html" data-curso="comunidad">Comunidad</a></nav>
+<button type="button" class="tema" id="btnTema">☀ Claro</button>
+</div></header>
+<section class="hero"><div class="in"><div>
+<span class="pill">Comunidad NOVA</span>
+<h1>Lo que compartimos</h1>
+<p>El blog de noticias de IA y de informática, semana a semana, canales de YouTube para estar al día y las experiencias de compañeros. Todo pasa por revisión antes de publicarse: no es un chat.</p>
+<div class="botones"><a href="#noticias">Blog de noticias</a><a href="#videos">Vídeos para estar al día</a><a href="#experiencias">Probado por vosotros</a><a href="#comparte">Comparte tu experiencia</a></div>
+</div><img class="grande" src="assets/hero-aula-nova.jpg" alt=""></div></section>
+<main id="contenido">
+<p><a class="btn" id="volverAula" href="index.html" hidden>← Volver a tu aula</a></p>
+<div class="buscar"><label for="filtroCurso" class="antetitulo">Ver</label><select id="filtroCurso" class="btn"><option value="">Todos los cursos</option></select></div>
+<p class="msg err" id="avisoCorreo" hidden>Los envíos aún no están activos: falta configurar el correo de la profesora.</p>
+<div class="dos"><div>
+<section id="noticias" aria-labelledby="tNoticias"><p class="antetitulo">Blog NOVA</p><h2 id="tNoticias">Noticias de la semana</h2><p class="nota" id="blogActualizado"></p><div id="listaNoticias"></div></section>
+<section id="videos" aria-labelledby="tVideos"><p class="antetitulo">YouTube</p><h2 id="tVideos">Vídeos para estar al día</h2><p class="nota">Canales en español de IA y de informática que recomienda tu profesora. Se abren en YouTube.</p><div id="listaCanales"></div></section>
+<section id="experiencias" aria-labelledby="tExp"><p class="antetitulo">Probado por vosotros</p><h2 id="tExp">Experiencias de compañeros</h2><div id="listaExperiencias"></div></section>
+</div>
+<aside>
+<section class="card" id="comparte" style="--c:#f2a65a" aria-labelledby="tComparte"><p class="antetitulo">Comparte</p><h2 id="tComparte">Lo que te ha funcionado</h2>
+<p class="nota">Se abre tu correo de EducaCyL con el mensaje preparado para tu profesora. Ella lo revisa antes de publicarlo. <strong>No pongas datos personales.</strong></p>
+<form class="nova" id="formExp" novalidate>
+<div><label for="expCurso">Tu curso *</label><select id="expCurso" required><option value="">Elige…</option></select></div>
+<div><label for="expModulo">Módulo (opcional)</label><input id="expModulo" maxlength="80" placeholder="Ej.: Bases de Datos"></div>
+<div><label for="expQue">¿Qué has probado? *</label><input id="expQue" maxlength="120" required placeholder="Ej.: repasar SQL con tarjetas"></div>
+<div><label for="expComo">¿Cómo te ha funcionado? *</label><textarea id="expComo" required placeholder="Ej.: me ayudó a entender los JOIN porque…"></textarea><div class="contador" id="expCont"></div></div>
+<div><label for="expEnlace">Enlace (opcional)</label><input id="expEnlace" type="url" maxlength="300" placeholder="https://…"></div>
+<div><label for="expFirma">Cómo quieres figurar (opcional)</label><input id="expFirma" maxlength="60" placeholder="Ej.: Alumno de 1.º DAM"></div>
+<label class="check"><input type="checkbox" id="expAutorizo"> Autorizo que se publique con ese nombre. Si no lo marcas, sale como «Anónimo».</label>
+<p class="nota">Los campos con * son obligatorios.</p>
+<p class="msg err" id="expMsg" hidden role="alert"></p>
+<button class="btn prim" type="submit">Preparar correo</button>
+</form></section>
+</aside></div>
+</main>
+<footer>Aula NOVA · Comunidad</footer>
+<dialog id="dlgComentar" aria-labelledby="tCom"><div class="cab"><h2 id="tCom">Comentar</h2><button type="button" class="btn" id="comCancelar">Cerrar ✕</button></div>
+<div class="cuerpo"><p class="nota">Sobre: <strong id="comPara"></strong></p>
+<p class="nota">Tu comentario no aparece hasta que tu profesora lo aprueba. Sé respetuoso y no pongas datos personales.</p>
+<form class="nova" id="formCom" novalidate>
+<div><label for="comTexto">Tu comentario</label><textarea id="comTexto" required></textarea><div class="contador" id="comCont"></div></div>
+<div><label for="comFirma">Cómo quieres figurar (opcional)</label><input id="comFirma" maxlength="60"></div>
+<label class="check"><input type="checkbox" id="comAutorizo"> Autorizo que se publique con ese nombre. Si no lo marcas, sale como «Anónimo».</label>
+<p class="msg" id="comMsg" hidden role="alert"></p>
+<button class="btn prim" type="submit">Preparar correo</button>
+</form></div></dialog>
+<dialog id="dlgEnvio" aria-labelledby="tEnvio"><div class="cab"><h2 id="tEnvio">Tu mensaje está listo</h2><button type="button" class="btn" id="envioCerrar">Cerrar ✕</button></div>
+<div class="cuerpo"><p>Ábrelo con tu cuenta de EducaCyL y pulsa <strong>Enviar</strong>. Hasta que lo envíes, no le llega nada a tu profesora.</p>
+<p class="nota">Se envía a: <strong id="envioPara"></strong></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn prim" id="envioOutlook" target="_blank" rel="noopener">Abrir en Outlook (web)</a><a class="btn" id="envioMailto">Abrir en mi app de correo</a></p>
+<details><summary>¿No se abre? Copia el mensaje</summary><form class="nova"><textarea id="envioTexto" readonly rows="8" aria-label="Mensaje preparado"></textarea>
+<p><button type="button" class="btn" id="envioCopiar">Copiar mensaje</button> <span class="nota" id="envioCopiado" hidden>Copiado. Pégalo en un correo nuevo.</span></p></form></details>
+</div></dialog>
+<script src="config.js"></script>
+<script src="data/cursos.js"></script>
+<script src="data/noticias.js"></script>
+<script src="data/videos.js"></script>
+<script src="data/comunidad.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/comunidad.js"></script>
+</body></html>

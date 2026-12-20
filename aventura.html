@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; frame-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Estación NOVA · Aula NOVA</title>
+<link rel="icon" href="assets/logo-aula-nova.svg">
+<link rel="stylesheet" href="css/aula.css">
+<link rel="stylesheet" href="css/aventura.css">
+</head><body class="aventura">
+<div id="escena" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="btn" id="salir" href="index.html">← Salir</a>
+  <div class="hud-info"><strong id="hudSector">Estación NOVA</strong><span id="hudNucleos" aria-live="polite"></span></div>
+  <button type="button" class="btn" id="btnAyuda" aria-label="Ayuda y controles">?</button>
+</header>
+
+<section class="bocadillo" id="bocadillo" hidden>
+  <div class="bit-cara" aria-hidden="true">●‿●</div>
+  <p id="bocadilloTxt" aria-live="polite"></p>
+  <button type="button" class="btn prim" id="bocadilloSig">Seguir ▸</button>
+</section>
+
+<div class="aviso-usar" id="avisoUsar" hidden><span id="avisoTxt"></span> <button type="button" class="btn prim" id="btnUsar">Usar (E)</button></div>
+
+<div class="joystick" id="joystick" aria-hidden="true"><div class="palo" id="palo"></div></div>
+
+<section class="portada" id="portada">
+  <div class="caja-portada">
+    <p class="antetitulo">Aventura 3D · Aula NOVA</p>
+    <h1>Estación NOVA</h1>
+    <p id="portadaTxt">Una tormenta solar ha dejado la estación a oscuras. Elige tu sector, recorre la sala y resuelve el reto de cada terminal para devolverle la energía.</p>
+    <h2 class="sub">1. Elige tu personaje</h2>
+    <div class="elegir" id="elegir"></div>
+    <h2 class="sub">2. Elige tu sector</h2>
+    <div class="sectores" id="sectores"></div>
+    <p class="nota" id="portadaCtl"></p>
+  </div>
+</section>
+
+<dialog id="dlgReto" aria-labelledby="retoTit">
+  <div class="cab"><h2 id="retoTit">Terminal</h2><button type="button" class="btn" id="retoCerrar">Volver a la sala ✕</button></div>
+  <div class="cuerpo" id="retoCuerpo"></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="data/cursos.js"></script>
+<script src="data/bd-practica.js"></script>
+<script src="data/retos.js"></script>
+<script src="data/aventura.js"></script>
+<script src="vendor/sqljs/sql-wasm.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/practica.js"></script>
+<script type="module" src="js/aventura.js"></script>
+</body></html>
