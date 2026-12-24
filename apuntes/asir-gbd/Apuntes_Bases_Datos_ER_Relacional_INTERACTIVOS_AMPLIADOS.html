@@ -1922,6 +1922,6 @@ $('#backTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 const dialog=$('#imageDialog'),full=$('#fullImage');$$('.content img').forEach(img=>{function zoom(){full.src=img.src;full.alt=img.alt||'Diagrama ampliado';dialog.showModal()}img.addEventListener('click',zoom);img.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();zoom()}})});$('#closeImage').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 if(location.hash){let target=document.getElementById(decodeURIComponent(location.hash.slice(1)));let s=target?.closest('.section');while(s){toggle(s,true);s=s.parentElement.closest('.section')}}
 })();
-</script><script src="../../js/subir.js"></script>
+</script><script src="../../js/navega.js"></script>
 </body>
 </html>

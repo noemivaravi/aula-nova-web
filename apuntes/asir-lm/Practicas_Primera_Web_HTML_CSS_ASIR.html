@@ -183,5 +183,5 @@ document.getElementById('reset').addEventListener('click',()=>{editor.value=samp
 document.querySelectorAll('[data-load]').forEach(button=>button.addEventListener('click',()=>{editor.value=samples[button.dataset.load];document.getElementById('filename').value=button.dataset.load==='guided'?'presentacion.html':'aficion.html';run();document.getElementById('laboratorio').scrollIntoView();}));
 document.getElementById('download').addEventListener('click',()=>{const name=document.getElementById('filename').value;const url=URL.createObjectURL(new Blob([editor.value],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Descarga iniciada: '+name+'. Abre el archivo para comprobarlo.';});
 const boxes=[...document.querySelectorAll('.checklist input')];boxes.forEach(box=>box.addEventListener('change',()=>{document.getElementById('progress').textContent=boxes.filter(x=>x.checked).length+' de '+boxes.length+' comprobaciones realizadas.';}));
-run();</script><script src="../../js/subir.js"></script>
+run();</script><script src="../../js/navega.js"></script>
 </body></html>

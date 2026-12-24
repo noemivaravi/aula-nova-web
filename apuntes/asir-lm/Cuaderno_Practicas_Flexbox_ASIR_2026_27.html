@@ -221,4 +221,4 @@ const files=JSON.parse(document.getElementById('payload').textContent);
 document.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([files[b.dataset.file]],{type:'text/html;charset=utf-8'}));a.download='flex-ejercicio-'+String(Number(b.dataset.file)+1).padStart(2,'0')+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);});
 document.querySelectorAll('[data-preview]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('iframe').srcdoc)d.querySelector('iframe').srcdoc=files[d.dataset.preview];}));
 </script></html>
-<script src="../../js/subir.js"></script>
+<script src="../../js/navega.js"></script>

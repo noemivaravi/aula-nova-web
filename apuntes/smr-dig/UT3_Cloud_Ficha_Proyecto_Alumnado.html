@@ -20,5 +20,5 @@ function work(){let text='UT3 · ARQUITECTURA CLOUD\n';for(let id of ids){text+=
 function download(){const b=new Blob([work()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='UT3_Cloud_'+(v('empresa').replace(/[^a-z0-9_-]/gi,'_')||'Empresa')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);document.getElementById('msg').textContent='Archivo descargado: guardadlo en vuestra carpeta de proyecto.'}
 async function copyWork(){try{await navigator.clipboard.writeText(work());document.getElementById('msg').textContent='Texto copiado'}catch(e){document.getElementById('msg').textContent='El navegador ha bloqueado la copia. Usad Descargar.'}}
 async function copyPrompt(){try{await navigator.clipboard.writeText(document.getElementById('prompt').innerText);document.getElementById('msg').textContent='Prompt copiado'}catch(e){document.getElementById('msg').textContent='Seleccionad el prompt y copiadlo manualmente.'}}
-</script><script src="../../js/subir.js"></script>
+</script><script src="../../js/navega.js"></script>
 </body></html>
