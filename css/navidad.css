@@ -1,0 +1,20 @@
+/* Felicitación de Navidad de la portada (js/navidad.js). Se puede borrar después de Reyes. */
+.navidad{width:min(480px,calc(100vw - 24px),calc((100vh - 158px)*480/608));width:min(480px,calc(100vw - 24px),calc((100dvh - 158px)*480/608));
+  max-width:none;max-height:none;margin:auto;padding:0;border:2px solid #e9b949;border-radius:20px;background:#7a0f1c;color:#fff;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.navidad::backdrop{background:rgba(7,11,34,.8)}
+.navidad video{display:block;width:100%;height:auto;aspect-ratio:480/608;object-fit:cover;background:#7a0f1c}
+/* La ✕ va en una franja propia para no tapar el «¡Feliz Navidad!» del vídeo */
+.navidad-franja{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 4px 0 16px;font-weight:800}
+.navidad-x{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;font:700 1.25rem/1 system-ui,sans-serif;cursor:pointer}
+.navidad-x:hover{background:rgba(255,255,255,.15)}
+.navidad-botones{display:flex;gap:10px;padding:12px}
+.navidad-botones button{flex:1 1 0;min-width:0;min-height:46px;padding:8px 10px;border-radius:12px;border:2px solid #f6d27a;font:inherit;font-weight:800;line-height:1.2;cursor:pointer;background:transparent;color:#fff}
+.navidad-botones .navidad-entrar{background:#ffce1f;border-color:#ffce1f;color:#3a0710}
+.navidad button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+html.con-navidad{overflow:hidden}
+@media (max-height:480px){   /* móvil apaisado: sin franja, para que el vídeo no quede diminuto */
+  .navidad{width:calc((100vh - 110px)*480/608);width:calc((100dvh - 110px)*480/608)}
+  .navidad-franja{position:absolute;top:6px;right:6px;z-index:1;height:auto;padding:0}
+  .navidad-franja span{display:none}
+  .navidad-x{background:rgba(7,11,34,.78)}
+}
