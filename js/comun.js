@@ -52,6 +52,24 @@
     var a = lunes.getUTCDate() + (lunes.getUTCMonth() !== dom.getUTCMonth() ? " de " + MES[lunes.getUTCMonth()] : "");
     return "Semana del " + a + " al " + dom.getUTCDate() + " de " + MES[dom.getUTCMonth()] + " de " + dom.getUTCFullYear();
   };
+  /* Vídeo destacado (data/videos.js): portada y Comunidad. Si no hay, el hueco queda oculto. */
+  NOVA.pintarDestacado = function(){
+    var c = NOVA.$("videoDestacado"), v = (window.AULA_VIDEOS || {}).destacado, el = NOVA.el;
+    var url = v && NOVA.urlSegura(v.url), yt = url && NOVA.youtubeId(url);
+    if(!c || !yt) return;
+    c.appendChild(el("a", {class:"card video-destacado", href:url, target:"_blank", rel:"noopener"}, [
+      el("span", {class:"miniatura"}, [el("img", {src:"https://i.ytimg.com/vi/" + yt + "/maxresdefault.jpg", alt:""})]),
+      el("div", null, [
+        el("p", {class:"antetitulo", text:"★ Vídeo destacado"}),
+        el("h2", {text:v.titulo}),
+        el("p", {class:"nota", text:[v.fuente, v.duracion].filter(Boolean).join(" · ")}),
+        v.resumen ? el("p", {class:"resumen", text:v.resumen}) : null,
+        v.porque ? el("p", {class:"porque"}, [el("strong", {text:"Por qué te interesa: "}), v.porque]) : null,
+        el("span", {class:"btn prim", text:"▶ Ver en YouTube ↗"})
+      ])
+    ]));
+    c.hidden = false;
+  };
   NOVA.cursos = function(){ return window.AULA_CURSOS || []; };
   NOVA.curso = function(id){ return NOVA.cursos().filter(function(c){ return c.id === id; })[0] || null; };
   NOVA.param = function(n){ return new URLSearchParams(location.search).get(n) || ""; };
@@ -116,6 +134,7 @@
 
   document.addEventListener("DOMContentLoaded", function(){
     NOVA.aplicarTema();
+    NOVA.pintarDestacado();
     var b = NOVA.$("btnTema"); if(b) b.addEventListener("click", NOVA.cambiarTema);
     var d = NOVA.$("dlgEnvio");
     if(d){
