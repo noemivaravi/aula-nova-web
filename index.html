@@ -7,13 +7,19 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com data:; frame-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Aula NOVA</title>
+<script src="js/tema.js"></script>
 <link rel="stylesheet" href="css/aula.css">
 </head><body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="top"><div class="in">
 <a class="logo" href="index.html" aria-label="Aula NOVA, inicio"><img src="assets/logo-aulanova-alumnado.svg" alt="AulaNova"></a>
 <nav aria-label="Aulas"><a href="aula.html?curso=dam" data-curso="dam">1.º DAM</a><a href="aula.html?curso=asir" data-curso="asir">1.º ASIR</a><a href="aula.html?curso=daw" data-curso="daw">1.º DAW</a><a href="aula.html?curso=smr" data-curso="smr">2.º SMR</a><a href="comunidad.html" data-curso="comunidad">Comunidad</a></nav>
-<button type="button" class="tema" id="btnTema">☀ Claro</button>
+<button type="button" class="tema-boton" id="btnTema" role="switch" aria-checked="true" aria-label="Modo oscuro" title="Cambiar entre modo claro y oscuro">
+<span class="tema-pomo" aria-hidden="true">
+<svg class="tema-sol" viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="4.600" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
+<svg class="tema-luna" viewBox="0 0 24 24" width="16" height="16"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" fill="currentColor"/><path d="M17.500 3l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z" fill="currentColor"/></svg>
+</span>
+</button>
 </div></header>
 <section class="hero"><div class="in"><div>
 <span class="pill">Curso 2026–27 · Formación Profesional</span>

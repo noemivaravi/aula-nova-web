@@ -74,21 +74,6 @@
   NOVA.curso = function(id){ return NOVA.cursos().filter(function(c){ return c.id === id; })[0] || null; };
   NOVA.param = function(n){ return new URLSearchParams(location.search).get(n) || ""; };
 
-  /* Tema claro/oscuro (oscuro por defecto) */
-  NOVA.aplicarTema = function(){
-    var t = "";
-    try{ t = localStorage.getItem("aulaNovaTema") || ""; }catch(e){}
-    if(t === "claro") document.documentElement.setAttribute("data-tema", "claro");
-    else document.documentElement.removeAttribute("data-tema");
-    var b = NOVA.$("btnTema");
-    if(b){ b.textContent = t === "claro" ? "☾ Oscuro" : "☀ Claro"; b.setAttribute("aria-label", t === "claro" ? "Cambiar a tema oscuro" : "Cambiar a tema claro"); }
-  };
-  NOVA.cambiarTema = function(){
-    var claro = document.documentElement.getAttribute("data-tema") === "claro";
-    try{ localStorage.setItem("aulaNovaTema", claro ? "oscuro" : "claro"); }catch(e){}
-    NOVA.aplicarTema();
-  };
-
   /* Correo: el mensaje sale de la cuenta de EducaCyL del alumno */
   NOVA.correoListo = function(){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cfg.correoProfesora || ""); };
   NOVA.prepararCorreo = function(asunto, lineas, datos){
@@ -133,9 +118,7 @@
   };
 
   document.addEventListener("DOMContentLoaded", function(){
-    NOVA.aplicarTema();
     NOVA.pintarDestacado();
-    var b = NOVA.$("btnTema"); if(b) b.addEventListener("click", NOVA.cambiarTema);
     var d = NOVA.$("dlgEnvio");
     if(d){
       NOVA.$("envioCerrar").addEventListener("click", function(){ d.close(); });

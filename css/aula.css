@@ -12,7 +12,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .top nav{display:flex;gap:6px 16px;flex-wrap:wrap;flex:1;justify-content:center}
 .top nav a{color:#dbe7f5;font-weight:700;text-decoration:none;padding:6px 4px}
 .top nav a:hover,.top nav a[aria-current]{color:#8fe0f7}
-.tema{background:transparent;border:1px solid #456898;color:#dbe7f5;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+/* Interruptor sol/luna (el mismo que en iaenelaulaprofes.com) */
+.tema-boton{flex:none;position:relative;width:62px;height:34px;min-height:34px;padding:0;border-radius:999px;border:1.5px solid rgba(156,200,255,.45);background:#060A22;cursor:pointer;
+  transition:background .3s ease,border-color .3s ease}
+.tema-boton::before{content:"";position:absolute;inset:-7px -4px}   /* zona de toque más grande en el móvil */
+.tema-boton:focus-visible{outline:3px solid #FFCE54;outline-offset:2px}
+.tema-pomo{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(160deg,#6E66E8,#3A3690);color:#fff;transform:translateX(28px);box-shadow:0 0 12px rgba(139,127,255,.75);
+  transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s ease,box-shadow .3s ease}
+.tema-pomo svg{grid-area:1/1;transition:opacity .25s ease,transform .35s ease}
+.tema-sol{opacity:0;transform:rotate(-90deg) scale(.4)}
+:root[data-tema="claro"] .tema-boton{background:#DCE1F5;border-color:#969FCB}
+:root[data-tema="claro"] .tema-pomo{transform:none;background:linear-gradient(160deg,#FFE28A,#FFB627);color:#4A2C00;box-shadow:0 0 12px rgba(255,182,39,.8)}
+:root[data-tema="claro"] .tema-sol{opacity:1;transform:none}
+:root[data-tema="claro"] .tema-luna{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-tema="claro"] .tema-boton:focus-visible{outline-color:#4638D6}
+@media(max-width:600px){.tema-boton{width:54px}.tema-pomo{transform:translateX(20px)}}
+@media print{.tema-boton{display:none}}
+/* Repintado: la página nueva se ve solo dentro del líquido que calcula tema.js */
+.tema-liquido{position:fixed;inset:0;width:100%;height:100%;z-index:1000;pointer-events:none;view-transition-name:tema-liquido}
+.tema-vt .tema-boton{view-transition-name:tema-boton}
+.tema-vt::view-transition-group(*){animation:none}
+.tema-vt::view-transition-old(*),.tema-vt::view-transition-new(*){animation:none;mix-blend-mode:normal;opacity:1}
+.tema-vt::view-transition-old(tema-boton),.tema-vt::view-transition-old(tema-liquido){display:none}
+.tema-vt::view-transition-group(tema-boton){z-index:1}
+.tema-vt::view-transition-group(tema-liquido){z-index:2}
+.tema-vt::view-transition-new(root){animation:tema-espera 9s linear both}
+@keyframes tema-espera{from{outline-color:transparent}to{outline-color:transparent}}
 .hero{background:radial-gradient(ellipse at 75% 40%,#1b1f5e 0%,#0a1033 55%,#060b22 100%);color:#fff;border-bottom:1px solid #23306b;overflow:hidden}
 .hero .in{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:24px;padding:48px 24px}
 .pill{display:inline-block;border:1px solid #6fd3f2;border-radius:999px;padding:6px 12px;color:#8fe0f7;font-weight:800}
@@ -23,6 +49,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hero .botones a:hover{background:rgba(255,255,255,.2)}
 .hero .grande{width:100%;max-width:640px;margin:auto;display:block;aspect-ratio:698/400;object-fit:cover;border-radius:18px;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 58% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 75% at 58% 50%,#000 55%,transparent 100%)}
 .hero h1 .nova,.hero .pill{color:#5ee7f9}
+/* Portada en modo claro: también se repinta, así el efecto se ve nada más pulsar */
+:root[data-tema="claro"] .hero{background:radial-gradient(ellipse at 75% 40%,#d5dbff 0%,#e8ecff 50%,#f3f6fc 100%);color:var(--ink);border-bottom-color:var(--line)}
+:root[data-tema="claro"] .hero p{color:#33425f}
+:root[data-tema="claro"] .hero .grande{-webkit-mask-image:none;mask-image:none;box-shadow:0 14px 34px rgba(35,42,86,.28)}
+:root[data-tema="claro"] .hero h1 .nova,:root[data-tema="claro"] .hero .pill{color:var(--cyan)}
+:root[data-tema="claro"] .hero .pill{border-color:var(--cyan)}
+:root[data-tema="claro"] .hero .botones a{background:#fff;border-color:var(--cyan);color:var(--ink)}
+:root[data-tema="claro"] .hero .botones a:hover{background:#e0f2f7}
 main{max-width:1280px;margin:auto;padding:28px 20px 56px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-top:7px solid var(--c,#38bdf8);border-radius:18px;padding:20px}
