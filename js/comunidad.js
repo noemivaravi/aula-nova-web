@@ -80,9 +80,9 @@
     if(act) N.$("blogActualizado").textContent = "Actualizado el " + N.fecha(act);
   }
 
-  function visibles(){
+  function experiencias(curso){
     return ((window.AULA_COMUNIDAD || {}).publicaciones || []).filter(function(p){
-      return !cursoActual || p.cursos.indexOf("todos") >= 0 || p.cursos.indexOf(cursoActual) >= 0;
+      return p.tipo === "experiencia" && (!curso || p.cursos.indexOf("todos") >= 0 || p.cursos.indexOf(curso) >= 0);
     }).sort(function(a, b){ return String(b.fecha).localeCompare(String(a.fecha)); });
   }
 
@@ -105,14 +105,15 @@
   }
 
   function pintar(){
-    var v = visibles();
-    var exps = v.filter(function(p){ return p.tipo === "experiencia"; });
+    var exps = experiencias(cursoActual), deOtros = !exps.length && cursoActual ? experiencias("") : [];
     var ce = N.$("listaExperiencias");
     ce.textContent = "";
     pintarBlog();
     pintarVideos();
-    if(!exps.length) ce.appendChild(el("p", {class:"vacio", text:"Aún no hay experiencias publicadas. ¡Puedes ser la primera persona en compartir la tuya!"}));
-    exps.forEach(function(p){ ce.appendChild(publicacion(p)); });
+    if(!exps.length && !deOtros.length) ce.appendChild(el("p", {class:"vacio", text:"Aún no hay experiencias publicadas. ¡Puedes ser la primera persona en compartir la tuya!"}));
+    /* Si el curso elegido aún no tiene ninguna, se enseñan las de los demás: así la sección no sale vacía */
+    if(deOtros.length) ce.appendChild(el("p", {class:"nota de-otros", text:"De tu curso aún no hay ninguna. Mira lo que han probado en otros cursos:"}));
+    exps.concat(deOtros).forEach(function(p){ ce.appendChild(publicacion(p)); });
   }
 
   function err(id, t){ var m = N.$(id); m.textContent = t; m.className = "msg err"; m.hidden = false; }

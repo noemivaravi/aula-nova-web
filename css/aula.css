@@ -212,3 +212,12 @@ a.card.video-destacado{display:grid;grid-template-columns:minmax(0,380px) minmax
 .card.video-destacado p.antetitulo{color:var(--orange);margin:0}
 .video-destacado .porque strong{color:var(--ink)}
 @media(max-width:640px){a.card.video-destacado{grid-template-columns:1fr;gap:12px;padding:14px}.video-destacado .resumen{display:none}}
+/* Última experiencia del alumnado (portada) y sección de experiencias (Comunidad) */
+.card.ultima-exp{margin:0 0 22px;border-top-color:var(--cyan);background:linear-gradient(135deg,var(--panel),rgba(30,90,168,.35))}
+.card.ultima-exp p.antetitulo{color:var(--cyan);margin:0}
+.ultima-exp .resumen{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:90ch}
+.ultima-exp .acc{display:flex;flex-wrap:wrap;gap:10px}
+.invita{margin:0 0 14px}
+#experiencias{margin:0 0 28px}
+.de-otros{margin:0 0 12px}
+main section[id]{scroll-margin-top:80px}   /* que la cabecera fija no tape el título al llegar por un botón */
