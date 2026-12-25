@@ -5,9 +5,19 @@
    - tema: "IA", "Programación", "Bases de datos", "Sistemas y redes" o "Hardware" (agrupa la lista).
    - descripcion: una frase.
    - cursos: ["todos"] o "dam", "asir", "daw", "smr".
-   - url: enlace al canal, siempre https://www.youtube.com/… */
+   - url: enlace al canal, siempre https://www.youtube.com/…
+   VÍDEO DESTACADO ("destacado"): sale arriba en la portada y en la Comunidad.
+   Para cambiarlo, sustituye sus campos (url con la forma https://www.youtube.com/watch?v=…). Para quitarlo, pon null. */
 window.AULA_VIDEOS = {
- "actualizado": "2026-12-19",
+ "actualizado": "2026-12-23",
+ "destacado": {
+  "titulo": "Un programador júnior con IA podría quitarle el trabajo a un sénior",
+  "fuente": "Pódcast Inteligencia Artificial, con Jon Hernández",
+  "duracion": "1 h 43 min",
+  "resumen": "Charla con Jordi Cabot, doctor en Ingeniería Informática, sobre cómo la IA cambia el desarrollo de software, los límites del código generado automáticamente y los equipos de personas y agentes.",
+  "porque": "habla del futuro de los programadores, que puede ser el tuyo.",
+  "url": "https://www.youtube.com/watch?v=XuCgseUB3sc"
+ },
  "canales": [
   {
    "id": "dotcsv",
