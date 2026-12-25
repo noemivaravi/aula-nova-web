@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UT2 · Tecnologías emergentes · TSP 2026/27</title>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>UT2 · Tecnologías emergentes · TSP 2026/27</title>
 <style>
 :root{--navy:#0d2f57;--blue:#145da0;--mid:#2f7fbe;--ice:#edf6fd;--pale:#f7fbfe;--line:#c8dff0;--ink:#18344e;--muted:#5c7185;--white:#fff;--shadow:0 10px 30px rgba(13,47,87,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.58 system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:var(--blue)}
@@ -35,4 +39,5 @@ function checkQuiz(){let ok=0;qs.forEach((q,i)=>{const v=document.querySelector(
 const ids=['p1','p2','p3','p4','p5'];ids.forEach(id=>{const e=document.getElementById(id);if(!e)return;e.value=localStorage.getItem('tsp-ut2-'+id)||'';e.addEventListener('input',()=>localStorage.setItem('tsp-ut2-'+id,e.value))});
 function downloadProject(){const labels=['Problema y proceso','Tecnologías y justificación','I+D+i','Integración, seguridad y riesgos','Métricas y piloto'];const txt='UT2 · Fase 2 del proyecto\n\n'+ids.map((id,i)=>labels[i]+'\n'+document.getElementById(id).value).join('\n\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download='UT2_fase2_proyecto.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function clearProject(){if(confirm('¿Borrar las respuestas guardadas en este navegador?'))ids.forEach(id=>{localStorage.removeItem('tsp-ut2-'+id);document.getElementById(id).value=''})}
-</script></body></html>
+</script><script src="../../js/navega.js"></script>
+</body></html>

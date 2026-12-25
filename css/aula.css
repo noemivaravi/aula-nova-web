@@ -85,7 +85,9 @@ dialog iframe{width:100%;height:70vh;border:0;border-radius:10px;background:#fff
 footer{padding:24px;text-align:center;color:var(--muted)}
 [hidden]{display:none!important}
 @media(max-width:900px){.dos{grid-template-columns:1fr}.hero .in{grid-template-columns:1fr}.hero .grande{max-width:340px}}
-@media(max-width:640px){.top nav{display:none}.top .in{justify-content:space-between}.pub .cuerpo{grid-template-columns:1fr}.hero .in{padding:32px 18px}}
+/* La misma condición está en js/navega.js, que en el móvil pone el menú abajo */
+@media (max-width:760px),(pointer:coarse) and (max-width:1024px){.top nav{display:none}.top .in{justify-content:space-between}}
+@media(max-width:640px){.pub .cuerpo{grid-template-columns:1fr}.hero .in{padding:32px 18px}}
 @media print{.top,.hero,aside,footer,.buscar{display:none}}
 
 /* ---------- Retos y juegos ---------- */
