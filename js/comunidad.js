@@ -96,7 +96,8 @@
       el("h3", {text:p.titulo}),
       p.texto ? el("p", {text:p.texto}) : null,
       el("p", {class:"meta", text:(p.tipo === "experiencia" ? firmaTexto(p.firma) + " · " : "") + N.fecha(p.fecha)}),
-      url ? el("a", {class:"btn", href:url, target:"_blank", rel:"noopener", text:yt ? "Ver en YouTube ↗" : "Abrir enlace ↗"}) : null
+      url ? el("a", {class:"btn", href:url, target:"_blank", rel:"noopener", text:yt ? "Ver en YouTube ↗" : "Abrir enlace ↗"}) : null,
+      url && p.aviso ? el("p", {class:"nota", text:"⚠ " + p.aviso}) : null
     ]);
     art.appendChild(yt ? el("div", {class:"cuerpo"}, [el("img", {src:"https://i.ytimg.com/vi/" + yt + "/mqdefault.jpg", alt:"", loading:"lazy"}), texto]) : texto);
     art.appendChild(comentarios(p));
