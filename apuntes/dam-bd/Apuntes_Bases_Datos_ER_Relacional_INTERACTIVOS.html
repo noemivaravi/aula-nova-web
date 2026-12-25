@@ -3,6 +3,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="light" name="color-scheme"/>
 <title>Diseño E/R y modelo relacional · Apuntes de aula</title>
@@ -1831,5 +1834,6 @@ $('#backTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 const dialog=$('#imageDialog'),full=$('#fullImage');$$('.content img').forEach(img=>{function zoom(){full.src=img.src;full.alt=img.alt||'Diagrama ampliado';dialog.showModal()}img.addEventListener('click',zoom);img.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();zoom()}})});$('#closeImage').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 if(location.hash){let target=document.getElementById(decodeURIComponent(location.hash.slice(1)));let s=target?.closest('.section');while(s){toggle(s,true);s=s.parentElement.closest('.section')}}
 })();
-</script></body>
+</script><script src="../../js/navega.js"></script>
+</body>
 </html>
