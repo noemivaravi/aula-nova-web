@@ -1,6 +1,7 @@
 /* Aula NOVA · modo claro/oscuro (oscuro por defecto), en todas las páginas de la web.
-   Al pulsar el interruptor, el color nuevo sale de él y avanza por la página como un líquido:
-   es el mismo efecto que en iaenelaulaprofes.com. Los estilos están en css/aula.css («Interruptor» y «Repintado»).
+   Al pulsar el interruptor salen chispas y, detrás, el color nuevo avanza por la página como un líquido.
+   Algunas chispas dejan un charquito donde caen, que crece hasta que el líquido lo alcanza.
+   Es el mismo efecto que en iaenelaulaprofes.com. Los estilos están en css/aula.css («Interruptor» y «Repintado»).
    Va en el <head>: así la página ya se pinta con el modo elegido. */
 (function(){
   "use strict";
@@ -30,7 +31,7 @@
     var i, j, k, fase = azar(0, 6.28), gotas = [], UNE = 46;
     for(j = 0; j < ny; j++) for(i = 0; i < nx; i++) dist[j*nx + i] = Math.hypot((i - 2)*paso - ox, (j - 2)*paso - oy);
     /* gotas repartidas por los ángulos que caen dentro de la pantalla */
-    var hacia = Math.atan2(H*.55 - oy, W/2 - ox), n = W < 600 ? 13 : 20;
+    var hacia = Math.atan2(H*.55 - oy, W/2 - ox), n = W < 600 ? 9 : 13;
     for(k = 0; k < n; k++){
       var ang = 0, largo = 0, x, y;
       for(j = 0; j < 12; j++){               /* busca una dirección con recorrido suficiente */
@@ -40,14 +41,29 @@
       }
       gotas.push({c:Math.cos(ang), s:Math.sin(ang), nace:.04 + .7*k/n + azar(0, .05), vida:azar(.24, .36), salto:onda*azar(1.7, 3.2), r:onda*azar(.5, .95), lado:azar(-22, 22)});
     }
-    return function(p, seg){                 /* p: avance de 0 a 1; seg: segundos, para mover las ondas */
-      var R = (lejos + onda*2.4)*(.3*p + .7*suave(p)) + 16*suave(p*12), A = Math.min(onda, R*.22), vivas = [], g, q, v, d, h, dx, dy, m = 0;
+    function frente(p){ return (lejos + onda*2.4)*(.3*p + .7*suave(p)) + 16*suave(p*12); }
+
+    /* chispas: cada una cae un poco por delante del líquido; una de cada tres deja charquito */
+    var chispas = [], cuantas = W < 600 ? 60 : 95, col = Math.max(2, Math.round(Math.sqrt(cuantas*W/H))), fil = Math.ceil(cuantas/col);
+    for(j = 0; j < fil; j++) for(i = 0; i < col; i++){
+      var cx = (i + azar(.1, .9))*W/col, cy = (j + azar(.1, .9))*H/fil, meta = Math.hypot(cx - ox, cy - oy) - azar(100, 210), pc = .05;
+      while(pc < 1 && frente(pc) < meta) pc += .01;
+      pc += azar(0, .03);
+      chispas.push({x:cx, y:cy, cae:pc, sale:Math.max(.005, pc - azar(.2, .36)), curva:azar(-.14, .14), charco:(i + j*2)%3 ? 0 : onda*azar(.4, .8)});
+    }
+
+    function moja(p, seg){                   /* p: avance de 0 a 1; seg: segundos, para mover las ondas */
+      var R = frente(p), A = Math.min(onda, R*.22), vivas = [], g, q, v, d, h, dx, dy, m = 0;
       for(k = 0; k < gotas.length; k++){
         g = gotas[k]; q = (p - g.nace)/g.vida;
         if(q <= 0 || q >= 1) continue;
         v = Math.sin(q*Math.PI);
         d = R - onda*.6 + (g.salto + onda*.6)*v;
         vivas.push(ox + g.c*d - g.s*g.lado*v, oy + g.s*d + g.c*g.lado*v, g.r*(.55 + .45*v)*Math.min(1, R/90));
+      }
+      for(k = 0; k < chispas.length; k++){
+        g = chispas[k];
+        if(g.charco && p > g.cae) vivas.push(g.x, g.y, g.charco*(1 - Math.pow(1 - Math.min(1, (p - g.cae)/.12), 3)));
       }
       var cerca = A*1.2 + 60, x0, x1, y0, y1;
       for(j = 0; j < ny; j++) for(i = 0, dy = (j - 2)*paso; i < nx; i++, m++){
@@ -72,7 +88,8 @@
       for(i = 0; i < nx; i++) campo[i] = campo[total - 1 - i] = -1;                 /* cierra el contorno fuera de la pantalla */
       for(j = 0; j < ny; j++) campo[j*nx] = campo[j*nx + nx - 1] = -1;
       return contorno();
-    };
+    }
+    return {moja:moja, chispas:chispas};
     function contorno(){
       var mojado = 0, m, a, b, c, d, t, caso, T, D, B, I, camino = "";
       sig.fill(-1);
@@ -108,6 +125,18 @@
     }
   }
 
+  function lugar(c, ox, oy, q){              /* recorrido algo curvo del interruptor a donde cae */
+    q = 1 - Math.pow(1 - q, 1.7);
+    var dx = c.x - ox, dy = c.y - oy, s = Math.sin(q*Math.PI)*c.curva;
+    return [ox + dx*q - dy*s, oy + dy*q + dx*s];
+  }
+  function sello(color){                     /* chispa con halo, dibujada una sola vez */
+    var s = document.createElement("canvas"), g; s.width = s.height = 48; g = s.getContext("2d");
+    var d = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+    d.addColorStop(0, "#fff"); d.addColorStop(.12, "rgba(" + color + ",1)"); d.addColorStop(.35, "rgba(" + color + ",.38)"); d.addColorStop(1, "rgba(" + color + ",0)");
+    g.fillStyle = d; g.fillRect(0, 0, 48, 48); return s;
+  }
+
   function cambia(){
     if(ocupado) return;
     var nuevo = esClaro() ? "oscuro" : "claro";
@@ -117,7 +146,7 @@
     var menu = parseFloat(getComputedStyle(html).paddingBottom) || 0;   /* alto del menú del móvil: el cartelito va encima */
     var W = html.clientWidth, H = window.innerHeight, caja = boton.getBoundingClientRect();
     var ox = caja.left + caja.width*(nuevo === "oscuro" ? .75 : .25), oy = caja.top + caja.height/2;
-    var liquido = creaLiquido(W, H, ox, oy), color = nuevo === "oscuro" ? "124,112,255" : "255,176,32";
+    var liquido = creaLiquido(W, H, ox, oy), color = nuevo === "oscuro" ? "124,112,255" : "255,176,32", punto = sello(color);
     var lienzo = document.createElement("canvas"), escala = Math.min(window.devicePixelRatio || 1, 1.5);
     lienzo.className = "tema-liquido"; lienzo.setAttribute("aria-hidden", "true");
     lienzo.width = Math.round(W*escala); lienzo.height = Math.round(H*escala);
@@ -129,7 +158,7 @@
       /* si el móvil se atasca un instante, el líquido espera en vez de dar un salto */
       if(antes) t += Math.min(34, ahora - antes);
       antes = ahora;
-      var agua = liquido(Math.min(1, t/(DURA - 150)), t/1000);
+      var p = Math.min(1, t/(DURA - 150)), agua = liquido.moja(p, t/1000);
       if(recorte){                           /* se recorta por animación: así el navegador no recalcula toda la página */
         var forma = t >= DURA ? "none" : 'path("' + (agua.camino || "M-9 -9h1v1z") + '")';
         recorte.effect.setKeyframes({clipPath:[forma, forma]});
@@ -141,6 +170,20 @@
         g.strokeStyle = "rgba(" + color + ",.28)"; g.lineWidth = 11; g.stroke(borde);
         g.strokeStyle = "rgba(" + color + ",.95)"; g.lineWidth = 3; g.stroke(borde);
         g.translate(-1.5, -2); g.strokeStyle = "rgba(255,255,255,.6)"; g.lineWidth = 1.1; g.stroke(borde); g.translate(1.5, 2);
+      }
+      for(var k = 0; k < liquido.chispas.length; k++){
+        var c = liquido.chispas[k], tras = (p - c.cae)/.16;
+        if(p <= c.sale || tras >= 1) continue;
+        if(tras > 0){                        /* anillo que se abre donde ha caído */
+          g.strokeStyle = "rgba(" + color + "," + (.55*(1 - tras)) + ")"; g.lineWidth = 1.2;
+          g.beginPath(); g.arc(c.x, c.y, (c.charco || 10) + 26*tras, 0, 6.3); g.stroke();
+        }
+        var q = Math.min(1, (p - c.sale)/(c.cae - c.sale)), a = lugar(c, ox, oy, q), b = lugar(c, ox, oy, Math.max(0, q - .13));
+        g.globalAlpha = tras > 0 ? Math.max(0, 1 - tras*2) : 1;
+        g.strokeStyle = "rgba(" + color + ",.65)"; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(a[0], a[1]); g.stroke();
+        g.drawImage(punto, a[0] - 13, a[1] - 13, 26, 26);
+        g.globalAlpha = 1;
       }
       /* cartelito con el porcentaje, abajo a la izquierda */
       var pc = Math.min(100, Math.round(100*agua.parte)), ve = Math.min(1, t/200, Math.max(0, (DURA - t)/250)), py = H - 54 - menu;
