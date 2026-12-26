@@ -221,3 +221,8 @@ a.card.video-destacado{display:grid;grid-template-columns:minmax(0,380px) minmax
 #experiencias{margin:0 0 28px}
 .de-otros{margin:0 0 12px}
 main section[id]{scroll-margin-top:80px}   /* que la cabecera fija no tape el título al llegar por un botón */
+
+/* Practica más */
+.tit-extra{margin:26px 0 4px;scroll-margin-top:90px}
+.practica-mas{margin-top:14px}
+.tit-extra+.nota{margin:0 0 14px}

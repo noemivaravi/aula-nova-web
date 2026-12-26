@@ -43,6 +43,7 @@
         });
         sec.appendChild(det);
       });
+      if((window.AULA_EXTRA || {})[m.nombre]) sec.appendChild(el("a", {class:"btn practica-mas", href:"practica.html?curso=" + curso.id + "#practica-mas", text:"➕ Practica más (voluntario, sin nota)"}));
       cont.appendChild(sec);
     });
   }

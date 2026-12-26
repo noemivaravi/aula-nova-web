@@ -1,15 +1,17 @@
 /* Aula NOVA · página de práctica.
    practica.html?curso=dam              → lista de retos y juegos del curso
    practica.html?curso=dam&reto=reto-bd → reto integrador paso a paso
-   practica.html?curso=dam&juego=sql-bd → juego */
+   practica.html?curso=dam&juego=sql-bd → juego
+   practica.html?curso=dam&extra=extra-bd-1 → ejercicios adicionales («Practica más») */
 (function(){
   "use strict";
   var N = window.NOVA, el = N.el, P = N.Practica;
-  var RETOS = window.AULA_RETOS || {}, JUEGOS = window.AULA_JUEGOS || [], BD = window.AULA_BD || {};
+  var RETOS = window.AULA_RETOS || {}, JUEGOS = window.AULA_JUEGOS || [], EXTRA = window.AULA_EXTRA || {}, BD = window.AULA_BD || {};
 
   function modulosDe(curso){ return curso.modulos.map(function(m){ return m.nombre; }); }
   function colorModulo(curso, nombre){ var m = curso.modulos.filter(function(x){ return x.nombre === nombre; })[0]; return m ? m.color : curso.color; }
   function retoPorId(id){ var r = null; Object.keys(RETOS).forEach(function(k){ if(RETOS[k].id === id){ r = RETOS[k]; r._modulo = k; } }); return r; }
+  function extraPorId(id){ var r = null; Object.keys(EXTRA).forEach(function(k){ EXTRA[k].forEach(function(x){ if(x.id === id){ r = x; r._modulo = k; r._extra = true; } }); }); return r; }
   function juegoPorId(id){ return JUEGOS.filter(function(j){ return j.id === id; })[0] || null; }
   function url(curso, extra){ return "practica.html?curso=" + curso.id + (extra || ""); }
   function migas(curso, partes){
@@ -52,23 +54,39 @@
         ])); 
       });
       sec.appendChild(g);
+      if(EXTRA[mod]) pintarExtras(curso, mod, sec);
       cont.appendChild(sec);
     });
+  }
+
+  /* ---------- Practica más ---------- */
+  function pintarExtras(curso, mod, sec){
+    sec.appendChild(el("h3", {class:"tit-extra", id:"practica-mas", text:"➕ Practica más"}));
+    sec.appendChild(el("p", {class:"nota", text:"Ejercicios adicionales para quien quiera seguir. Son voluntarios: no se entregan y no cuentan para nota."}));
+    var g = el("div", {class:"grid"});
+    EXTRA[mod].forEach(function(x){
+      var hechos = (P.leer("extra:" + x.id) || []).length;
+      g.appendChild(el("a", {class:"card juego", href:url(curso, "&extra=" + x.id)}, [
+        el("p", {class:"antetitulo", text:"Voluntario · " + x.nivel}), el("h3", {text:x.titulo}), el("p", {text:x.intro}),
+        el("span", {class:"nota", text:hechos ? hechos + " de " + x.pasos.length + " ejercicios resueltos" : x.pasos.length + " ejercicios"})
+      ]));
+    });
+    sec.appendChild(g);
   }
 
   /* ---------- Reto ---------- */
   function pintarReto(curso, reto, cont){
     migas(curso, true);
     document.title = reto.titulo + " · Aula NOVA";
-    var clave = "reto:" + reto.id, resueltos = P.leer(clave) || [];
+    var extra = !!reto._extra, clave = (extra ? "extra:" : "reto:") + reto.id, resueltos = P.leer(clave) || [];
     var actual = 0;
     for(var i = 0; i < reto.pasos.length; i++){ if(resueltos.indexOf(i) < 0){ actual = i; break; } }
     cont.style.setProperty("--c", colorModulo(curso, reto._modulo));
     cont.appendChild(el("section", {class:"cab-practica"}, [
-      el("p", {class:"antetitulo", text:"🧩 Reto integrador · " + reto._modulo}), el("h1", {text:reto.titulo}), el("p", {text:reto.intro})
+      el("p", {class:"antetitulo", text:extra ? "➕ Practica más · " + reto.nivel + " · Voluntario, sin nota" : "🧩 Reto integrador · " + reto._modulo}), el("h1", {text:reto.titulo}), el("p", {text:reto.intro})
     ]));
-    var barra = el("div", {class:"progreso", role:"progressbar", "aria-label":"Progreso del reto", "aria-valuemin":"0", "aria-valuemax":String(reto.pasos.length)}, [el("span")]);
-    var nav = el("ol", {class:"pasos-nav", "aria-label":"Pasos del reto"});
+    var barra = el("div", {class:"progreso", role:"progressbar", "aria-label":extra ? "Progreso de los ejercicios" : "Progreso del reto", "aria-valuemin":"0", "aria-valuemax":String(reto.pasos.length)}, [el("span")]);
+    var nav = el("ol", {class:"pasos-nav", "aria-label":extra ? "Ejercicios" : "Pasos del reto"});
     var zona = el("section", {class:"paso card", "aria-live":"polite"});
     var pie = el("div", {class:"acc-reto"});
     var fin = el("section", {class:"card fin", hidden:"hidden"});
@@ -80,13 +98,13 @@
       nav.textContent = "";
       reto.pasos.forEach(function(p, k){
         nav.appendChild(el("li", null, [el("button", {type:"button", class:"btn mini" + (resueltos.indexOf(k) >= 0 ? " hecho" : "") + (k === actual ? " actual" : ""),
-          "aria-current":k === actual ? "step" : null, "aria-label":"Paso " + (k + 1) + (resueltos.indexOf(k) >= 0 ? ", resuelto" : ""), text:String(k + 1),
+          "aria-current":k === actual ? "step" : null, "aria-label":(extra ? "Ejercicio " : "Paso ") + (k + 1) + (resueltos.indexOf(k) >= 0 ? ", resuelto" : ""), text:String(k + 1),
           onclick:function(){ ir(k); }})]));
       });
       if(resueltos.length === reto.pasos.length){
         fin.hidden = false; fin.textContent = "";
-        fin.appendChild(el("h2", {text:"🏁 ¡Reto completado!"}));
-        fin.appendChild(el("p", {text:"Has recorrido todo lo visto en " + reto._modulo + "."}));
+        fin.appendChild(el("h2", {text:extra ? "🏁 ¡Has terminado!" : "🏁 ¡Reto completado!"}));
+        fin.appendChild(el("p", {text:extra ? "Has resuelto los " + reto.pasos.length + " ejercicios de este nivel." : "Has recorrido todo lo visto en " + reto._modulo + "."}));
         if(reto.sinAyuda) fin.appendChild(el("p", null, [el("strong", {text:"Y ahora, sin ayuda: "}), reto.sinAyuda]));
         fin.appendChild(el("button", {type:"button", class:"btn", text:"Empezar de nuevo", onclick:function(){ resueltos = []; P.guardar(clave, resueltos); fin.hidden = true; ir(0); }}));
       }
@@ -95,7 +113,7 @@
       actual = k;
       var div = el("div");
       zona.textContent = "";
-      zona.appendChild(el("p", {class:"nota", text:"Paso " + (k + 1) + " de " + reto.pasos.length}));
+      zona.appendChild(el("p", {class:"nota", text:(extra ? "Ejercicio " : "Paso ") + (k + 1) + " de " + reto.pasos.length}));
       zona.appendChild(div);
       P.pintarPaso(div, reto.pasos[k], {bd:BD, alAcertar:function(){
         if(resueltos.indexOf(k) < 0){ resueltos.push(k); P.guardar(clave, resueltos); }
@@ -292,8 +310,13 @@
     var cont = N.$("practica"), mods = modulosDe(curso);
     var reto = N.param("reto") && retoPorId(N.param("reto"));
     var juego = N.param("juego") && juegoPorId(N.param("juego"));
-    if(reto && mods.indexOf(reto._modulo) >= 0) pintarReto(curso, reto, cont);
+    var extra = N.param("extra") && extraPorId(N.param("extra"));
+    if(extra && mods.indexOf(extra._modulo) >= 0) pintarReto(curso, extra, cont);
+    else if(reto && mods.indexOf(reto._modulo) >= 0) pintarReto(curso, reto, cont);
     else if(juego && juego.modulos.some(function(m){ return mods.indexOf(m) >= 0; })) pintarJuego(curso, juego, cont);
-    else pintarLista(curso, cont);
+    else {
+      pintarLista(curso, cont);
+      if(location.hash === "#practica-mas" && N.$("practica-mas")) N.$("practica-mas").scrollIntoView();
+    }
   });
 })();

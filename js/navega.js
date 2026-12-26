@@ -213,8 +213,9 @@
   }
   /* Con el teclado abierto, el menú se aparta para no tapar lo que se escribe. */
   function escribe(e){ return e.target.matches && e.target.matches("textarea,[contenteditable=true],input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=range])"); }
-  document.addEventListener("focusin", function(e){ if(escribe(e)) abajo.classList.add("escribe"); });
-  document.addEventListener("focusout", function(){ abajo.classList.remove("escribe"); });
+  var vuelve = 0;   /* el menú espera un poco al volver, para no tapar el botón que se está pulsando */
+  document.addEventListener("focusin", function(e){ if(escribe(e)){ clearTimeout(vuelve); abajo.classList.add("escribe"); } });
+  document.addEventListener("focusout", function(){ clearTimeout(vuelve); vuelve = setTimeout(function(){ abajo.classList.remove("escribe"); }, 350); });
 
   /* ---------- Cohete ---------- */
   var pendiente = false;
