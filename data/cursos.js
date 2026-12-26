@@ -9,7 +9,6 @@ window.AULA_CURSOS = [
    {
     "nombre": "Bases de Datos",
     "color": "#3b82f6",
-    "aviso": "Examen de recuperación: lunes 21 de diciembre de 2026. Tienes el repaso de la recuperación del RA6 en la unidad REPASO y sus soluciones en «Soluciones de tareas».",
     "unidades": [
      {
       "titulo": "REPASO",
