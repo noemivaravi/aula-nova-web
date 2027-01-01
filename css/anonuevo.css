@@ -1,0 +1,19 @@
+/* Felicitación de Año Nuevo de la portada (js/anonuevo.js). Se puede borrar a partir del 18 de enero. */
+.anonuevo{--fr:118px;width:min(760px,calc(100vw - 24px),calc((100vh - var(--fr) - 24px)*16/9));width:min(760px,calc(100vw - 24px),calc((100dvh - var(--fr) - 24px)*16/9));
+  max-width:none;max-height:none;margin:auto;padding:0;border:2px solid #e9b949;border-radius:20px;background:#0b1433;color:#fff;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.anonuevo.vertical{width:min(420px,calc(100vw - 24px),calc((100vh - var(--fr) - 24px)*9/16));width:min(420px,calc(100vw - 24px),calc((100dvh - var(--fr) - 24px)*9/16))}
+.anonuevo::backdrop{background:rgba(7,11,34,.82)}
+.anonuevo video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+.anonuevo.vertical video{aspect-ratio:9/16}
+.anonuevo-franja{display:flex;align-items:center;gap:6px;min-height:52px;padding:4px 4px 4px 8px}
+.anonuevo-pestanas{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto}
+.anonuevo-pestanas button{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid rgba(246,210,122,.6);background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.anonuevo-pestanas button[aria-pressed="true"]{background:#ffce1f;border-color:#ffce1f;color:#201400}
+.anonuevo-x{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;font:700 1.25rem/1 system-ui,sans-serif;cursor:pointer}
+.anonuevo-x:hover{background:rgba(255,255,255,.15)}
+.anonuevo-botones{display:flex;gap:10px;padding:10px 12px 12px}
+.anonuevo-botones button{flex:1 1 0;min-width:0;min-height:46px;padding:8px 10px;border-radius:12px;border:2px solid #f6d27a;font:inherit;font-weight:800;line-height:1.2;cursor:pointer;background:transparent;color:#fff}
+.anonuevo-botones .anonuevo-entrar{background:#ffce1f;border-color:#ffce1f;color:#201400}
+.anonuevo button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+html.con-anonuevo{overflow:hidden}
+@media (max-width:380px){.anonuevo-pestanas button{padding:6px 9px;font-size:.9rem}}
