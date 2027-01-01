@@ -49,7 +49,7 @@
   NOVA.textoSemana = function(lunes){
     var MES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
     var dom = new Date(lunes.getTime() + 6 * 864e5);
-    var a = lunes.getUTCDate() + (lunes.getUTCMonth() !== dom.getUTCMonth() ? " de " + MES[lunes.getUTCMonth()] : "");
+    var a = lunes.getUTCDate() + (lunes.getUTCMonth() !== dom.getUTCMonth() ? " de " + MES[lunes.getUTCMonth()] : "") + (lunes.getUTCFullYear() !== dom.getUTCFullYear() ? " de " + lunes.getUTCFullYear() : "");
     return "Semana del " + a + " al " + dom.getUTCDate() + " de " + MES[dom.getUTCMonth()] + " de " + dom.getUTCFullYear();
   };
   /* Vídeo destacado (data/videos.js): portada y Comunidad. Si no hay, el hueco queda oculto. */

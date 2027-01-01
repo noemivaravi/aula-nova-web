@@ -19,8 +19,221 @@
    - comentarios: [] (los añade la profesora tras moderarlos).
    Nunca: enlaces al Drive personal, nombres de alumnos, contenido no apto para menores. */
 window.AULA_NOTICIAS = {
- "actualizado": "2026-12-19",
+ "actualizado": "2026-12-31",
  "entradas": [
+  {
+   "id": "2026-12-30-gemini-robo",
+   "fecha": "2026-12-30",
+   "categoria": "Ciberseguridad",
+   "cursos": [
+    "asir",
+    "smr",
+    "dam",
+    "daw"
+   ],
+   "titulo": "Roban código de dos modelos Gemini con las credenciales de un empleado",
+   "resumen": "Google ha confirmado que un atacante entró en un entorno de pruebas el 24 y 25 de diciembre usando las credenciales de un empleado y se llevó código de Gemini 4 Hydrogen y Gemini 4 Carbon.",
+   "porque": "Ni las grandes empresas se libran: contraseñas robustas, doble factor y no reutilizar credenciales.",
+   "fuente": "The Decoder (en inglés)",
+   "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-30-codex-iphone",
+   "fecha": "2026-12-30",
+   "categoria": "Programación",
+   "cursos": [
+    "dam",
+    "daw"
+   ],
+   "titulo": "Codex Cloud crea prototipos de apps de iPhone y los prueba desde el navegador",
+   "resumen": "OpenAI permite generar prototipos de apps de iPhone y iPad a partir de una descripción y probarlos en una vista previa interactiva. Para publicarlas sigue haciendo falta Xcode y no hay versión para Android.",
+   "fuente": "The Decoder (en inglés)",
+   "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-30-claude-datos",
+   "fecha": "2026-12-30",
+   "categoria": "Privacidad",
+   "cursos": [
+    "todos"
+   ],
+   "titulo": "Anthropic pide perdón por recoger datos de los equipos con Claude Desktop",
+   "resumen": "Un usuario descubrió un módulo oculto en la aplicación de escritorio de Claude que consultaba información del ordenador. Anthropic dice que era una prueba contra el fraude, lo ha desactivado y está borrando los datos.",
+   "porque": "Revisar qué permisos y datos piden las aplicaciones que instalamos también es parte del oficio.",
+   "fuente": "The Decoder (en inglés)",
+   "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-30-sony",
+   "fecha": "2026-12-30",
+   "categoria": "Privacidad",
+   "cursos": [
+    "todos"
+   ],
+   "titulo": "Sony pudo entrenar su IA con datos de cuentas de PlayStation",
+   "resumen": "Según The Verge, Sony recogió datos de los usuarios durante meses para entrenar IA y solo avisó al actualizar su política de privacidad la semana pasada.",
+   "fuente": "The Verge (en inglés)",
+   "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-29-agentes-responsable",
+   "fecha": "2026-12-29",
+   "categoria": "Noticias IA",
+   "cursos": [
+    "todos"
+   ],
+   "titulo": "¿Quién responde si un agente de IA se equivoca? Quizá tú",
+   "resumen": "Investigadores de Harvard, Stanford y el MIT advierten de que los usuarios podrían responder legalmente por lo que hagan sus agentes de IA, aunque los controlen poco. Es un análisis, no una ley.",
+   "porque": "Antes de dejar que una IA actúe por ti (compras, correos, archivos), piensa qué permisos le das.",
+   "fuente": "The Decoder (en inglés)",
+   "url": "https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-29-ia-2027",
+   "fecha": "2026-12-29",
+   "categoria": "Noticias IA",
+   "cursos": [
+    "todos"
+   ],
+   "titulo": "2027: la IA será más barata de usar y más cara de construir",
+   "resumen": "Inversores y fundadores consultados por TechCrunch prevén que usar la IA costará menos, mientras que entrenar los modelos y construir centros de datos será cada vez más caro.",
+   "fuente": "TechCrunch (en inglés)",
+   "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-28-router-movistar",
+   "fecha": "2026-12-28",
+   "categoria": "Ciberseguridad",
+   "cursos": [
+    "smr",
+    "asir"
+   ],
+   "titulo": "Fallo crítico en el router HGU de Movistar y O2",
+   "resumen": "Una vulnerabilidad con puntuación 9,4 sobre 10 permite ejecutar comandos en el router MitraStar GPT-2741GNAC que usan Movistar y O2 en España. Aún no hay parche y se recomienda cambiar la contraseña de administración.",
+   "porque": "Puede que lo tengas en casa: cambia la contraseña de administración del router, no solo la del wifi.",
+   "fuente": "Xataka",
+   "url": "https://www.xataka.com/telecomunicaciones/se-ha-descubierto-fallo-seguridad-router-hgu-movistar-o2",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-28-git",
+   "fecha": "2026-12-28",
+   "categoria": "Programación",
+   "cursos": [
+    "dam",
+    "daw",
+    "asir"
+   ],
+   "titulo": "Git 2.98 hace los push mucho más rápidos y prepara Git 3.0",
+   "resumen": "La nueva versión de Git reduce hasta un 98 % el tiempo de comprobación al hacer push y añade el subcomando squash a git history.",
+   "fuente": "Linuxiac (en inglés)",
+   "url": "https://linuxiac.com/git-2-98-released-with-faster-pushes-ahead-of-git-3-0/",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-28-html-canvas",
+   "fecha": "2026-12-28",
+   "categoria": "Programación",
+   "cursos": [
+    "daw",
+    "asir"
+   ],
+   "titulo": "Chrome 157 permite dibujar HTML interactivo dentro de un canvas",
+   "resumen": "La nueva función HTML-in-Canvas deja meter HTML que se puede pulsar dentro de un elemento canvas, manteniendo la accesibilidad. Por ahora solo funciona en Chrome y Edge 157.",
+   "porque": "Una novedad de HTML: mira cómo cambia el estándar que estáis aprendiendo.",
+   "fuente": "InfoQ (en inglés)",
+   "url": "https://www.infoq.com/news/2026/12/chrome-html-in-canvas/",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-23-skills-malware",
+   "fecha": "2026-12-23",
+   "categoria": "Ciberseguridad",
+   "cursos": [
+    "dam",
+    "daw",
+    "asir",
+    "smr"
+   ],
+   "titulo": "9.100 «skills» falsas engañan a los agentes de IA para instalar malware",
+   "resumen": "Una campaña publicó miles de skills maliciosas para agentes de IA e infló sus descargas. Al añadirlas, el propio agente acababa instalando el programa dañino.",
+   "porque": "Igual que con las extensiones o los paquetes: comprueba quién publica algo antes de instalarlo.",
+   "fuente": "The Decoder (en inglés)",
+   "url": "https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-23-muse-network",
+   "fecha": "2026-12-23",
+   "categoria": "Noticias IA",
+   "cursos": [
+    "todos"
+   ],
+   "titulo": "Los asistentes de IA de Meta ya hablan entre ellos para organizar planes",
+   "resumen": "Meta lanza Muse Network: los agentes de distintas personas se coordinan para cuadrar agendas o preparar un viaje. Un segundo modelo revisa los mensajes para no compartir información privada.",
+   "fuente": "The Verge (en inglés)",
+   "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-22-3d-builds",
+   "fecha": "2026-12-22",
+   "categoria": "Noticias IA",
+   "cursos": [
+    "todos"
+   ],
+   "titulo": "Claude ya diseña objetos para imprimir en 3D a partir de una descripción",
+   "resumen": "Anthropic lanza en beta 3D Builds: describes un objeto, Claude lo modela, lo prueba en una simulación y lo exporta en formatos para la impresora 3D. Está en los planes de pago.",
+   "fuente": "The Defiant (en inglés)",
+   "url": "https://thedefiant.io/frontier/ai/anthropic-brings-3d-design-and-simulation-to-claude",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-21-claude-56",
+   "fecha": "2026-12-21",
+   "categoria": "Noticias IA",
+   "cursos": [
+    "todos"
+   ],
+   "titulo": "Claude Opus 5.6 y Sonnet 5.6: más potencia para programar, y Sonnet es gratis",
+   "resumen": "Anthropic presenta dos modelos nuevos con grandes mejoras en programación. Sonnet 5.6 pasa a ser el modelo del plan gratuito y llega también a GitHub Copilot.",
+   "fuente": "SiliconANGLE (en inglés)",
+   "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-21-gpt-ada",
+   "fecha": "2026-12-21",
+   "categoria": "Noticias IA",
+   "cursos": [
+    "todos"
+   ],
+   "titulo": "GPT-Ada: el modelo más potente de OpenAI, de momento solo para unos pocos",
+   "resumen": "OpenAI presenta GPT-Ada dentro del programa Voyager. Solo pueden usarlo empresas e investigadores seleccionados para problemas difíciles de matemáticas, diseño de chips o ingeniería.",
+   "fuente": "TechCrunch (en inglés)",
+   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+   "comentarios": []
+  },
+  {
+   "id": "2026-12-20-meta-anuncios",
+   "fecha": "2026-12-20",
+   "categoria": "Privacidad",
+   "cursos": [
+    "todos"
+   ],
+   "titulo": "Meta usará tus chats con su IA para enseñarte anuncios",
+   "resumen": "La nueva función Interests aprovecha lo que el asistente Muse detecta en tus conversaciones para personalizar anuncios en Instagram y Facebook. Viene activada y hay que desactivarla a mano.",
+   "porque": "Si usas Instagram o Facebook, busca la opción en la configuración de privacidad.",
+   "fuente": "The Decoder (en inglés)",
+   "url": "https://the-decoder.com/meta-turns-your-muse-ai-chats-into-personalized-instagram-and-facebook-ads/",
+   "comentarios": []
+  },
   {
    "id": "2026-12-19-gemini-helium",
    "fecha": "2026-12-19",
